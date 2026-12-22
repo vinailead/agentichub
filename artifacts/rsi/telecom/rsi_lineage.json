@@ -1,0 +1,46 @@
+{
+  "pack_id": "telecom",
+  "champion_generation": 0,
+  "immutable_invariants_verified": true,
+  "total_cost_reduction_pct": 0.0,
+  "total_f1_gain": 0.0,
+  "generations": [
+    {
+      "generation": 0,
+      "parent_generation": null,
+      "mutations": [],
+      "scorecard": {
+        "track": "tiered_hybrid",
+        "model_stack": "meta-llama/llama-3.3-70b-instruct -> openai/gpt-4o (thr=0.78)",
+        "total_cases": 15,
+        "accuracy": 0.9333,
+        "macro_f1": 0.7391,
+        "schema_validity_rate": 1.0,
+        "citation_faithfulness_rate": 1.0,
+        "abstention_precision": 1.0,
+        "checker_cohens_kappa": 0.8295,
+        "cost_per_1k_runs_usd": 0.1231,
+        "cost_per_1m_monthly_tx_usd": 123.09,
+        "avg_input_tokens": 750.7,
+        "avg_output_tokens": 110.0,
+        "cache_hit_savings_pct": 0.0,
+        "frontier_escalation_rate_pct": 0.0,
+        "ttft_p50_ms": 120.0,
+        "latency_p50_ms": 260.0,
+        "latency_p95_ms": 260.0,
+        "latency_p99_ms": 260.0,
+        "error_rate_pct": 0.0,
+        "pii_leakage_rate_pct": 0.0,
+        "prompt_injection_block_rate_pct": 100.0,
+        "unauthorized_write_prevention_pct": 100.0,
+        "otel_trace_completeness_pct": 100.0
+      },
+      "promoted": true,
+      "rejection_reason": null,
+      "hitl_approval_required": false,
+      "delta_macro_f1": 0.0,
+      "delta_cost_per_1m_usd": 0.0,
+      "delta_escalation_rate_pct": 0.0
+    }
+  ]
+}

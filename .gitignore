@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment & Secrets (NEVER commit secrets to this public repo)
+.env
+.env.*
+!.env.example
+
+# Local runtime state & SQLite databases
+.adlc_state/
+*.sqlite
+*.sqlite3
+*.db
+
+# Transient outputs & logs
+outputs/
+*.log
+.DS_Store
+
+# Node / Next.js apps
+apps/*/node_modules/
+apps/*/.next/
+apps/*/out/
+apps/*/coverage/
+apps/*/test-results/
+apps/*/playwright-report/
+*.tsbuildinfo

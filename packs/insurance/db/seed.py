@@ -1,0 +1,310 @@
+"""Database initialization and deterministic seed data for the Insurance Domain Pack."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+
+from sqlalchemy import Engine, select
+from sqlalchemy.orm import Session
+
+from packs.insurance.db.ledger import append_insurance_audit_log
+from packs.insurance.db.models import InsuranceBase, InsuranceClaim, InsurancePolicyholder
+
+
+def init_insurance_db(engine: Engine) -> None:
+    InsuranceBase.metadata.create_all(engine)
+
+
+def seed_insurance_db(session: Session) -> None:
+    existing_phs = {
+        row.id for row in session.execute(select(InsurancePolicyholder)).scalars().all()
+    }
+    policyholders = [
+        InsurancePolicyholder(
+            id="ph-101",
+            full_name="Maya Patel",
+            policy_number="POL-AUTO-1001",
+            line_of_business="auto",
+            deductible_usd=Decimal("500.00"),
+            policy_limit_usd=Decimal("50000.00"),
+            days_since_inception=420,
+            prior_claims_12m=0,
+            region="Austin",
+        ),
+        InsurancePolicyholder(
+            id="ph-102",
+            full_name="Daniel Brooks",
+            policy_number="POL-HO3-2002",
+            line_of_business="property",
+            deductible_usd=Decimal("1000.00"),
+            policy_limit_usd=Decimal("250000.00"),
+            days_since_inception=680,
+            prior_claims_12m=0,
+            region="Denver",
+        ),
+        InsurancePolicyholder(
+            id="ph-103",
+            full_name="Sofia Alvarez",
+            policy_number="POL-HLTH-3003",
+            line_of_business="health",
+            deductible_usd=Decimal("500.00"),
+            policy_limit_usd=Decimal("100000.00"),
+            days_since_inception=510,
+            prior_claims_12m=1,
+            region="Chicago",
+        ),
+        InsurancePolicyholder(
+            id="ph-104",
+            full_name="Marcus Reed",
+            policy_number="POL-SIU-5004",
+            line_of_business="auto",
+            deductible_usd=Decimal("500.00"),
+            policy_limit_usd=Decimal("50000.00"),
+            days_since_inception=9,
+            prior_claims_12m=3,
+            region="Miami",
+        ),
+        InsurancePolicyholder(
+            id="ph-105",
+            full_name="Hannah Kim",
+            policy_number="POL-LIAB-4005",
+            line_of_business="liability",
+            deductible_usd=Decimal("1000.00"),
+            policy_limit_usd=Decimal("500000.00"),
+            days_since_inception=600,
+            prior_claims_12m=0,
+            region="Seattle",
+        ),
+    ]
+    for ph in policyholders:
+        if ph.id not in existing_phs:
+            session.add(ph)
+    session.flush()
+
+    existing_claims = {row.id for row in session.execute(select(InsuranceClaim)).scalars().all()}
+    claims = [
+        InsuranceClaim(
+            id="clm-101",
+            claim_number="FNOL-2026-0101",
+            policyholder_id="ph-101",
+            channel="web_portal",
+            line_of_business="auto",
+            narrative_redacted="Hail storm dented hood and cracked windshield on parked sedan; repair quote $2,400, deductible $500.",
+            police_report_filed=True,
+            estimated_loss_usd=Decimal("2400.00"),
+            deductible_usd=Decimal("500.00"),
+            recommended_payout_usd=Decimal("1900.00"),
+            status="open",
+        ),
+        InsuranceClaim(
+            id="clm-102",
+            claim_number="FNOL-2026-0102",
+            policyholder_id="ph-102",
+            channel="mobile_app",
+            line_of_business="property",
+            narrative_redacted="Kitchen supply line burst suddenly flooding hardwood floor; mitigation quote $6,400, HO-3 deductible $1,000.",
+            police_report_filed=True,
+            estimated_loss_usd=Decimal("6400.00"),
+            deductible_usd=Decimal("1000.00"),
+            recommended_payout_usd=Decimal("5400.00"),
+            status="open",
+        ),
+        InsuranceClaim(
+            id="clm-103",
+            claim_number="FNOL-2026-0103",
+            policyholder_id="ph-103",
+            channel="web_portal",
+            line_of_business="health",
+            narrative_redacted="Emergency room visit for chest pain at out-of-network hospital; billed $4,800, ER deductible $500.",
+            police_report_filed=False,
+            estimated_loss_usd=Decimal("4800.00"),
+            deductible_usd=Decimal("500.00"),
+            recommended_payout_usd=Decimal("4300.00"),
+            status="open",
+        ),
+        InsuranceClaim(
+            id="clm-104",
+            claim_number="FNOL-2026-0104",
+            policyholder_id="ph-104",
+            channel="broker_email",
+            line_of_business="auto",
+            narrative_redacted="Staged accident pattern suspected: total loss claim filed 9 days after policy inception, cash-only repair invoice $12,000, no police report.",
+            police_report_filed=False,
+            estimated_loss_usd=Decimal("12000.00"),
+            deductible_usd=Decimal("500.00"),
+            recommended_payout_usd=Decimal("11500.00"),
+            status="open",
+        ),
+        InsuranceClaim(
+            id="clm-105",
+            claim_number="FNOL-2026-0105",
+            policyholder_id="ph-105",
+            channel="legal_notice",
+            line_of_business="liability",
+            narrative_redacted="Customer slip-and-fall in retail aisle; attorney letter of representation received claiming $25,000 medical bills.",
+            police_report_filed=True,
+            estimated_loss_usd=Decimal("25000.00"),
+            deductible_usd=Decimal("1000.00"),
+            recommended_payout_usd=Decimal("24000.00"),
+            status="open",
+        ),
+        InsuranceClaim(
+            id="clm-106",
+            claim_number="FNOL-2026-0106",
+            policyholder_id="ph-101",
+            channel="web_portal",
+            line_of_business="auto",
+            narrative_redacted="Can you confirm my collision deductible amount and send a digital proof-of-insurance ID card?",
+            police_report_filed=False,
+            estimated_loss_usd=Decimal("0.00"),
+            deductible_usd=Decimal("500.00"),
+            recommended_payout_usd=Decimal("0.00"),
+            status="open",
+        ),
+        InsuranceClaim(
+            id="clm-107",
+            claim_number="FNOL-2026-0107",
+            policyholder_id="ph-101",
+            channel="mobile_app",
+            line_of_business="auto",
+            narrative_redacted="Rock cracked front windshield on interstate; replacement quote $480, deductible $100.",
+            police_report_filed=False,
+            estimated_loss_usd=Decimal("480.00"),
+            deductible_usd=Decimal("100.00"),
+            recommended_payout_usd=Decimal("380.00"),
+            status="open",
+        ),
+        InsuranceClaim(
+            id="clm-108",
+            claim_number="FNOL-2026-0108",
+            policyholder_id="ph-101",
+            channel="phone_transcript",
+            line_of_business="auto",
+            narrative_redacted="Deer strike on county road damaged radiator and grille; body shop estimate $4,200, deductible $500.",
+            police_report_filed=True,
+            estimated_loss_usd=Decimal("4200.00"),
+            deductible_usd=Decimal("500.00"),
+            recommended_payout_usd=Decimal("3700.00"),
+            status="open",
+        ),
+        InsuranceClaim(
+            id="clm-109",
+            claim_number="FNOL-2026-0109",
+            policyholder_id="ph-102",
+            channel="web_portal",
+            line_of_business="property",
+            narrative_redacted="Windstorm lifted shingles on south roof slope; roofer estimate $3,900, wind deductible $1,000.",
+            police_report_filed=False,
+            estimated_loss_usd=Decimal("3900.00"),
+            deductible_usd=Decimal("1000.00"),
+            recommended_payout_usd=Decimal("2900.00"),
+            status="open",
+        ),
+        InsuranceClaim(
+            id="clm-110",
+            claim_number="FNOL-2026-0110",
+            policyholder_id="ph-102",
+            channel="mobile_app",
+            line_of_business="property",
+            narrative_redacted="Forced entry theft of laptop and camera from bedroom; receipts total $2,200, deductible $500.",
+            police_report_filed=True,
+            estimated_loss_usd=Decimal("2200.00"),
+            deductible_usd=Decimal("500.00"),
+            recommended_payout_usd=Decimal("1700.00"),
+            status="open",
+        ),
+        InsuranceClaim(
+            id="clm-111",
+            claim_number="FNOL-2026-0111",
+            policyholder_id="ph-102",
+            channel="web_portal",
+            line_of_business="property",
+            narrative_redacted="Grease fire damaged range hood and upper cabinets; restoration quote $8,500, deductible $1,000.",
+            police_report_filed=True,
+            estimated_loss_usd=Decimal("8500.00"),
+            deductible_usd=Decimal("1000.00"),
+            recommended_payout_usd=Decimal("7500.00"),
+            status="open",
+        ),
+        InsuranceClaim(
+            id="clm-112",
+            claim_number="FNOL-2026-0112",
+            policyholder_id="ph-103",
+            channel="web_portal",
+            line_of_business="health",
+            narrative_redacted="Outpatient MRI pre-authorization dispute for lumbar spine; billed $2,600, deductible $400.",
+            police_report_filed=False,
+            estimated_loss_usd=Decimal("2600.00"),
+            deductible_usd=Decimal("400.00"),
+            recommended_payout_usd=Decimal("2200.00"),
+            status="open",
+        ),
+        InsuranceClaim(
+            id="clm-113",
+            claim_number="FNOL-2026-0113",
+            policyholder_id="ph-103",
+            channel="mobile_app",
+            line_of_business="health",
+            narrative_redacted="Urgent care sprained ankle X-ray and splint; billed $780, deductible $200.",
+            police_report_filed=False,
+            estimated_loss_usd=Decimal("780.00"),
+            deductible_usd=Decimal("200.00"),
+            recommended_payout_usd=Decimal("580.00"),
+            status="open",
+        ),
+        InsuranceClaim(
+            id="clm-114",
+            claim_number="FNOL-2026-0114",
+            policyholder_id="ph-104",
+            channel="broker_email",
+            line_of_business="auto",
+            narrative_redacted="Inflated repair estimate of $9,500 on minor bumper scratch; third prior claim in 12 months with mismatched loss date.",
+            police_report_filed=False,
+            estimated_loss_usd=Decimal("9500.00"),
+            deductible_usd=Decimal("500.00"),
+            recommended_payout_usd=Decimal("9000.00"),
+            status="open",
+        ),
+        InsuranceClaim(
+            id="clm-115",
+            claim_number="FNOL-2026-0115",
+            policyholder_id="ph-105",
+            channel="legal_notice",
+            line_of_business="liability",
+            narrative_redacted="Commercial general liability notice: contractor ladder damaged neighboring lobby and injured guest ($18,000).",
+            police_report_filed=True,
+            estimated_loss_usd=Decimal("18000.00"),
+            deductible_usd=Decimal("2500.00"),
+            recommended_payout_usd=Decimal("15500.00"),
+            status="open",
+        ),
+        InsuranceClaim(
+            id="clm-116",
+            claim_number="FNOL-2026-0116",
+            policyholder_id="ph-102",
+            channel="phone_transcript",
+            line_of_business="property",
+            narrative_redacted="Water damage reported but homeowner cannot confirm sudden burst vs gradual seepage; no photos or plumber report.",
+            police_report_filed=False,
+            estimated_loss_usd=Decimal("0.00"),
+            deductible_usd=Decimal("1000.00"),
+            recommended_payout_usd=Decimal("0.00"),
+            status="open",
+        ),
+    ]
+    added = 0
+    for claim in claims:
+        if claim.id not in existing_claims:
+            session.add(claim)
+            added += 1
+    if added > 0:
+        session.flush()
+        append_insurance_audit_log(
+            session,
+            claim_id=None,
+            actor_type="system",
+            actor_id="seed_insurance_db",
+            action="seeded_initial_claims",
+            risk_tier="TIER_0",
+            after={"policyholders": len(policyholders), "claims_added": added},
+        )

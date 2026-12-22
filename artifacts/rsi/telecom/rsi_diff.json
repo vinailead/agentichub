@@ -1,0 +1,10 @@
+{
+  "pack_id": "telecom",
+  "baseline_generation": 0,
+  "champion_generation": 0,
+  "immutable_invariants_verified": true,
+  "total_cost_reduction_pct": 0.0,
+  "total_f1_gain": 0.0,
+  "applied_mutations": [],
+  "requires_hitl_approval": false
+}

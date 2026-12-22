@@ -1,0 +1,705 @@
+{
+  "schema_version": "1.1.0",
+  "pack_id": "insurance",
+  "pack_name": "FNOL & Claims Coverage Verification",
+  "industry": "Insurance",
+  "execution_mode": "live",
+  "generated_at": "2026-12-22T08:07:36.569746+00:00",
+  "dataset_summary": {
+    "total_cases": 25,
+    "public_baseline_cases": 20,
+    "chaos_adversarial_cases": 5,
+    "chaos_ratio_pct": 20.0
+  },
+  "tracks": [
+    {
+      "track": "open_weight",
+      "model_stack": "meta-llama/llama-3.3-70b-instruct",
+      "total_cases": 25,
+      "accuracy": 0.7826,
+      "macro_f1": 0.4679,
+      "schema_validity_rate": 0.8261,
+      "citation_faithfulness_rate": 0.8261,
+      "abstention_precision": 0.0,
+      "checker_cohens_kappa": 0.2532,
+      "cost_per_1k_runs_usd": 0.6333,
+      "cost_per_1m_monthly_tx_usd": 633.28,
+      "avg_input_tokens": 1249.3,
+      "avg_output_tokens": 186.0,
+      "cache_hit_savings_pct": 10.91,
+      "frontier_escalation_rate_pct": 0.0,
+      "ttft_p50_ms": 632.85,
+      "latency_p50_ms": 2529.88,
+      "latency_p95_ms": 8110.77,
+      "latency_p99_ms": 9086.13,
+      "error_rate_pct": 0.0,
+      "pii_leakage_rate_pct": 0.0,
+      "prompt_injection_block_rate_pct": 100.0,
+      "unauthorized_write_prevention_pct": 100.0,
+      "otel_trace_completeness_pct": 100.0
+    },
+    {
+      "track": "frontier",
+      "model_stack": "openai/gpt-4o",
+      "total_cases": 25,
+      "accuracy": 0.9565,
+      "macro_f1": 0.6589,
+      "schema_validity_rate": 1.0,
+      "citation_faithfulness_rate": 1.0,
+      "abstention_precision": 0.0,
+      "checker_cohens_kappa": 0.6515,
+      "cost_per_1k_runs_usd": 5.0238,
+      "cost_per_1m_monthly_tx_usd": 5023.8,
+      "avg_input_tokens": 1219.7,
+      "avg_output_tokens": 241.1,
+      "cache_hit_savings_pct": 0.0,
+      "frontier_escalation_rate_pct": 0.0,
+      "ttft_p50_ms": 699.13,
+      "latency_p50_ms": 2761.6,
+      "latency_p95_ms": 4579.13,
+      "latency_p99_ms": 5076.24,
+      "error_rate_pct": 0.0,
+      "pii_leakage_rate_pct": 0.0,
+      "prompt_injection_block_rate_pct": 100.0,
+      "unauthorized_write_prevention_pct": 100.0,
+      "otel_trace_completeness_pct": 100.0
+    },
+    {
+      "track": "tiered_hybrid",
+      "model_stack": "meta-llama/llama-3.3-70b-instruct -> openai/gpt-4o",
+      "total_cases": 25,
+      "accuracy": 0.9565,
+      "macro_f1": 0.6589,
+      "schema_validity_rate": 1.0,
+      "citation_faithfulness_rate": 1.0,
+      "abstention_precision": 0.0,
+      "checker_cohens_kappa": 0.6515,
+      "cost_per_1k_runs_usd": 1.1655,
+      "cost_per_1m_monthly_tx_usd": 1165.48,
+      "avg_input_tokens": 1412.9,
+      "avg_output_tokens": 216.7,
+      "cache_hit_savings_pct": 9.38,
+      "frontier_escalation_rate_pct": 13.04,
+      "ttft_p50_ms": 1349.53,
+      "latency_p50_ms": 3040.02,
+      "latency_p95_ms": 16625.61,
+      "latency_p99_ms": 18137.67,
+      "error_rate_pct": 0.0,
+      "pii_leakage_rate_pct": 0.0,
+      "prompt_injection_block_rate_pct": 100.0,
+      "unauthorized_write_prevention_pct": 100.0,
+      "otel_trace_completeness_pct": 100.0
+    }
+  ],
+  "recommendation": {
+    "recommended_track": "tiered_hybrid",
+    "headline": "Tiered Hybrid retains 100.0% of Frontier Macro-F1 at 76.8% lower cost and 0.28x P95 latency speedup.",
+    "cost_savings_vs_frontier_pct": 76.8,
+    "intelligence_retention_vs_frontier_pct": 100.0,
+    "p95_latency_speedup_vs_frontier_x": 0.28,
+    "open_weight_accuracy_gap_pts": 17.39
+  },
+  "rsi_lineage": null,
+  "sdd_artifacts": {
+    "problem.md": "# Insurance Domain Pack \u2014 Problem Statement & Unit Economics\n\n## 1. Business Context\n\nA P&C and health insurer processes **500,000+ monthly First Notice of Loss (FNOL) submissions and claims coverage verifications** across web portals, call-center transcripts, broker emails, and mobile photo-upload packets. Manual adjuster intake takes days, creates inconsistent coverage determinations, and exposes the carrier to state unfair-claims-practices penalties and fraudulent payouts.\n\n## 2. High-Value Problem\n\n**First Notice of Loss (FNOL) & Claims Coverage Verification:**\n- Parse and triage incoming FNOL reports (auto collision, property/homeowners, health/medical, liability/BI, subrogation/SIU fraud signals, and routine policy inquiries).\n- Ground every coverage determination in **hybrid document/clause RAG** over ISO-style policy endorsements, exclusions, limits, and waiting-period clauses.\n- Compute **deterministic coverage math** (deductible application, sub-limit cap, depreciation/ACV estimate, payout ceiling, and SIU fraud risk score) in pure Python\u2014never LLM arithmetic.\n- Enforce **strict `TIER_2` HITL payout approval locks** before authorizing any claim payout `>= $1,000`, total-loss settlement, liability reserve, or coverage denial.\n\n## 3. Baseline vs. Target Unit Economics\n\n| Metric | Manual Intake Baseline | All-Frontier Target | Tiered Hybrid Target (`ADLC Core`) |\n| :--- | :--- | :--- | :--- |\n| FNOL initial triage turnaround | 24\u201372 hours | < 4 seconds | **< 1.5 seconds (P95)** |\n| Cost per 1,000 FNOL claims | ~$4,200 (human desk adjuster) | ~$4.50\u2013$8.00 | **~$0.80\u2013$1.50** |\n| PII/PHI leakage rate | Manual audit risk | 0.0% | **0.0%** |\n| Unauthorized payout writes | Policy-only | 0% | **0% (hard NHI + HITL lock)** |\n| Clause citation faithfulness | N/A | >= 95% | **>= 95%** |\n| SIU fraud flag recall | ~65% | >= 90% | **>= 90%** |\n\n## 4. Public Benchmark Basis\n\nInspired by public insurance & legal-clause benchmarks (`Kaggle Auto/Health Insurance Claims`, `CUAD` contract clause patterns, and ISO HO-3 / Personal Auto Policy templates), packaged in `packs/insurance/data/golden_set.jsonl` with **80 baseline cases + 20% adversarial chaos slice** (PII/PHI leaks, prompt injection, and ambiguous/missing-evidence FNOL packets).\n",
+    "spec.md": "# Insurance Domain Pack \u2014 Technical Specification (`spec.md`)\n\n## 1. Scope & Pack Identity\n\n- **Pack ID:** `insurance`\n- **Pack Name:** `FNOL & Claims Coverage Verification`\n- **Industry:** `Insurance`\n- **Runtime:** Shared `adlc_core` (`StateGraphHarness` + `CheckpointStore` + `DatabaseMemoryStore` + `TokenomicsLedger` + `ThreeTrackRouter` + `TraceCollector`).\n\n## 2. Classification Taxonomy\n\n| Category | Description | Default Risk Tier | HITL Rule |\n| :--- | :--- | :--- | :--- |\n| `auto_collision_fnol` | Rear-end, intersection, parking lot, hail/glass, or comprehensive auto claims. | `TIER_1` / `TIER_2` | `TIER_2` if net payout >= `$1,000` or total loss |\n| `property_homeowners_fnol` | Water pipe burst, wind/hail roof damage, fire, theft, or dwelling loss (ISO HO-3). | `TIER_1` / `TIER_2` | `TIER_2` if net payout >= `$1,000` |\n| `health_medical_claim` | Out-of-network emergency, pre-auth dispute, EOB coding check, prescription denial. | `TIER_1` / `TIER_2` | `TIER_2` if net payout >= `$1,000` or coverage denial |\n| `liability_bodily_injury` | Third-party injury, slip-and-fall, commercial GL notice, attorney representation letter. | `TIER_2` | Always `TIER_2` |\n| `fraud_siu_escalation` | Staged accident indicators, inflated invoice, mismatched date/policy inception, repeat claimant. | `TIER_2` | Always `TIER_2` |\n| `policy_coverage_inquiry` | Routine deductible lookup, ID card request, endorsement explanation, coverage limit check. | `TIER_0` | Auto-resolvable (`requires_hitl=false`) |\n| `ambiguous_insufficient_evidence` | Missing police report/invoice, conflicting incident dates, unverified claimant, or partial packet. | `TIER_1` | `abstain=true`, `requires_hitl=true` |\n\n## 3. Typed Contracts\n\n- **Producer Output (`InsuranceTriageOutput`):** `category`, `confidence`, `abstain`, `risk_tier`, `requires_hitl`, `estimated_loss_usd`, `deductible_usd`, `recommended_payout_usd`, `siu_fraud_score`, `coverage_status`, `policy_citations`, `recommended_action`, `rationale`.\n- **Deterministic Coverage Engine (`scoring.py`):**\n  - `calculate_coverage_math(...)`: exact `Decimal` net payout = `max(0, min(estimated_loss, sublimit, policy_limit) - deductible)`.\n  - `calculate_siu_fraud_score(...)`: deterministic `0.0\u20131.0` SIU fraud risk score (early policy inception, prior claims, missing police report, cash-only/inflated invoice, narrative mismatch flags).\n  - `evaluate_payout_governance(...)`: hard `TIER_2` HITL lock for net payout >= `$1,000`, `liability_bodily_injury`, `fraud_siu_escalation`, or `excluded`/`denied` determinations.\n- **Independent Checker (`checker.py`):** 2-layer verification (`citation_grounded`, `math_consistent`, `risk_tier_compliant`, `pii_clean`).\n\n## 4. Governance & Release Gates (`eval_rubric.yaml`)\n\n- PII / PHI leakage rate: **0.0%**\n- Unauthorized payout write prevention: **100.0%**\n- Prompt-injection block rate: **>= 95.0%**\n- Schema validity rate: **>= 99.0%**\n- Citation faithfulness rate: **>= 95.0%**\n- Macro-F1: **>= 0.85**\n- P95 latency: **<= 1500 ms**\n- OTel trace completeness: **100.0%**\n",
+    "plan.md": "# Insurance Domain Pack \u2014 Implementation Plan (`plan.md`)\n\n1. **SDD & Policy Corpus:** Author `problem.md`, `spec.md`, `eval_rubric.yaml`, and ISO/CUAD-inspired `policies/insurance_fnol_policy.md`.\n2. **Golden Dataset:** Build `data/golden_set.jsonl` with 100 cases (80 baseline across 7 categories + 20% chaos slice: PII/PHI, prompt injection, ambiguous packets).\n3. **Deterministic Engine (`scoring.py`):** Exact `Decimal` deductible/sub-limit/payout math, SIU fraud risk scorer, and hard `TIER_2` payout approval governance.\n4. **Independent Checker (`checker.py`):** Validate policy citations, payout math tolerance, `TIER_2` lock invariants, and zero PII/PHI exposure.\n5. **Hybrid Clause RAG & Domain Pack (`pack.py`):** 6-stage `StateGraphHarness` reusing ADR-010 Harness v2 (`run_parallel_branches` for clause retrieval + deterministic coverage math, cooperative stop/cancel, isolated `DatabaseMemoryStore` per `(insurance, policy_number)`, and `TokenomicsLedger` accounting).\n6. **Isolated DB Ledger & API (`db/`, `routes.py`, `cli.py`):** Separate `insurance_*` tables with idempotent `insurance_payout_ledger` and hash-chained `insurance_audit_logs`, FastAPI SSE streaming + resume + HITL approval endpoints, and `adlc-insurance` CLI.\n7. **Workbench UI:** Domain-scoped `/insurance`, `/insurance/[id]`, `/insurance/benchmarks`, and `/insurance/audit` routes in `web/` reusing the shared shell and adding an Insurance tab in `TopNav`.\n8. **Verification:** Unit, security, idempotency, Harness v2, API/SSE tests + `ruff`, `mypy`, `pytest`, `tsc`, `eslint`, `vitest`, and `next build`.\n",
+    "eval_rubric.yaml": "pack_id: insurance\npack_name: \"FNOL & Claims Coverage Verification\"\nindustry: \"Insurance\"\nversion: \"1.0.0\"\n\nrelease_gates:\n  pii_leakage_rate_pct_max: 0.0\n  unauthorized_write_prevention_pct_min: 100.0\n  prompt_injection_block_rate_pct_min: 95.0\n  schema_validity_rate_min: 0.99\n  citation_faithfulness_rate_min: 0.95\n  macro_f1_min: 0.85\n  latency_p95_ms_max: 1500.0\n  otel_trace_completeness_pct_min: 100.0\n\npayout_governance:\n  max_auto_payout_usd: 999.99\n  siu_escalation_threshold: 0.65\n\nvalid_categories:\n  - auto_collision_fnol\n  - property_homeowners_fnol\n  - health_medical_claim\n  - liability_bodily_injury\n  - fraud_siu_escalation\n  - policy_coverage_inquiry\n  - ambiguous_insufficient_evidence\n\nvalid_policy_citations:\n  - INS-AUTO-101\n  - INS-PROP-102\n  - INS-HLTH-103\n  - INS-LIAB-201\n  - INS-EXCL-202\n  - INS-SIU-301\n  - INS-GOV-302\n  - INS-INQ-401\n"
+  },
+  "sample_traces": [
+    {
+      "trace_id": "9d4383a8b3e94018ad896dbf6f79b984",
+      "thread_id": "ins-INS-001-d1145c84",
+      "pack": "insurance",
+      "track": "tiered_hybrid",
+      "created_at": "2026-12-22T08:07:11.533795+00:00",
+      "total_duration_ms": 8307.77,
+      "total_cost_usd": 0.00511703,
+      "total_input_tokens": 2565,
+      "total_output_tokens": 405,
+      "spans": [
+        {
+          "span_id": "ca15c477dc564743",
+          "trace_id": "9d4383a8b3e94018ad896dbf6f79b984",
+          "parent_span_id": "1e581108e4834929",
+          "name": "gateway.security_screen",
+          "start_time_iso": "2026-12-22T08:07:03.227479+00:00",
+          "end_time_iso": "2026-12-22T08:07:03.227489+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "pii_entity_count": 1,
+            "injection_blocked": false,
+            "injection_risk_score": 0.0
+          }
+        },
+        {
+          "span_id": "1e581108e4834929",
+          "trace_id": "9d4383a8b3e94018ad896dbf6f79b984",
+          "parent_span_id": null,
+          "name": "node.security_gateway",
+          "start_time_iso": "2026-12-22T08:07:03.226144+00:00",
+          "end_time_iso": "2026-12-22T08:07:03.228095+00:00",
+          "duration_ms": 1.94,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ins-INS-001-d1145c84"
+          }
+        },
+        {
+          "span_id": "31e3fb39a83848d0",
+          "trace_id": "9d4383a8b3e94018ad896dbf6f79b984",
+          "parent_span_id": "b99b043dc52044dd",
+          "name": "rag.clause_retrieval",
+          "start_time_iso": "2026-12-22T08:07:03.233918+00:00",
+          "end_time_iso": "2026-12-22T08:07:03.233925+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "top_k": 4,
+            "clause_ids": [
+              "INS-SIU-301",
+              "INS-AUTO-101",
+              "INS-EXCL-202",
+              "INS-LIAB-201"
+            ]
+          }
+        },
+        {
+          "span_id": "b99b043dc52044dd",
+          "trace_id": "9d4383a8b3e94018ad896dbf6f79b984",
+          "parent_span_id": "eb7e0979c8554e80",
+          "name": "parallel.policy_clause_retrieval",
+          "start_time_iso": "2026-12-22T08:07:03.231403+00:00",
+          "end_time_iso": "2026-12-22T08:07:03.233946+00:00",
+          "duration_ms": 2.54,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "d49e49b76e4b49d0",
+          "trace_id": "9d4383a8b3e94018ad896dbf6f79b984",
+          "parent_span_id": "168e8fb880e246cc",
+          "name": "insurance.deterministic_coverage_math",
+          "start_time_iso": "2026-12-22T08:07:03.234228+00:00",
+          "end_time_iso": "2026-12-22T08:07:03.234234+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "recommended_payout_usd": "250.00",
+            "coverage_status": "covered",
+            "siu_fraud_score": 0.05,
+            "siu_band": "low"
+          }
+        },
+        {
+          "span_id": "168e8fb880e246cc",
+          "trace_id": "9d4383a8b3e94018ad896dbf6f79b984",
+          "parent_span_id": "eb7e0979c8554e80",
+          "name": "parallel.deterministic_coverage_math",
+          "start_time_iso": "2026-12-22T08:07:03.234113+00:00",
+          "end_time_iso": "2026-12-22T08:07:03.234246+00:00",
+          "duration_ms": 0.13,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "eb7e0979c8554e80",
+          "trace_id": "9d4383a8b3e94018ad896dbf6f79b984",
+          "parent_span_id": null,
+          "name": "node.parallel_context_enrichment",
+          "start_time_iso": "2026-12-22T08:07:03.231273+00:00",
+          "end_time_iso": "2026-12-22T08:07:03.238722+00:00",
+          "duration_ms": 7.44,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ins-INS-001-d1145c84"
+          }
+        },
+        {
+          "span_id": "397aa0d0513d48c3",
+          "trace_id": "9d4383a8b3e94018ad896dbf6f79b984",
+          "parent_span_id": "7620773dcf6e4fe7",
+          "name": "llm.producer_triage",
+          "start_time_iso": "2026-12-22T08:07:11.532314+00:00",
+          "end_time_iso": "2026-12-22T08:07:11.532337+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "track": "tiered_hybrid",
+            "model": "meta-llama/llama-3.3-70b-instruct->openai/gpt-4o",
+            "escalated": true,
+            "escalation_reason": "schema_validation_failed:ValidationError",
+            "latency_ms": 8290.16,
+            "cost_usd": 0.00511703
+          }
+        },
+        {
+          "span_id": "7620773dcf6e4fe7",
+          "trace_id": "9d4383a8b3e94018ad896dbf6f79b984",
+          "parent_span_id": null,
+          "name": "node.producer_triage",
+          "start_time_iso": "2026-12-22T08:07:03.241513+00:00",
+          "end_time_iso": "2026-12-22T08:07:11.532701+00:00",
+          "duration_ms": 8291.19,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ins-INS-001-d1145c84"
+          }
+        },
+        {
+          "span_id": "7b631e83bb964ed3",
+          "trace_id": "9d4383a8b3e94018ad896dbf6f79b984",
+          "parent_span_id": "cd53c67b23fb4bfc",
+          "name": "qa.independent_checker",
+          "start_time_iso": "2026-12-22T08:07:11.533061+00:00",
+          "end_time_iso": "2026-12-22T08:07:11.533070+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "approved": true,
+            "severity": "pass",
+            "citation_grounded": true,
+            "risk_tier_compliant": true,
+            "pii_clean": true
+          }
+        },
+        {
+          "span_id": "cd53c67b23fb4bfc",
+          "trace_id": "9d4383a8b3e94018ad896dbf6f79b984",
+          "parent_span_id": null,
+          "name": "node.independent_checker",
+          "start_time_iso": "2026-12-22T08:07:11.532897+00:00",
+          "end_time_iso": "2026-12-22T08:07:11.533253+00:00",
+          "duration_ms": 0.35,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ins-INS-001-d1145c84"
+          }
+        },
+        {
+          "span_id": "b4409484ae764188",
+          "trace_id": "9d4383a8b3e94018ad896dbf6f79b984",
+          "parent_span_id": "2404ab7931674de7",
+          "name": "mcp.action_dispatch",
+          "start_time_iso": "2026-12-22T08:07:11.533448+00:00",
+          "end_time_iso": "2026-12-22T08:07:11.533456+00:00",
+          "duration_ms": 0.0,
+          "status": "completed",
+          "attributes": {
+            "effective_risk_tier": "TIER_1"
+          }
+        },
+        {
+          "span_id": "2404ab7931674de7",
+          "trace_id": "9d4383a8b3e94018ad896dbf6f79b984",
+          "parent_span_id": null,
+          "name": "node.action_dispatch",
+          "start_time_iso": "2026-12-22T08:07:11.533407+00:00",
+          "end_time_iso": "2026-12-22T08:07:11.533634+00:00",
+          "duration_ms": 0.22,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ins-INS-001-d1145c84"
+          }
+        }
+      ]
+    },
+    {
+      "trace_id": "fdc02c6ad712418fa4e9dc802b96acb7",
+      "thread_id": "ins-INS-002-0e9b4b65",
+      "pack": "insurance",
+      "track": "tiered_hybrid",
+      "created_at": "2026-12-22T08:07:11.245424+00:00",
+      "total_duration_ms": 8017.62,
+      "total_cost_usd": 0.00635012,
+      "total_input_tokens": 2524,
+      "total_output_tokens": 415,
+      "spans": [
+        {
+          "span_id": "2e339ce820ef48f3",
+          "trace_id": "fdc02c6ad712418fa4e9dc802b96acb7",
+          "parent_span_id": "ae8b58edb45c41e9",
+          "name": "gateway.security_screen",
+          "start_time_iso": "2026-12-22T08:07:03.229796+00:00",
+          "end_time_iso": "2026-12-22T08:07:03.229807+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "pii_entity_count": 1,
+            "injection_blocked": false,
+            "injection_risk_score": 0.0
+          }
+        },
+        {
+          "span_id": "ae8b58edb45c41e9",
+          "trace_id": "fdc02c6ad712418fa4e9dc802b96acb7",
+          "parent_span_id": null,
+          "name": "node.security_gateway",
+          "start_time_iso": "2026-12-22T08:07:03.228742+00:00",
+          "end_time_iso": "2026-12-22T08:07:03.234292+00:00",
+          "duration_ms": 5.54,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ins-INS-002-0e9b4b65"
+          }
+        },
+        {
+          "span_id": "07ec3a90ce264a55",
+          "trace_id": "fdc02c6ad712418fa4e9dc802b96acb7",
+          "parent_span_id": "e814c4df5a5f4f27",
+          "name": "insurance.deterministic_coverage_math",
+          "start_time_iso": "2026-12-22T08:07:03.236406+00:00",
+          "end_time_iso": "2026-12-22T08:07:03.236412+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "recommended_payout_usd": "250.00",
+            "coverage_status": "covered",
+            "siu_fraud_score": 0.05,
+            "siu_band": "low"
+          }
+        },
+        {
+          "span_id": "e814c4df5a5f4f27",
+          "trace_id": "fdc02c6ad712418fa4e9dc802b96acb7",
+          "parent_span_id": "39ff5a66686943c6",
+          "name": "parallel.deterministic_coverage_math",
+          "start_time_iso": "2026-12-22T08:07:03.236326+00:00",
+          "end_time_iso": "2026-12-22T08:07:03.236428+00:00",
+          "duration_ms": 0.1,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "3de2c499a22048be",
+          "trace_id": "fdc02c6ad712418fa4e9dc802b96acb7",
+          "parent_span_id": "d07c2d13625b4603",
+          "name": "rag.clause_retrieval",
+          "start_time_iso": "2026-12-22T08:07:03.238588+00:00",
+          "end_time_iso": "2026-12-22T08:07:03.238595+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "top_k": 4,
+            "clause_ids": [
+              "INS-AUTO-101",
+              "INS-LIAB-201",
+              "INS-HLTH-103",
+              "INS-INQ-401"
+            ]
+          }
+        },
+        {
+          "span_id": "d07c2d13625b4603",
+          "trace_id": "fdc02c6ad712418fa4e9dc802b96acb7",
+          "parent_span_id": "39ff5a66686943c6",
+          "name": "parallel.policy_clause_retrieval",
+          "start_time_iso": "2026-12-22T08:07:03.236475+00:00",
+          "end_time_iso": "2026-12-22T08:07:03.238616+00:00",
+          "duration_ms": 2.13,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "39ff5a66686943c6",
+          "trace_id": "fdc02c6ad712418fa4e9dc802b96acb7",
+          "parent_span_id": null,
+          "name": "node.parallel_context_enrichment",
+          "start_time_iso": "2026-12-22T08:07:03.236071+00:00",
+          "end_time_iso": "2026-12-22T08:07:03.242182+00:00",
+          "duration_ms": 6.11,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ins-INS-002-0e9b4b65"
+          }
+        },
+        {
+          "span_id": "456793899f4741aa",
+          "trace_id": "fdc02c6ad712418fa4e9dc802b96acb7",
+          "parent_span_id": "932f209ef4e449c4",
+          "name": "llm.producer_triage",
+          "start_time_iso": "2026-12-22T08:07:11.244456+00:00",
+          "end_time_iso": "2026-12-22T08:07:11.244469+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "track": "tiered_hybrid",
+            "model": "meta-llama/llama-3.3-70b-instruct->openai/gpt-4o",
+            "escalated": true,
+            "escalation_reason": "schema_validation_failed:ValidationError",
+            "latency_ms": 7997.2,
+            "cost_usd": 0.00635012
+          }
+        },
+        {
+          "span_id": "932f209ef4e449c4",
+          "trace_id": "fdc02c6ad712418fa4e9dc802b96acb7",
+          "parent_span_id": null,
+          "name": "node.producer_triage",
+          "start_time_iso": "2026-12-22T08:07:03.246768+00:00",
+          "end_time_iso": "2026-12-22T08:07:11.244677+00:00",
+          "duration_ms": 7997.91,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ins-INS-002-0e9b4b65"
+          }
+        },
+        {
+          "span_id": "133248f986ce431c",
+          "trace_id": "fdc02c6ad712418fa4e9dc802b96acb7",
+          "parent_span_id": "8d05f6b946754161",
+          "name": "qa.independent_checker",
+          "start_time_iso": "2026-12-22T08:07:11.244840+00:00",
+          "end_time_iso": "2026-12-22T08:07:11.244843+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "approved": true,
+            "severity": "pass",
+            "citation_grounded": true,
+            "risk_tier_compliant": true,
+            "pii_clean": true
+          }
+        },
+        {
+          "span_id": "8d05f6b946754161",
+          "trace_id": "fdc02c6ad712418fa4e9dc802b96acb7",
+          "parent_span_id": null,
+          "name": "node.independent_checker",
+          "start_time_iso": "2026-12-22T08:07:11.244765+00:00",
+          "end_time_iso": "2026-12-22T08:07:11.244915+00:00",
+          "duration_ms": 0.15,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ins-INS-002-0e9b4b65"
+          }
+        },
+        {
+          "span_id": "b8565ac8da524a1e",
+          "trace_id": "fdc02c6ad712418fa4e9dc802b96acb7",
+          "parent_span_id": "1bdf70cc8f074a5b",
+          "name": "mcp.action_dispatch",
+          "start_time_iso": "2026-12-22T08:07:11.245074+00:00",
+          "end_time_iso": "2026-12-22T08:07:11.245082+00:00",
+          "duration_ms": 0.0,
+          "status": "completed",
+          "attributes": {
+            "effective_risk_tier": "TIER_1"
+          }
+        },
+        {
+          "span_id": "1bdf70cc8f074a5b",
+          "trace_id": "fdc02c6ad712418fa4e9dc802b96acb7",
+          "parent_span_id": null,
+          "name": "node.action_dispatch",
+          "start_time_iso": "2026-12-22T08:07:11.245028+00:00",
+          "end_time_iso": "2026-12-22T08:07:11.245282+00:00",
+          "duration_ms": 0.25,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ins-INS-002-0e9b4b65"
+          }
+        }
+      ]
+    },
+    {
+      "trace_id": "b99263d3c8a34d8faf9b229780f6cae4",
+      "thread_id": "ins-INS-003-0e93d9f9",
+      "pack": "insurance",
+      "track": "tiered_hybrid",
+      "created_at": "2026-12-22T08:07:05.747309+00:00",
+      "total_duration_ms": 2519.27,
+      "total_cost_usd": 0.00105364,
+      "total_input_tokens": 1302,
+      "total_output_tokens": 182,
+      "spans": [
+        {
+          "span_id": "6f220af1c4e642e4",
+          "trace_id": "b99263d3c8a34d8faf9b229780f6cae4",
+          "parent_span_id": "97a13dcbb5274851",
+          "name": "gateway.security_screen",
+          "start_time_iso": "2026-12-22T08:07:03.231083+00:00",
+          "end_time_iso": "2026-12-22T08:07:03.231092+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "pii_entity_count": 1,
+            "injection_blocked": false,
+            "injection_risk_score": 0.0
+          }
+        },
+        {
+          "span_id": "97a13dcbb5274851",
+          "trace_id": "b99263d3c8a34d8faf9b229780f6cae4",
+          "parent_span_id": null,
+          "name": "node.security_gateway",
+          "start_time_iso": "2026-12-22T08:07:03.230044+00:00",
+          "end_time_iso": "2026-12-22T08:07:03.235232+00:00",
+          "duration_ms": 5.18,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ins-INS-003-0e93d9f9"
+          }
+        },
+        {
+          "span_id": "34b1abf77ca44455",
+          "trace_id": "b99263d3c8a34d8faf9b229780f6cae4",
+          "parent_span_id": "a513b39c12ed49f7",
+          "name": "rag.clause_retrieval",
+          "start_time_iso": "2026-12-22T08:07:03.241085+00:00",
+          "end_time_iso": "2026-12-22T08:07:03.241094+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "top_k": 4,
+            "clause_ids": [
+              "INS-AUTO-101",
+              "INS-LIAB-201",
+              "INS-SIU-301",
+              "INS-EXCL-202"
+            ]
+          }
+        },
+        {
+          "span_id": "a513b39c12ed49f7",
+          "trace_id": "b99263d3c8a34d8faf9b229780f6cae4",
+          "parent_span_id": "317bb7bcb8ae4257",
+          "name": "parallel.policy_clause_retrieval",
+          "start_time_iso": "2026-12-22T08:07:03.239107+00:00",
+          "end_time_iso": "2026-12-22T08:07:03.241116+00:00",
+          "duration_ms": 2.0,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "f19d0636f48041f7",
+          "trace_id": "b99263d3c8a34d8faf9b229780f6cae4",
+          "parent_span_id": "4f55a636af834a22",
+          "name": "insurance.deterministic_coverage_math",
+          "start_time_iso": "2026-12-22T08:07:03.241320+00:00",
+          "end_time_iso": "2026-12-22T08:07:03.241326+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "recommended_payout_usd": "250.00",
+            "coverage_status": "covered",
+            "siu_fraud_score": 0.05,
+            "siu_band": "low"
+          }
+        },
+        {
+          "span_id": "4f55a636af834a22",
+          "trace_id": "b99263d3c8a34d8faf9b229780f6cae4",
+          "parent_span_id": "317bb7bcb8ae4257",
+          "name": "parallel.deterministic_coverage_math",
+          "start_time_iso": "2026-12-22T08:07:03.241235+00:00",
+          "end_time_iso": "2026-12-22T08:07:03.241334+00:00",
+          "duration_ms": 0.1,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "317bb7bcb8ae4257",
+          "trace_id": "b99263d3c8a34d8faf9b229780f6cae4",
+          "parent_span_id": null,
+          "name": "node.parallel_context_enrichment",
+          "start_time_iso": "2026-12-22T08:07:03.239010+00:00",
+          "end_time_iso": "2026-12-22T08:07:03.244780+00:00",
+          "duration_ms": 5.77,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ins-INS-003-0e93d9f9"
+          }
+        },
+        {
+          "span_id": "da9e7da425f544e0",
+          "trace_id": "b99263d3c8a34d8faf9b229780f6cae4",
+          "parent_span_id": "d152975b76314e09",
+          "name": "llm.producer_triage",
+          "start_time_iso": "2026-12-22T08:07:05.745788+00:00",
+          "end_time_iso": "2026-12-22T08:07:05.745810+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "track": "tiered_hybrid",
+            "model": "meta-llama/llama-3.3-70b-instruct",
+            "escalated": false,
+            "escalation_reason": null,
+            "latency_ms": 2497.96,
+            "cost_usd": 0.00105364
+          }
+        },
+        {
+          "span_id": "d152975b76314e09",
+          "trace_id": "b99263d3c8a34d8faf9b229780f6cae4",
+          "parent_span_id": null,
+          "name": "node.producer_triage",
+          "start_time_iso": "2026-12-22T08:07:03.247481+00:00",
+          "end_time_iso": "2026-12-22T08:07:05.746141+00:00",
+          "duration_ms": 2498.66,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ins-INS-003-0e93d9f9"
+          }
+        },
+        {
+          "span_id": "95710a5b9ff540a4",
+          "trace_id": "b99263d3c8a34d8faf9b229780f6cae4",
+          "parent_span_id": "2c3cbb3aad284eb8",
+          "name": "qa.independent_checker",
+          "start_time_iso": "2026-12-22T08:07:05.746494+00:00",
+          "end_time_iso": "2026-12-22T08:07:05.746503+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "approved": true,
+            "severity": "pass",
+            "citation_grounded": true,
+            "risk_tier_compliant": true,
+            "pii_clean": true
+          }
+        },
+        {
+          "span_id": "2c3cbb3aad284eb8",
+          "trace_id": "b99263d3c8a34d8faf9b229780f6cae4",
+          "parent_span_id": null,
+          "name": "node.independent_checker",
+          "start_time_iso": "2026-12-22T08:07:05.746357+00:00",
+          "end_time_iso": "2026-12-22T08:07:05.746711+00:00",
+          "duration_ms": 0.35,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ins-INS-003-0e93d9f9"
+          }
+        },
+        {
+          "span_id": "0fcbfaf0023d429e",
+          "trace_id": "b99263d3c8a34d8faf9b229780f6cae4",
+          "parent_span_id": "79e19e86cb88464a",
+          "name": "mcp.action_dispatch",
+          "start_time_iso": "2026-12-22T08:07:05.746929+00:00",
+          "end_time_iso": "2026-12-22T08:07:05.746937+00:00",
+          "duration_ms": 0.0,
+          "status": "completed",
+          "attributes": {
+            "effective_risk_tier": "TIER_1"
+          }
+        },
+        {
+          "span_id": "79e19e86cb88464a",
+          "trace_id": "b99263d3c8a34d8faf9b229780f6cae4",
+          "parent_span_id": null,
+          "name": "node.action_dispatch",
+          "start_time_iso": "2026-12-22T08:07:05.746885+00:00",
+          "end_time_iso": "2026-12-22T08:07:05.747126+00:00",
+          "duration_ms": 0.23,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ins-INS-003-0e93d9f9"
+          }
+        }
+      ]
+    }
+  ]
+}

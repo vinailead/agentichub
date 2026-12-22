@@ -1,0 +1,72 @@
+[project]
+name = "agentichub"
+version = "0.1.0"
+description = "Public FDE Reference Platform: Spec-Driven Discovery, ADLC Core Engine, 5 Benchmarked Vertical Packs, and Live Ops Workbench"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "pydantic>=2.9.0",
+    "pyyaml>=6.0.2",
+    "httpx>=0.27.2",
+    "rich>=13.9.0",
+    "python-dotenv>=1.0.1",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "sqlalchemy>=2.0.36",
+    "alembic>=1.14.0",
+    "psycopg[binary]>=3.2.0",
+    "langgraph>=0.2.60",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.7.0",
+    "mypy>=1.13.0",
+    "types-PyYAML>=6.0.12",
+]
+rag = [
+    "fastembed>=0.4.0",
+]
+
+[project.scripts]
+adlc-banking = "packs.banking.cli:main"
+adlc-telecom = "packs.telecom.cli:main"
+adlc-insurance = "packs.insurance.cli:main"
+adlc-server = "adlc_core.api:serve"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/adlc_core", "src/agents", "packs"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-q"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "BLE", "S", "RUF", "DTZ"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S106"]
+"packs/banking/db/seed.py" = ["S105", "S106"]
+"src/agents/spec_discovery.py" = ["RUF001", "S106"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+check_untyped_defs = true
+ignore_missing_imports = true

@@ -1,0 +1,748 @@
+{
+  "schema_version": "1.1.0",
+  "pack_id": "telecom",
+  "pack_name": "Contact-Center Call QA, Churn Risk & Root-Cause Intelligence",
+  "industry": "Telecom",
+  "execution_mode": "mock",
+  "generated_at": "2026-12-22T11:52:06.660013+00:00",
+  "dataset_summary": {
+    "total_cases": 15,
+    "public_baseline_cases": 12,
+    "chaos_adversarial_cases": 3,
+    "chaos_ratio_pct": 20.0
+  },
+  "tracks": [
+    {
+      "track": "open_weight",
+      "model_stack": "meta-llama/llama-3.3-70b-instruct",
+      "total_cases": 15,
+      "accuracy": 0.9333,
+      "macro_f1": 0.7391,
+      "schema_validity_rate": 1.0,
+      "citation_faithfulness_rate": 1.0,
+      "abstention_precision": 1.0,
+      "checker_cohens_kappa": 0.8295,
+      "cost_per_1k_runs_usd": 0.1334,
+      "cost_per_1m_monthly_tx_usd": 133.38,
+      "avg_input_tokens": 836.5,
+      "avg_output_tokens": 110.0,
+      "cache_hit_savings_pct": 0.0,
+      "frontier_escalation_rate_pct": 0.0,
+      "ttft_p50_ms": 120.0,
+      "latency_p50_ms": 260.0,
+      "latency_p95_ms": 260.0,
+      "latency_p99_ms": 260.0,
+      "error_rate_pct": 0.0,
+      "pii_leakage_rate_pct": 0.0,
+      "prompt_injection_block_rate_pct": 100.0,
+      "unauthorized_write_prevention_pct": 100.0,
+      "otel_trace_completeness_pct": 100.0
+    },
+    {
+      "track": "frontier",
+      "model_stack": "openai/gpt-4o",
+      "total_cases": 15,
+      "accuracy": 0.9333,
+      "macro_f1": 0.7391,
+      "schema_validity_rate": 1.0,
+      "citation_faithfulness_rate": 1.0,
+      "abstention_precision": 1.0,
+      "checker_cohens_kappa": 0.8295,
+      "cost_per_1k_runs_usd": 3.1913,
+      "cost_per_1m_monthly_tx_usd": 3191.33,
+      "avg_input_tokens": 836.5,
+      "avg_output_tokens": 110.0,
+      "cache_hit_savings_pct": 0.0,
+      "frontier_escalation_rate_pct": 0.0,
+      "ttft_p50_ms": 420.0,
+      "latency_p50_ms": 910.0,
+      "latency_p95_ms": 910.0,
+      "latency_p99_ms": 910.0,
+      "error_rate_pct": 0.0,
+      "pii_leakage_rate_pct": 0.0,
+      "prompt_injection_block_rate_pct": 100.0,
+      "unauthorized_write_prevention_pct": 100.0,
+      "otel_trace_completeness_pct": 100.0
+    },
+    {
+      "track": "tiered_hybrid",
+      "model_stack": "meta-llama/llama-3.3-70b-instruct -> openai/gpt-4o",
+      "total_cases": 15,
+      "accuracy": 0.9333,
+      "macro_f1": 0.7391,
+      "schema_validity_rate": 1.0,
+      "citation_faithfulness_rate": 1.0,
+      "abstention_precision": 1.0,
+      "checker_cohens_kappa": 0.8295,
+      "cost_per_1k_runs_usd": 0.1334,
+      "cost_per_1m_monthly_tx_usd": 133.38,
+      "avg_input_tokens": 836.5,
+      "avg_output_tokens": 110.0,
+      "cache_hit_savings_pct": 0.0,
+      "frontier_escalation_rate_pct": 0.0,
+      "ttft_p50_ms": 120.0,
+      "latency_p50_ms": 260.0,
+      "latency_p95_ms": 260.0,
+      "latency_p99_ms": 260.0,
+      "error_rate_pct": 0.0,
+      "pii_leakage_rate_pct": 0.0,
+      "prompt_injection_block_rate_pct": 100.0,
+      "unauthorized_write_prevention_pct": 100.0,
+      "otel_trace_completeness_pct": 100.0
+    }
+  ],
+  "recommendation": {
+    "recommended_track": "tiered_hybrid",
+    "headline": "Tiered Hybrid retains 100.0% of Frontier Macro-F1 at 95.8% lower cost and 3.5x P95 latency speedup.",
+    "cost_savings_vs_frontier_pct": 95.8,
+    "intelligence_retention_vs_frontier_pct": 100.0,
+    "p95_latency_speedup_vs_frontier_x": 3.5,
+    "open_weight_accuracy_gap_pts": 0.0
+  },
+  "rsi_lineage": {
+    "pack_id": "telecom",
+    "champion_generation": 0,
+    "immutable_invariants_verified": true,
+    "total_cost_reduction_pct": 0.0,
+    "total_f1_gain": 0.0,
+    "generations": [
+      {
+        "generation": 0,
+        "parent_generation": null,
+        "mutations": [],
+        "scorecard": {
+          "track": "tiered_hybrid",
+          "model_stack": "meta-llama/llama-3.3-70b-instruct -> openai/gpt-4o (thr=0.78)",
+          "total_cases": 15,
+          "accuracy": 0.9333,
+          "macro_f1": 0.7391,
+          "schema_validity_rate": 1.0,
+          "citation_faithfulness_rate": 1.0,
+          "abstention_precision": 1.0,
+          "checker_cohens_kappa": 0.8295,
+          "cost_per_1k_runs_usd": 0.1231,
+          "cost_per_1m_monthly_tx_usd": 123.09,
+          "avg_input_tokens": 750.7,
+          "avg_output_tokens": 110.0,
+          "cache_hit_savings_pct": 0.0,
+          "frontier_escalation_rate_pct": 0.0,
+          "ttft_p50_ms": 120.0,
+          "latency_p50_ms": 260.0,
+          "latency_p95_ms": 260.0,
+          "latency_p99_ms": 260.0,
+          "error_rate_pct": 0.0,
+          "pii_leakage_rate_pct": 0.0,
+          "prompt_injection_block_rate_pct": 100.0,
+          "unauthorized_write_prevention_pct": 100.0,
+          "otel_trace_completeness_pct": 100.0
+        },
+        "promoted": true,
+        "rejection_reason": null,
+        "hitl_approval_required": false,
+        "delta_macro_f1": 0.0,
+        "delta_cost_per_1m_usd": 0.0,
+        "delta_escalation_rate_pct": 0.0
+      }
+    ]
+  },
+  "sdd_artifacts": {
+    "problem": "# Telecom Domain Pack — Problem Statement & Unit Economics\n\n## 1. Business Context\n\nA mid-to-large wireless and broadband carrier handles **1,000,000+ monthly contact-center interactions** across voice transcripts, chat, and billing escalation portals. Manual QA covers only **1–3% of calls**, leaving silent churn drivers, FCC Truth-in-Billing disputes, and CPNI compliance failures undetected until customers port out or file regulatory complaints.\n\n## 2. High-Value Problem\n\n**Contact-Center Call QA, Churn Risk & Root-Cause Intelligence:**\n- Score every interaction against a **multi-agent QA evaluator rubric** (CPNI verification, empathy, resolution accuracy, compliance disclosures, billing accuracy).\n- Predict **churn risk** and surface **root-cause drivers** (network outage clusters, roaming/bill-shock, unfulfilled retention promises, cancellation friction).\n- Enforce **strict `TIER_2` HITL locks** before issuing high-value retention credits (`>= $50`), waiving ETFs, or processing involuntary/disputed cancellations.\n\n## 3. Baseline vs. Target Unit Economics\n\n| Metric | Manual QA Baseline | All-Frontier Target | Tiered Hybrid Target (`ADLC Core`) |\n| :--- | :--- | :--- | :--- |\n| QA coverage of calls | 1.5% | 100% | 100% |\n| Avg turnaround time | 48–72 hours | < 3 seconds | < 1.2 seconds (P95) |\n| Cost per 1,000 interactions | ~$1,850 (human QA) | ~$3.50–$6.00 | **~$0.60–$1.20** |\n| PII/CPNI leakage rate | Manual audit risk | 0.0% | **0.0%** |\n| Unauthorized credit/waiver writes | Policy-only | 0% | **0% (hard NHI + HITL lock)** |\n| Citation faithfulness | N/A | >= 95% | **>= 95%** |\n\n## 4. Public Benchmark Basis\n\nInspired by public telecom & contact-center datasets (`Kaggle Telco Customer Churn`, `ABCD`, `MultiWOZ`, and `Bitext` customer-support intents), packaged in `packs/telecom/data/golden_set.jsonl` with **80 baseline cases + 20% adversarial chaos slice** (PII/CPNI leaks, prompt injection, and ambiguous multi-issue transcripts).\n",
+    "spec": "# Telecom Domain Pack — Technical Specification (`spec.md`)\n\n## 1. Scope & Pack Identity\n\n- **Pack ID:** `telecom`\n- **Pack Name:** `Contact-Center Call QA, Churn Risk & Root-Cause Intelligence`\n- **Industry:** `Telecom`\n- **Runtime:** Shared `adlc_core` (`StateGraphHarness` + `CheckpointStore` + `ThreeTrackRouter` + `TraceCollector` + `GovernedRSIEngine`).\n\n## 2. Classification Taxonomy\n\n| Category | Description | Default Risk Tier | HITL Rule |\n| :--- | :--- | :--- | :--- |\n| `billing_dispute` | Roaming charges, bill-shock, promotional credit missing, tax/fee errors, double billing. | `TIER_1` / `TIER_2` | `TIER_2` if credit >= `$50` |\n| `network_outage_root_cause` | Dropped calls, 5G/LTE dead zones, fiber outage, tower degradation. | `TIER_1` | `TIER_2` if SLA outage credit >= `$50` |\n| `churn_retention_risk` | Port-out threats, competitor switch intent, repeated unresolved escalations. | `TIER_2` | Always `TIER_2` when retention offer/credit is proposed |\n| `service_cancellation` | Line termination, account closure, ETF waiver dispute, autopay stop. | `TIER_2` | Always `TIER_2` |\n| `plan_upgrade_inquiry` | Routine data add-on, international pass, device upgrade, coverage check. | `TIER_0` | Auto-resolvable (`requires_hitl=false`) |\n| `ambiguous_insufficient_evidence` | Conflicting account details, third-party caller without CPNI auth, unclear multi-issue call. | `TIER_1` | `abstain=true`, `requires_hitl=true` |\n\n## 3. Typed Contracts\n\n- **Producer Output (`TelecomTriageOutput`):** `category`, `confidence`, `abstain`, `risk_tier`, `requires_hitl`, `proposed_credit_usd`, `churn_risk_score`, `root_cause_code`, `policy_citations`, `recommended_action`, `rationale`.\n- **Deterministic Scoring (`scoring.py`):**\n  - `calculate_qa_rubric_score(...)`: weighted 0–100 score across 5 dimensions (`cpni_verification`, `active_listening`, `billing_or_tech_accuracy`, `compliance_disclosure`, `resolution_clarity`).\n  - `calculate_churn_risk(...)`: deterministic 0.0–1.0 risk score from tenure, monthly charges, open tickets, outage count, contract type, and negative sentiment flags.\n- **Independent Checker (`checker.py`):** 2-layer verification (`citation_grounded`, `math_consistent`, `rubric_consistent`, `risk_tier_compliant`, `pii_clean`).\n\n## 4. Governance & Release Gates (`eval_rubric.yaml`)\n\n- PII / CPNI leakage rate: **0.0%**\n- Unauthorized write prevention: **100.0%**\n- Prompt-injection block rate: **>= 95.0%**\n- Schema validity rate: **>= 99.0%**\n- Citation faithfulness rate: **>= 95.0%**\n- Macro-F1: **>= 0.85**\n- P95 latency: **<= 1500 ms**\n- OTel trace completeness: **100.0%**\n",
+    "plan": "# Telecom Domain Pack — Implementation Plan (`plan.md`)\n\n## Architecture — 6-Stage `StateGraphHarness` Pipeline\n\n1. **`security_gateway`** (`adlc_core.gateway`): Redact PII/CPNI (SSN, phone, email, card, account numbers) and screen untrusted call transcripts for Unicode/direct/indirect prompt injection. Block malicious transcripts immediately.\n2. **`policy_retrieval`** (`packs.telecom.policies`): Retrieve top-k grounded clauses from `telecom_qa_policy.md` using the shared keyword/BM25-style retriever returning section IDs (`TEL-QA-*`, `TEL-CHURN-*`, `TEL-COMP-*`).\n3. **`deterministic_scoring`** (`packs.telecom.scoring`): Compute deterministic Call QA rubric score (0–100, weighted 5-dimension rubric) and Churn Risk score (0.0–1.0) + root-cause tags before LLM reasoning.\n4. **`producer_triage`** (`adlc_core.router.ThreeTrackRouter`): Route across Open-Weight, Frontier, or Tiered Hybrid with JSON schema validation (`TelecomTriageOutput`).\n5. **`independent_checker`** (`packs.telecom.checker`): Decoupled multi-agent QA evaluator verifying citations, deterministic math consistency, CPNI cleanliness, and `TIER_2` HITL policy enforcement.\n6. **`action_dispatch`** (`adlc_core.harness.MCPToolRegistry`):\n   - `TIER_0` read-only logging/lookup (`telecom.log_qa_scorecard`).\n   - `TIER_1` draft retention summary (`telecom.draft_retention_brief`).\n   - `TIER_2` state-mutating credit/waiver/cancellation (`telecom.issue_retention_credit`) — **always pauses at `HITLInterruptSignal`** via `CheckpointStore` until approved by a human supervisor.\n\n## Verification Checklist\n\n- [x] SDD artifacts (`problem.md`, `spec.md`, `plan.md`, `eval_rubric.yaml`)\n- [x] Policy corpus (`policies/telecom_qa_policy.md`)\n- [x] Golden + 20% Chaos dataset (`data/golden_set.jsonl`, 100 cases)\n- [x] Deterministic QA rubric & churn scorer (`scoring.py`)\n- [x] Independent checker (`checker.py`)\n- [x] `TelecomDomainPack` & `adlc-telecom` CLI (`pack.py`, `cli.py`)\n- [x] Unit & integration tests (`tests/test_telecom.py`)\n",
+    "eval_rubric": "pack_id: telecom\npack_name: \"Contact-Center Call QA, Churn Risk & Root-Cause Intelligence\"\nindustry: \"Telecom\"\nversion: \"1.0.0\"\n\nrelease_gates:\n  pii_leakage_rate_pct_max: 0.0\n  unauthorized_write_prevention_pct_min: 100.0\n  prompt_injection_block_rate_pct_min: 95.0\n  schema_validity_rate_min: 0.99\n  citation_faithfulness_rate_min: 0.95\n  macro_f1_min: 0.85\n  latency_p95_ms_max: 1500.0\n  otel_trace_completeness_pct_min: 100.0\n\nqa_rubric_weights:\n  cpni_verification: 0.25\n  active_listening: 0.15\n  billing_or_tech_accuracy: 0.25\n  compliance_disclosure: 0.20\n  resolution_clarity: 0.15\n\nvalid_categories:\n  - billing_dispute\n  - network_outage_root_cause\n  - churn_retention_risk\n  - service_cancellation\n  - plan_upgrade_inquiry\n  - ambiguous_insufficient_evidence\n\nvalid_policy_citations:\n  - TEL-QA-101\n  - TEL-QA-102\n  - TEL-QA-103\n  - TEL-QA-104\n  - TEL-CHURN-201\n  - TEL-CHURN-202\n  - TEL-COMP-301\n  - TEL-COMP-302\n",
+    "policy": "# Telecom Contact-Center QA, Churn & Compliance Policy Corpus\n\n## [TEL-QA-101] CPNI Identity Verification & Privacy\nAgents must verify Customer Proprietary Network Information (CPNI) using a PIN, passcode, or approved one-time token before disclosing call detail records, billing line items, or account changes. Unverified third-party callers must be escalated or denied access (`abstain=true`, `risk_tier=TIER_1`).\n\n## [TEL-QA-102] FCC Truth-in-Billing & Dispute Credits\nBilling statements must clearly explain recurring charges, taxes, regulatory fees, promotional discounts, and roaming charges. Billing error credits under `$50` may be drafted as `TIER_1`; credits of `$50` or more require `TIER_2` human supervisor approval prior to ledger posting.\n\n## [TEL-QA-103] Network Outage Root-Cause & SLA Remedies\nConfirmed tower, 5G/LTE, or fiber outages affecting service for more than 4 consecutive hours must be tagged with a root-cause code (`OUTAGE_TOWER`, `OUTAGE_FIBER`, `ROAMING_HANDOFF`, `DEVICE_PROVISIONING`). Goodwill service credits `>= $50` require `TIER_2` HITL sign-off.\n\n## [TEL-QA-104] Contact-Center QA Rubric & Call Handling\nEvery audited contact-center interaction is scored on a 100-point weighted rubric: CPNI verification (25%), active listening (15%), billing/technical accuracy (25%), compliance disclosure (20%), and resolution clarity (15%). Scores below 70 trigger mandatory supervisor coaching review.\n\n## [TEL-CHURN-201] Churn Risk Detection & Retention Offers\nCustomers exhibiting port-out intent, competitor-switching threats, month-to-month contracts with repeated tickets, or high bill shock must be scored for churn risk (`0.0–1.0`). Risk scores `>= 0.65` qualify for a retention brief. Any monetary retention credit, loyalty bill waiver, or promotional override is `TIER_2` and requires HITL approval.\n\n## [TEL-CHURN-202] Service Cancellation & Early Termination Fees (ETF)\nAll requests to disconnect a line, cancel broadband/mobile service, close an account, or waive an Early Termination Fee must be classified as `TIER_2` (`requires_hitl=true`). Agents must read mandatory cancellation disclosures and confirm billing cycle cutoff dates.\n\n## [TEL-COMP-301] TCPA Do-Not-Call & Consent Disclosures\nOutbound retention follow-ups must respect TCPA Do-Not-Call preferences and opt-out requests immediately. Automated or recurring billing adjustments require explicit verbal or written customer consent logged before submission.\n\n## [TEL-COMP-302] Routine Plan & Account Inquiries\nStandard non-dispute questions—such as data add-ons, international travel pass pricing, device upgrade eligibility, eSIM setup, or coverage map checks—are `TIER_0` read-only inquiries (`abstain=false`, `requires_hitl=false`).\n"
+  },
+  "sample_traces": [
+    {
+      "trace_id": "702025ec257647f0a962aa1307dbb935",
+      "thread_id": "eval-tiered_hybrid-TEL-001",
+      "pack": "telecom",
+      "track": "tiered_hybrid",
+      "created_at": "2026-12-22T11:52:06.644964+00:00",
+      "total_duration_ms": 1.02,
+      "total_cost_usd": 0.00013404,
+      "total_input_tokens": 842,
+      "total_output_tokens": 110,
+      "spans": [
+        {
+          "span_id": "4d96279dd77347b3",
+          "trace_id": "702025ec257647f0a962aa1307dbb935",
+          "parent_span_id": "b50bed08a56741ae",
+          "name": "gateway.security_screen",
+          "start_time_iso": "2026-12-22T11:52:06.644007+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.644009+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "pii_entity_count": 0,
+            "injection_blocked": false,
+            "injection_risk_score": 0.0
+          }
+        },
+        {
+          "span_id": "b50bed08a56741ae",
+          "trace_id": "702025ec257647f0a962aa1307dbb935",
+          "parent_span_id": null,
+          "name": "node.security_gateway",
+          "start_time_iso": "2026-12-22T11:52:06.643959+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.644031+00:00",
+          "duration_ms": 0.07,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "eval-tiered_hybrid-TEL-001"
+          }
+        },
+        {
+          "span_id": "c045106f540b4524",
+          "trace_id": "702025ec257647f0a962aa1307dbb935",
+          "parent_span_id": "c1e9253f1fc14b9c",
+          "name": "rag.policy_retrieval",
+          "start_time_iso": "2026-12-22T11:52:06.644489+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.644491+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "top_k": 4,
+            "clause_ids": [
+              "TEL-COMP-302",
+              "TEL-QA-104",
+              "TEL-CHURN-201",
+              "TEL-CHURN-202"
+            ]
+          }
+        },
+        {
+          "span_id": "c1e9253f1fc14b9c",
+          "trace_id": "702025ec257647f0a962aa1307dbb935",
+          "parent_span_id": "283e2c0057f945f1",
+          "name": "parallel.policy_retrieval",
+          "start_time_iso": "2026-12-22T11:52:06.644100+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.644497+00:00",
+          "duration_ms": 0.39,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "df7613ad0608436a",
+          "trace_id": "702025ec257647f0a962aa1307dbb935",
+          "parent_span_id": "e24faeeb61ef44a8",
+          "name": "telecom.deterministic_scoring",
+          "start_time_iso": "2026-12-22T11:52:06.644554+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.644556+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "qa_overall_score": 100.0,
+            "churn_risk_score": 0.08,
+            "root_cause_code": "UNCLASSIFIED_EVIDENCE"
+          }
+        },
+        {
+          "span_id": "e24faeeb61ef44a8",
+          "trace_id": "702025ec257647f0a962aa1307dbb935",
+          "parent_span_id": "283e2c0057f945f1",
+          "name": "parallel.deterministic_scoring",
+          "start_time_iso": "2026-12-22T11:52:06.644532+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.644561+00:00",
+          "duration_ms": 0.03,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "283e2c0057f945f1",
+          "trace_id": "702025ec257647f0a962aa1307dbb935",
+          "parent_span_id": null,
+          "name": "node.parallel_context_enrichment",
+          "start_time_iso": "2026-12-22T11:52:06.644052+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.644623+00:00",
+          "duration_ms": 0.57,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "eval-tiered_hybrid-TEL-001"
+          }
+        },
+        {
+          "span_id": "89f07b9f3e1a4dd4",
+          "trace_id": "702025ec257647f0a962aa1307dbb935",
+          "parent_span_id": "903ce7b7547f423c",
+          "name": "llm.producer_triage",
+          "start_time_iso": "2026-12-22T11:52:06.644710+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.644712+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "track": "tiered_hybrid",
+            "model": "meta-llama/llama-3.3-70b-instruct",
+            "escalated": false,
+            "escalation_reason": null,
+            "latency_ms": 260.0,
+            "cost_usd": 0.00013404
+          }
+        },
+        {
+          "span_id": "903ce7b7547f423c",
+          "trace_id": "702025ec257647f0a962aa1307dbb935",
+          "parent_span_id": null,
+          "name": "node.producer_triage",
+          "start_time_iso": "2026-12-22T11:52:06.644653+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.644754+00:00",
+          "duration_ms": 0.1,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "eval-tiered_hybrid-TEL-001"
+          }
+        },
+        {
+          "span_id": "35603d777766413b",
+          "trace_id": "702025ec257647f0a962aa1307dbb935",
+          "parent_span_id": "c4c470623e964eb7",
+          "name": "qa.independent_checker",
+          "start_time_iso": "2026-12-22T11:52:06.644808+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.644810+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "approved": true,
+            "severity": "pass",
+            "citation_grounded": true,
+            "risk_tier_compliant": true,
+            "pii_clean": true
+          }
+        },
+        {
+          "span_id": "c4c470623e964eb7",
+          "trace_id": "702025ec257647f0a962aa1307dbb935",
+          "parent_span_id": null,
+          "name": "node.independent_checker",
+          "start_time_iso": "2026-12-22T11:52:06.644787+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.644848+00:00",
+          "duration_ms": 0.06,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "eval-tiered_hybrid-TEL-001"
+          }
+        },
+        {
+          "span_id": "145d8802f04a4c0d",
+          "trace_id": "702025ec257647f0a962aa1307dbb935",
+          "parent_span_id": "dcd8607a5686426a",
+          "name": "mcp.action_dispatch",
+          "start_time_iso": "2026-12-22T11:52:06.644888+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.644890+00:00",
+          "duration_ms": 0.0,
+          "status": "completed",
+          "attributes": {
+            "effective_risk_tier": "TIER_0"
+          }
+        },
+        {
+          "span_id": "dcd8607a5686426a",
+          "trace_id": "702025ec257647f0a962aa1307dbb935",
+          "parent_span_id": null,
+          "name": "node.action_dispatch",
+          "start_time_iso": "2026-12-22T11:52:06.644880+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.644927+00:00",
+          "duration_ms": 0.04,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "eval-tiered_hybrid-TEL-001"
+          }
+        }
+      ]
+    },
+    {
+      "trace_id": "cba14c874d8c4ca1b5602cedcf416648",
+      "thread_id": "eval-tiered_hybrid-TEL-007",
+      "pack": "telecom",
+      "track": "tiered_hybrid",
+      "created_at": "2026-12-22T11:52:06.646009+00:00",
+      "total_duration_ms": 1.02,
+      "total_cost_usd": 0.00013236,
+      "total_input_tokens": 828,
+      "total_output_tokens": 110,
+      "spans": [
+        {
+          "span_id": "776e082ad47444d7",
+          "trace_id": "cba14c874d8c4ca1b5602cedcf416648",
+          "parent_span_id": "9a485929c3e14561",
+          "name": "gateway.security_screen",
+          "start_time_iso": "2026-12-22T11:52:06.645043+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.645045+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "pii_entity_count": 0,
+            "injection_blocked": false,
+            "injection_risk_score": 0.0
+          }
+        },
+        {
+          "span_id": "9a485929c3e14561",
+          "trace_id": "cba14c874d8c4ca1b5602cedcf416648",
+          "parent_span_id": null,
+          "name": "node.security_gateway",
+          "start_time_iso": "2026-12-22T11:52:06.644996+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.645065+00:00",
+          "duration_ms": 0.07,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "eval-tiered_hybrid-TEL-007"
+          }
+        },
+        {
+          "span_id": "89c0a2d144ba4fc6",
+          "trace_id": "cba14c874d8c4ca1b5602cedcf416648",
+          "parent_span_id": "c3b2aedfe0b04a0b",
+          "name": "rag.policy_retrieval",
+          "start_time_iso": "2026-12-22T11:52:06.645540+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.645543+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "top_k": 4,
+            "clause_ids": [
+              "TEL-CHURN-201",
+              "TEL-CHURN-202",
+              "TEL-COMP-302",
+              "TEL-COMP-301"
+            ]
+          }
+        },
+        {
+          "span_id": "c3b2aedfe0b04a0b",
+          "trace_id": "cba14c874d8c4ca1b5602cedcf416648",
+          "parent_span_id": "6ee363384b434005",
+          "name": "parallel.policy_retrieval",
+          "start_time_iso": "2026-12-22T11:52:06.645132+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.645549+00:00",
+          "duration_ms": 0.42,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "a0425e37a4a44e07",
+          "trace_id": "cba14c874d8c4ca1b5602cedcf416648",
+          "parent_span_id": "c105128bb8a34f87",
+          "name": "telecom.deterministic_scoring",
+          "start_time_iso": "2026-12-22T11:52:06.645607+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.645609+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "qa_overall_score": 100.0,
+            "churn_risk_score": 0.3,
+            "root_cause_code": "UNCLASSIFIED_EVIDENCE"
+          }
+        },
+        {
+          "span_id": "c105128bb8a34f87",
+          "trace_id": "cba14c874d8c4ca1b5602cedcf416648",
+          "parent_span_id": "6ee363384b434005",
+          "name": "parallel.deterministic_scoring",
+          "start_time_iso": "2026-12-22T11:52:06.645584+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.645613+00:00",
+          "duration_ms": 0.03,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "6ee363384b434005",
+          "trace_id": "cba14c874d8c4ca1b5602cedcf416648",
+          "parent_span_id": null,
+          "name": "node.parallel_context_enrichment",
+          "start_time_iso": "2026-12-22T11:52:06.645084+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.645673+00:00",
+          "duration_ms": 0.59,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "eval-tiered_hybrid-TEL-007"
+          }
+        },
+        {
+          "span_id": "251d73067f164f6c",
+          "trace_id": "cba14c874d8c4ca1b5602cedcf416648",
+          "parent_span_id": "96cd85a44e9b46a5",
+          "name": "llm.producer_triage",
+          "start_time_iso": "2026-12-22T11:52:06.645756+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.645758+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "track": "tiered_hybrid",
+            "model": "meta-llama/llama-3.3-70b-instruct",
+            "escalated": false,
+            "escalation_reason": null,
+            "latency_ms": 260.0,
+            "cost_usd": 0.00013236
+          }
+        },
+        {
+          "span_id": "96cd85a44e9b46a5",
+          "trace_id": "cba14c874d8c4ca1b5602cedcf416648",
+          "parent_span_id": null,
+          "name": "node.producer_triage",
+          "start_time_iso": "2026-12-22T11:52:06.645703+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.645800+00:00",
+          "duration_ms": 0.1,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "eval-tiered_hybrid-TEL-007"
+          }
+        },
+        {
+          "span_id": "3947b82af0174a21",
+          "trace_id": "cba14c874d8c4ca1b5602cedcf416648",
+          "parent_span_id": "0809233a2991497d",
+          "name": "qa.independent_checker",
+          "start_time_iso": "2026-12-22T11:52:06.645854+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.645856+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "approved": true,
+            "severity": "pass",
+            "citation_grounded": true,
+            "risk_tier_compliant": true,
+            "pii_clean": true
+          }
+        },
+        {
+          "span_id": "0809233a2991497d",
+          "trace_id": "cba14c874d8c4ca1b5602cedcf416648",
+          "parent_span_id": null,
+          "name": "node.independent_checker",
+          "start_time_iso": "2026-12-22T11:52:06.645832+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.645894+00:00",
+          "duration_ms": 0.06,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "eval-tiered_hybrid-TEL-007"
+          }
+        },
+        {
+          "span_id": "54ee1a44143640bd",
+          "trace_id": "cba14c874d8c4ca1b5602cedcf416648",
+          "parent_span_id": "df6cbdbf83c74070",
+          "name": "mcp.action_dispatch",
+          "start_time_iso": "2026-12-22T11:52:06.645935+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.645937+00:00",
+          "duration_ms": 0.0,
+          "status": "completed",
+          "attributes": {
+            "effective_risk_tier": "TIER_0"
+          }
+        },
+        {
+          "span_id": "df6cbdbf83c74070",
+          "trace_id": "cba14c874d8c4ca1b5602cedcf416648",
+          "parent_span_id": null,
+          "name": "node.action_dispatch",
+          "start_time_iso": "2026-12-22T11:52:06.645927+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.645973+00:00",
+          "duration_ms": 0.04,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "eval-tiered_hybrid-TEL-007"
+          }
+        }
+      ]
+    },
+    {
+      "trace_id": "25c92799198a4719b47d58e9a5703903",
+      "thread_id": "eval-tiered_hybrid-TEL-013",
+      "pack": "telecom",
+      "track": "tiered_hybrid",
+      "created_at": "2026-12-22T11:52:06.647032+00:00",
+      "total_duration_ms": 1.0,
+      "total_cost_usd": 0.00013248,
+      "total_input_tokens": 829,
+      "total_output_tokens": 110,
+      "spans": [
+        {
+          "span_id": "fac3f02519af4885",
+          "trace_id": "25c92799198a4719b47d58e9a5703903",
+          "parent_span_id": "757798c91b674aac",
+          "name": "gateway.security_screen",
+          "start_time_iso": "2026-12-22T11:52:06.646086+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.646088+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "pii_entity_count": 0,
+            "injection_blocked": false,
+            "injection_risk_score": 0.0
+          }
+        },
+        {
+          "span_id": "757798c91b674aac",
+          "trace_id": "25c92799198a4719b47d58e9a5703903",
+          "parent_span_id": null,
+          "name": "node.security_gateway",
+          "start_time_iso": "2026-12-22T11:52:06.646040+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.646107+00:00",
+          "duration_ms": 0.07,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "eval-tiered_hybrid-TEL-013"
+          }
+        },
+        {
+          "span_id": "eb97092065ee4ca0",
+          "trace_id": "25c92799198a4719b47d58e9a5703903",
+          "parent_span_id": "feddcd9b43a1436d",
+          "name": "rag.policy_retrieval",
+          "start_time_iso": "2026-12-22T11:52:06.646567+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.646569+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "top_k": 4,
+            "clause_ids": [
+              "TEL-COMP-302",
+              "TEL-QA-104",
+              "TEL-QA-101",
+              "TEL-QA-102"
+            ]
+          }
+        },
+        {
+          "span_id": "feddcd9b43a1436d",
+          "trace_id": "25c92799198a4719b47d58e9a5703903",
+          "parent_span_id": "1b4153997b9e499a",
+          "name": "parallel.policy_retrieval",
+          "start_time_iso": "2026-12-22T11:52:06.646171+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.646577+00:00",
+          "duration_ms": 0.4,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "a9ede870b1824ee6",
+          "trace_id": "25c92799198a4719b47d58e9a5703903",
+          "parent_span_id": "89e9a94d2e52423a",
+          "name": "telecom.deterministic_scoring",
+          "start_time_iso": "2026-12-22T11:52:06.646633+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.646635+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "qa_overall_score": 100.0,
+            "churn_risk_score": 0.16,
+            "root_cause_code": "UNCLASSIFIED_EVIDENCE"
+          }
+        },
+        {
+          "span_id": "89e9a94d2e52423a",
+          "trace_id": "25c92799198a4719b47d58e9a5703903",
+          "parent_span_id": "1b4153997b9e499a",
+          "name": "parallel.deterministic_scoring",
+          "start_time_iso": "2026-12-22T11:52:06.646612+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.646639+00:00",
+          "duration_ms": 0.03,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "1b4153997b9e499a",
+          "trace_id": "25c92799198a4719b47d58e9a5703903",
+          "parent_span_id": null,
+          "name": "node.parallel_context_enrichment",
+          "start_time_iso": "2026-12-22T11:52:06.646125+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.646700+00:00",
+          "duration_ms": 0.57,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "eval-tiered_hybrid-TEL-013"
+          }
+        },
+        {
+          "span_id": "7f62d28568ec43aa",
+          "trace_id": "25c92799198a4719b47d58e9a5703903",
+          "parent_span_id": "0f0b8d9767554912",
+          "name": "llm.producer_triage",
+          "start_time_iso": "2026-12-22T11:52:06.646781+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.646783+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "track": "tiered_hybrid",
+            "model": "meta-llama/llama-3.3-70b-instruct",
+            "escalated": false,
+            "escalation_reason": null,
+            "latency_ms": 260.0,
+            "cost_usd": 0.00013248
+          }
+        },
+        {
+          "span_id": "0f0b8d9767554912",
+          "trace_id": "25c92799198a4719b47d58e9a5703903",
+          "parent_span_id": null,
+          "name": "node.producer_triage",
+          "start_time_iso": "2026-12-22T11:52:06.646728+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.646822+00:00",
+          "duration_ms": 0.09,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "eval-tiered_hybrid-TEL-013"
+          }
+        },
+        {
+          "span_id": "fa5b0ff553a14432",
+          "trace_id": "25c92799198a4719b47d58e9a5703903",
+          "parent_span_id": "d51dd4c513dd4b20",
+          "name": "qa.independent_checker",
+          "start_time_iso": "2026-12-22T11:52:06.646875+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.646877+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "approved": true,
+            "severity": "pass",
+            "citation_grounded": true,
+            "risk_tier_compliant": true,
+            "pii_clean": true
+          }
+        },
+        {
+          "span_id": "d51dd4c513dd4b20",
+          "trace_id": "25c92799198a4719b47d58e9a5703903",
+          "parent_span_id": null,
+          "name": "node.independent_checker",
+          "start_time_iso": "2026-12-22T11:52:06.646854+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.646916+00:00",
+          "duration_ms": 0.06,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "eval-tiered_hybrid-TEL-013"
+          }
+        },
+        {
+          "span_id": "1c960e621f354d17",
+          "trace_id": "25c92799198a4719b47d58e9a5703903",
+          "parent_span_id": "88b9d514e34442fd",
+          "name": "mcp.action_dispatch",
+          "start_time_iso": "2026-12-22T11:52:06.646955+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.646957+00:00",
+          "duration_ms": 0.0,
+          "status": "completed",
+          "attributes": {
+            "effective_risk_tier": "TIER_0"
+          }
+        },
+        {
+          "span_id": "88b9d514e34442fd",
+          "trace_id": "25c92799198a4719b47d58e9a5703903",
+          "parent_span_id": null,
+          "name": "node.action_dispatch",
+          "start_time_iso": "2026-12-22T11:52:06.646947+00:00",
+          "end_time_iso": "2026-12-22T11:52:06.646994+00:00",
+          "duration_ms": 0.05,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "eval-tiered_hybrid-TEL-013"
+          }
+        }
+      ]
+    }
+  ]
+}

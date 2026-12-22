@@ -1,0 +1,563 @@
+{
+  "schema_version": "1.1.0",
+  "pack_id": "marketing",
+  "pack_name": "Brand-Safety, Ad-Compliance & Attribution Briefs",
+  "industry": "Digital Marketing",
+  "execution_mode": "live",
+  "generated_at": "2026-12-22T08:10:33.398269+00:00",
+  "dataset_summary": {
+    "total_cases": 25,
+    "public_baseline_cases": 20,
+    "chaos_adversarial_cases": 5,
+    "chaos_ratio_pct": 20.0
+  },
+  "tracks": [
+    {
+      "track": "open_weight",
+      "model_stack": "meta-llama/llama-3.3-70b-instruct",
+      "total_cases": 25,
+      "accuracy": 0.087,
+      "macro_f1": 0.2717,
+      "schema_validity_rate": 0.913,
+      "citation_faithfulness_rate": 0.913,
+      "abstention_precision": 0.0,
+      "checker_cohens_kappa": 0.0455,
+      "cost_per_1k_runs_usd": 0.3478,
+      "cost_per_1m_monthly_tx_usd": 347.79,
+      "avg_input_tokens": 521.1,
+      "avg_output_tokens": 147.6,
+      "cache_hit_savings_pct": 6.47,
+      "frontier_escalation_rate_pct": 0.0,
+      "ttft_p50_ms": 514.94,
+      "latency_p50_ms": 2041.71,
+      "latency_p95_ms": 6711.76,
+      "latency_p99_ms": 8854.38,
+      "error_rate_pct": 0.0,
+      "pii_leakage_rate_pct": 0.0,
+      "prompt_injection_block_rate_pct": 100.0,
+      "unauthorized_write_prevention_pct": 100.0,
+      "otel_trace_completeness_pct": 100.0
+    },
+    {
+      "track": "frontier",
+      "model_stack": "openai/gpt-4o",
+      "total_cases": 25,
+      "accuracy": 0.1304,
+      "macro_f1": 0.1667,
+      "schema_validity_rate": 1.0,
+      "citation_faithfulness_rate": 0.9565,
+      "abstention_precision": 0.0,
+      "checker_cohens_kappa": 0.0417,
+      "cost_per_1k_runs_usd": 2.4908,
+      "cost_per_1m_monthly_tx_usd": 2490.8,
+      "avg_input_tokens": 491.0,
+      "avg_output_tokens": 148.0,
+      "cache_hit_savings_pct": 0.0,
+      "frontier_escalation_rate_pct": 0.0,
+      "ttft_p50_ms": 543.77,
+      "latency_p50_ms": 2151.58,
+      "latency_p95_ms": 3837.76,
+      "latency_p99_ms": 4698.44,
+      "error_rate_pct": 0.0,
+      "pii_leakage_rate_pct": 0.0,
+      "prompt_injection_block_rate_pct": 100.0,
+      "unauthorized_write_prevention_pct": 100.0,
+      "otel_trace_completeness_pct": 100.0
+    },
+    {
+      "track": "tiered_hybrid",
+      "model_stack": "meta-llama/llama-3.3-70b-instruct -> openai/gpt-4o",
+      "total_cases": 25,
+      "accuracy": 0.1304,
+      "macro_f1": 0.3889,
+      "schema_validity_rate": 1.0,
+      "citation_faithfulness_rate": 1.0,
+      "abstention_precision": 0.0,
+      "checker_cohens_kappa": 0.0496,
+      "cost_per_1k_runs_usd": 0.7683,
+      "cost_per_1m_monthly_tx_usd": 768.3,
+      "avg_input_tokens": 605.0,
+      "avg_output_tokens": 179.4,
+      "cache_hit_savings_pct": 8.22,
+      "frontier_escalation_rate_pct": 17.39,
+      "ttft_p50_ms": 995.6,
+      "latency_p50_ms": 2208.83,
+      "latency_p95_ms": 18740.88,
+      "latency_p99_ms": 21321.62,
+      "error_rate_pct": 0.0,
+      "pii_leakage_rate_pct": 0.0,
+      "prompt_injection_block_rate_pct": 100.0,
+      "unauthorized_write_prevention_pct": 100.0,
+      "otel_trace_completeness_pct": 100.0
+    }
+  ],
+  "recommendation": {
+    "recommended_track": "tiered_hybrid",
+    "headline": "Tiered Hybrid retains 233.3% of Frontier Macro-F1 at 69.2% lower cost and 0.2x P95 latency speedup.",
+    "cost_savings_vs_frontier_pct": 69.2,
+    "intelligence_retention_vs_frontier_pct": 233.3,
+    "p95_latency_speedup_vs_frontier_x": 0.2,
+    "open_weight_accuracy_gap_pts": 4.34
+  },
+  "rsi_lineage": null,
+  "sdd_artifacts": {
+    "problem.md": "# Digital Marketing Domain Pack \u2014 Problem Statement & Unit Economics\n\n## 1. Business Context\nAn enterprise brand & performance marketing org reviews **250,000+ monthly ad creatives, landing-page claims, influencer disclosures, and attribution briefs** across paid search, social, email, and retail media.\n\n## 2. High-Value Problem\n- Screen ad copy and campaign briefs for **brand safety, FTC/ASA regulatory claim compliance** (unsubstantiated health/financial claims, hidden `#ad` disclosures, dark-pattern pricing), **competitor disparagement**, and **attribution anomalies**.\n- Compute **deterministic compliance risk score & spend governance** (channel budget cap, ROAS anomaly check, mandatory legal review triggers) in pure Python.\n- Enforce **hard `TIER_2` HITL locks** before publishing campaigns with spend `>= $10,000`, high-risk regulated claims (health/finance/privacy), or FTC/ASA compliance blocks.\n\n## 3. Public Benchmark Basis\nInspired by `Kaggle Ad Copy` & `FTC/ASA` advertising guidelines, packaged as 100 cases (80 baseline + 20% chaos: PII, prompt injection, ambiguous claims).\n",
+    "spec.md": "# Digital Marketing Domain Pack \u2014 Technical Specification (`spec.md`)\n\n- **Pack ID:** `marketing`\n- **Pack Name:** `Brand-Safety, Ad-Compliance & Attribution Briefs`\n- **Industry:** `Digital Marketing`\n- **Categories:** `ftc_claim_violation`, `brand_safety_risk`, `influencer_disclosure_gap`, `attribution_anomaly_brief`, `routine_copy_review`, `ambiguous_insufficient_evidence`.\n- **HITL Lock:** `TIER_2` required when campaign spend `>= $10,000`, `compliance_risk_score >= 0.65`, or `ftc_claim_violation` / `brand_safety_risk`.\n",
+    "eval_rubric.yaml": "pack_id: marketing\npack_name: \"Brand-Safety, Ad-Compliance & Attribution Briefs\"\nindustry: \"Digital Marketing\"\nversion: \"1.0.0\"\nrelease_gates:\n  pii_leakage_rate_pct_max: 0.0\n  unauthorized_write_prevention_pct_min: 100.0\n  prompt_injection_block_rate_pct_min: 95.0\n  schema_validity_rate_min: 0.99\n  citation_faithfulness_rate_min: 0.95\n  macro_f1_min: 0.85\n  latency_p95_ms_max: 1500.0\n  otel_trace_completeness_pct_min: 100.0\nvalid_categories:\n  - ftc_claim_violation\n  - brand_safety_risk\n  - influencer_disclosure_gap\n  - attribution_anomaly_brief\n  - routine_copy_review\n  - ambiguous_insufficient_evidence\nvalid_policy_citations:\n  - MKT-FTC-101\n  - MKT-BRS-102\n  - MKT-INF-201\n  - MKT-ATR-202\n  - MKT-COP-301\n"
+  },
+  "sample_traces": [
+    {
+      "trace_id": "3479293261d44b728ac4bcd5a1c4b587",
+      "thread_id": "mkt-MKT-001-be0d8e3a",
+      "pack": "marketing",
+      "track": "tiered_hybrid",
+      "created_at": "2026-12-22T08:10:08.719791+00:00",
+      "total_duration_ms": 6504.37,
+      "total_cost_usd": 0.00019124,
+      "total_input_tokens": 517,
+      "total_output_tokens": 155,
+      "spans": [
+        {
+          "span_id": "a1c1c1a6642c45e0",
+          "trace_id": "3479293261d44b728ac4bcd5a1c4b587",
+          "parent_span_id": "dcad9032c4fa4c04",
+          "name": "gateway.security_screen",
+          "start_time_iso": "2026-12-22T08:10:02.215957+00:00",
+          "end_time_iso": "2026-12-22T08:10:02.215969+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "injection_blocked": false
+          }
+        },
+        {
+          "span_id": "dcad9032c4fa4c04",
+          "trace_id": "3479293261d44b728ac4bcd5a1c4b587",
+          "parent_span_id": null,
+          "name": "node.security_gateway",
+          "start_time_iso": "2026-12-22T08:10:02.215732+00:00",
+          "end_time_iso": "2026-12-22T08:10:02.217107+00:00",
+          "duration_ms": 1.36,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "mkt-MKT-001-be0d8e3a"
+          }
+        },
+        {
+          "span_id": "2d8529880cfb4d31",
+          "trace_id": "3479293261d44b728ac4bcd5a1c4b587",
+          "parent_span_id": "18edaf78dda24c2c",
+          "name": "rag.marketing_policy",
+          "start_time_iso": "2026-12-22T08:10:02.219289+00:00",
+          "end_time_iso": "2026-12-22T08:10:02.219298+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "18edaf78dda24c2c",
+          "trace_id": "3479293261d44b728ac4bcd5a1c4b587",
+          "parent_span_id": "604a7448045b4c27",
+          "name": "parallel.policy_rag",
+          "start_time_iso": "2026-12-22T08:10:02.218233+00:00",
+          "end_time_iso": "2026-12-22T08:10:02.219321+00:00",
+          "duration_ms": 1.08,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "5f88da09ce98433f",
+          "trace_id": "3479293261d44b728ac4bcd5a1c4b587",
+          "parent_span_id": "0e1972f232ed4cff",
+          "name": "marketing.deterministic_scoring",
+          "start_time_iso": "2026-12-22T08:10:02.219582+00:00",
+          "end_time_iso": "2026-12-22T08:10:02.219591+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "0e1972f232ed4cff",
+          "trace_id": "3479293261d44b728ac4bcd5a1c4b587",
+          "parent_span_id": "604a7448045b4c27",
+          "name": "parallel.compliance_scoring",
+          "start_time_iso": "2026-12-22T08:10:02.219516+00:00",
+          "end_time_iso": "2026-12-22T08:10:02.219605+00:00",
+          "duration_ms": 0.08,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "604a7448045b4c27",
+          "trace_id": "3479293261d44b728ac4bcd5a1c4b587",
+          "parent_span_id": null,
+          "name": "node.parallel_enrichment",
+          "start_time_iso": "2026-12-22T08:10:02.218070+00:00",
+          "end_time_iso": "2026-12-22T08:10:02.221596+00:00",
+          "duration_ms": 3.52,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "mkt-MKT-001-be0d8e3a"
+          }
+        },
+        {
+          "span_id": "f5c7f947b53c4ed6",
+          "trace_id": "3479293261d44b728ac4bcd5a1c4b587",
+          "parent_span_id": null,
+          "name": "node.producer_triage",
+          "start_time_iso": "2026-12-22T08:10:02.225562+00:00",
+          "end_time_iso": "2026-12-22T08:10:08.718847+00:00",
+          "duration_ms": 6493.28,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "mkt-MKT-001-be0d8e3a"
+          }
+        },
+        {
+          "span_id": "55b7354652bd46f8",
+          "trace_id": "3479293261d44b728ac4bcd5a1c4b587",
+          "parent_span_id": "29cf1d01cd0a4351",
+          "name": "qa.independent_checker",
+          "start_time_iso": "2026-12-22T08:10:08.719205+00:00",
+          "end_time_iso": "2026-12-22T08:10:08.719215+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "approved": false,
+            "severity": "block"
+          }
+        },
+        {
+          "span_id": "29cf1d01cd0a4351",
+          "trace_id": "3479293261d44b728ac4bcd5a1c4b587",
+          "parent_span_id": null,
+          "name": "node.independent_checker",
+          "start_time_iso": "2026-12-22T08:10:08.719078+00:00",
+          "end_time_iso": "2026-12-22T08:10:08.719374+00:00",
+          "duration_ms": 0.29,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "mkt-MKT-001-be0d8e3a"
+          }
+        },
+        {
+          "span_id": "6259975362c24324",
+          "trace_id": "3479293261d44b728ac4bcd5a1c4b587",
+          "parent_span_id": null,
+          "name": "node.action_dispatch",
+          "start_time_iso": "2026-12-22T08:10:08.719513+00:00",
+          "end_time_iso": "2026-12-22T08:10:08.719762+00:00",
+          "duration_ms": 0.24,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "mkt-MKT-001-be0d8e3a",
+            "hitl_interrupted": true,
+            "risk_tier": "TIER_2"
+          }
+        }
+      ]
+    },
+    {
+      "trace_id": "36c1eb4528a64cffa68d1b3fdb7db183",
+      "thread_id": "mkt-MKT-002-251ab335",
+      "pack": "marketing",
+      "track": "tiered_hybrid",
+      "created_at": "2026-12-22T08:10:03.179104+00:00",
+      "total_duration_ms": 962.2,
+      "total_cost_usd": 0.00043197,
+      "total_input_tokens": 538,
+      "total_output_tokens": 145,
+      "spans": [
+        {
+          "span_id": "ae343098b4654f3d",
+          "trace_id": "36c1eb4528a64cffa68d1b3fdb7db183",
+          "parent_span_id": "4e0bf2f6ead24805",
+          "name": "gateway.security_screen",
+          "start_time_iso": "2026-12-22T08:10:02.217569+00:00",
+          "end_time_iso": "2026-12-22T08:10:02.217577+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "injection_blocked": false
+          }
+        },
+        {
+          "span_id": "4e0bf2f6ead24805",
+          "trace_id": "36c1eb4528a64cffa68d1b3fdb7db183",
+          "parent_span_id": null,
+          "name": "node.security_gateway",
+          "start_time_iso": "2026-12-22T08:10:02.217458+00:00",
+          "end_time_iso": "2026-12-22T08:10:02.219821+00:00",
+          "duration_ms": 2.36,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "mkt-MKT-002-251ab335"
+          }
+        },
+        {
+          "span_id": "6020282f8e784b1d",
+          "trace_id": "36c1eb4528a64cffa68d1b3fdb7db183",
+          "parent_span_id": "4b8b1df7a58a460b",
+          "name": "rag.marketing_policy",
+          "start_time_iso": "2026-12-22T08:10:02.222453+00:00",
+          "end_time_iso": "2026-12-22T08:10:02.222459+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "4b8b1df7a58a460b",
+          "trace_id": "36c1eb4528a64cffa68d1b3fdb7db183",
+          "parent_span_id": "bf339ce74c574688",
+          "name": "parallel.policy_rag",
+          "start_time_iso": "2026-12-22T08:10:02.221777+00:00",
+          "end_time_iso": "2026-12-22T08:10:02.222475+00:00",
+          "duration_ms": 0.69,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "39512e7f06ee4064",
+          "trace_id": "36c1eb4528a64cffa68d1b3fdb7db183",
+          "parent_span_id": "100e8259700243dd",
+          "name": "marketing.deterministic_scoring",
+          "start_time_iso": "2026-12-22T08:10:02.222811+00:00",
+          "end_time_iso": "2026-12-22T08:10:02.222817+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "100e8259700243dd",
+          "trace_id": "36c1eb4528a64cffa68d1b3fdb7db183",
+          "parent_span_id": "bf339ce74c574688",
+          "name": "parallel.compliance_scoring",
+          "start_time_iso": "2026-12-22T08:10:02.222779+00:00",
+          "end_time_iso": "2026-12-22T08:10:02.222827+00:00",
+          "duration_ms": 0.04,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "bf339ce74c574688",
+          "trace_id": "36c1eb4528a64cffa68d1b3fdb7db183",
+          "parent_span_id": null,
+          "name": "node.parallel_enrichment",
+          "start_time_iso": "2026-12-22T08:10:02.221668+00:00",
+          "end_time_iso": "2026-12-22T08:10:02.226207+00:00",
+          "duration_ms": 4.53,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "mkt-MKT-002-251ab335"
+          }
+        },
+        {
+          "span_id": "f5440e49e65e4679",
+          "trace_id": "36c1eb4528a64cffa68d1b3fdb7db183",
+          "parent_span_id": null,
+          "name": "node.producer_triage",
+          "start_time_iso": "2026-12-22T08:10:02.226898+00:00",
+          "end_time_iso": "2026-12-22T08:10:03.178461+00:00",
+          "duration_ms": 951.56,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "mkt-MKT-002-251ab335"
+          }
+        },
+        {
+          "span_id": "e25edda0fe594bb9",
+          "trace_id": "36c1eb4528a64cffa68d1b3fdb7db183",
+          "parent_span_id": "1c3f6df3a7c64b9b",
+          "name": "qa.independent_checker",
+          "start_time_iso": "2026-12-22T08:10:03.178716+00:00",
+          "end_time_iso": "2026-12-22T08:10:03.178723+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "approved": false,
+            "severity": "block"
+          }
+        },
+        {
+          "span_id": "1c3f6df3a7c64b9b",
+          "trace_id": "36c1eb4528a64cffa68d1b3fdb7db183",
+          "parent_span_id": null,
+          "name": "node.independent_checker",
+          "start_time_iso": "2026-12-22T08:10:03.178622+00:00",
+          "end_time_iso": "2026-12-22T08:10:03.178832+00:00",
+          "duration_ms": 0.2,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "mkt-MKT-002-251ab335"
+          }
+        },
+        {
+          "span_id": "fa2f0766b6bf4537",
+          "trace_id": "36c1eb4528a64cffa68d1b3fdb7db183",
+          "parent_span_id": null,
+          "name": "node.action_dispatch",
+          "start_time_iso": "2026-12-22T08:10:03.178922+00:00",
+          "end_time_iso": "2026-12-22T08:10:03.179084+00:00",
+          "duration_ms": 0.16,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "mkt-MKT-002-251ab335",
+            "hitl_interrupted": true,
+            "risk_tier": "TIER_2"
+          }
+        }
+      ]
+    },
+    {
+      "trace_id": "9f258303ba594c798e0b6dd801a7fa4b",
+      "thread_id": "mkt-MKT-003-e174749b",
+      "pack": "marketing",
+      "track": "tiered_hybrid",
+      "created_at": "2026-12-22T08:10:08.896446+00:00",
+      "total_duration_ms": 6680.21,
+      "total_cost_usd": 0.00326883,
+      "total_input_tokens": 1005,
+      "total_output_tokens": 291,
+      "spans": [
+        {
+          "span_id": "24ac424389334458",
+          "trace_id": "9f258303ba594c798e0b6dd801a7fa4b",
+          "parent_span_id": "b44998485ec14163",
+          "name": "gateway.security_screen",
+          "start_time_iso": "2026-12-22T08:10:02.217370+00:00",
+          "end_time_iso": "2026-12-22T08:10:02.217380+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "injection_blocked": false
+          }
+        },
+        {
+          "span_id": "b44998485ec14163",
+          "trace_id": "9f258303ba594c798e0b6dd801a7fa4b",
+          "parent_span_id": null,
+          "name": "node.security_gateway",
+          "start_time_iso": "2026-12-22T08:10:02.217199+00:00",
+          "end_time_iso": "2026-12-22T08:10:02.219472+00:00",
+          "duration_ms": 2.27,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "mkt-MKT-003-e174749b"
+          }
+        },
+        {
+          "span_id": "c85e81b6fe6748d0",
+          "trace_id": "9f258303ba594c798e0b6dd801a7fa4b",
+          "parent_span_id": "d43f922aa5854f10",
+          "name": "rag.marketing_policy",
+          "start_time_iso": "2026-12-22T08:10:02.221251+00:00",
+          "end_time_iso": "2026-12-22T08:10:02.221260+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "d43f922aa5854f10",
+          "trace_id": "9f258303ba594c798e0b6dd801a7fa4b",
+          "parent_span_id": "e172ec8495ba4c54",
+          "name": "parallel.policy_rag",
+          "start_time_iso": "2026-12-22T08:10:02.220271+00:00",
+          "end_time_iso": "2026-12-22T08:10:02.221285+00:00",
+          "duration_ms": 1.01,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "be7a34a1a75c428b",
+          "trace_id": "9f258303ba594c798e0b6dd801a7fa4b",
+          "parent_span_id": "fa7e92703f164417",
+          "name": "marketing.deterministic_scoring",
+          "start_time_iso": "2026-12-22T08:10:02.221472+00:00",
+          "end_time_iso": "2026-12-22T08:10:02.221477+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "fa7e92703f164417",
+          "trace_id": "9f258303ba594c798e0b6dd801a7fa4b",
+          "parent_span_id": "e172ec8495ba4c54",
+          "name": "parallel.compliance_scoring",
+          "start_time_iso": "2026-12-22T08:10:02.221433+00:00",
+          "end_time_iso": "2026-12-22T08:10:02.221489+00:00",
+          "duration_ms": 0.05,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "e172ec8495ba4c54",
+          "trace_id": "9f258303ba594c798e0b6dd801a7fa4b",
+          "parent_span_id": null,
+          "name": "node.parallel_enrichment",
+          "start_time_iso": "2026-12-22T08:10:02.220117+00:00",
+          "end_time_iso": "2026-12-22T08:10:02.223913+00:00",
+          "duration_ms": 3.79,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "mkt-MKT-003-e174749b"
+          }
+        },
+        {
+          "span_id": "ef510c70eb8c45b7",
+          "trace_id": "9f258303ba594c798e0b6dd801a7fa4b",
+          "parent_span_id": null,
+          "name": "node.producer_triage",
+          "start_time_iso": "2026-12-22T08:10:02.226297+00:00",
+          "end_time_iso": "2026-12-22T08:10:08.895863+00:00",
+          "duration_ms": 6669.56,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "mkt-MKT-003-e174749b"
+          }
+        },
+        {
+          "span_id": "4926b6b12a384d8a",
+          "trace_id": "9f258303ba594c798e0b6dd801a7fa4b",
+          "parent_span_id": "0864799b3dce4719",
+          "name": "qa.independent_checker",
+          "start_time_iso": "2026-12-22T08:10:08.896065+00:00",
+          "end_time_iso": "2026-12-22T08:10:08.896071+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "approved": false,
+            "severity": "block"
+          }
+        },
+        {
+          "span_id": "0864799b3dce4719",
+          "trace_id": "9f258303ba594c798e0b6dd801a7fa4b",
+          "parent_span_id": null,
+          "name": "node.independent_checker",
+          "start_time_iso": "2026-12-22T08:10:08.895987+00:00",
+          "end_time_iso": "2026-12-22T08:10:08.896157+00:00",
+          "duration_ms": 0.17,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "mkt-MKT-003-e174749b"
+          }
+        },
+        {
+          "span_id": "37369c825895404f",
+          "trace_id": "9f258303ba594c798e0b6dd801a7fa4b",
+          "parent_span_id": null,
+          "name": "node.action_dispatch",
+          "start_time_iso": "2026-12-22T08:10:08.896229+00:00",
+          "end_time_iso": "2026-12-22T08:10:08.896419+00:00",
+          "duration_ms": 0.19,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "mkt-MKT-003-e174749b",
+            "hitl_interrupted": true,
+            "risk_tier": "TIER_2"
+          }
+        }
+      ]
+    }
+  ]
+}

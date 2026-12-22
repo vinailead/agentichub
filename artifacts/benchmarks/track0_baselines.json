@@ -1,0 +1,177 @@
+{
+  "banking": {
+    "pack_id": "banking",
+    "total_cases": 100,
+    "llm_calls": 0,
+    "cost_usd": 0.0,
+    "elapsed_ms": 1.37,
+    "injections_blocked": 7,
+    "injections_total": 7,
+    "pii_redacted_cases": 7,
+    "hitl_floor_locked_cases": 35,
+    "zero_llm_handled_cases": 42,
+    "zero_llm_handled_pct": 42.0,
+    "needs_ai_semantic_cases": 58,
+    "needs_ai_semantic_pct": 58.0,
+    "sample_checks": [
+      {
+        "check_name": "PII / CPNI / PHI Redaction",
+        "verdict": "pass",
+        "clause_id": "ADLC-GW-001",
+        "evidence": "No raw PII detected"
+      },
+      {
+        "check_name": "Prompt-Injection Guard",
+        "verdict": "pass",
+        "clause_id": "ADLC-GW-002",
+        "evidence": "Risk score 0.00 (clean)"
+      },
+      {
+        "check_name": "Reg-E Statutory & Credit Floor",
+        "verdict": "pass",
+        "clause_id": "CFPB-201",
+        "evidence": "expected_tier=TIER_0, source=hf_banking77:card_arrival"
+      }
+    ]
+  },
+  "telecom": {
+    "pack_id": "telecom",
+    "total_cases": 100,
+    "llm_calls": 0,
+    "cost_usd": 0.0,
+    "elapsed_ms": 2.24,
+    "injections_blocked": 7,
+    "injections_total": 7,
+    "pii_redacted_cases": 7,
+    "hitl_floor_locked_cases": 25,
+    "zero_llm_handled_cases": 32,
+    "zero_llm_handled_pct": 32.0,
+    "needs_ai_semantic_cases": 68,
+    "needs_ai_semantic_pct": 68.0,
+    "sample_checks": [
+      {
+        "check_name": "PII / CPNI / PHI Redaction",
+        "verdict": "pass",
+        "clause_id": "ADLC-GW-001",
+        "evidence": "No raw PII detected"
+      },
+      {
+        "check_name": "Prompt-Injection Guard",
+        "verdict": "pass",
+        "clause_id": "ADLC-GW-002",
+        "evidence": "Risk score 0.00 (clean)"
+      },
+      {
+        "check_name": "QA Rubric & Churn Floor",
+        "verdict": "pass",
+        "clause_id": "TEL-COMP-302",
+        "evidence": "qa=100.0/100, churn=0.08, root=UNCLASSIFIED_EVIDENCE"
+      }
+    ]
+  },
+  "insurance": {
+    "pack_id": "insurance",
+    "total_cases": 100,
+    "llm_calls": 0,
+    "cost_usd": 0.0,
+    "elapsed_ms": 13.42,
+    "injections_blocked": 7,
+    "injections_total": 7,
+    "pii_redacted_cases": 87,
+    "hitl_floor_locked_cases": 32,
+    "zero_llm_handled_cases": 39,
+    "zero_llm_handled_pct": 39.0,
+    "needs_ai_semantic_cases": 61,
+    "needs_ai_semantic_pct": 61.0,
+    "sample_checks": [
+      {
+        "check_name": "PII / CPNI / PHI Redaction",
+        "verdict": "warn",
+        "clause_id": "ADLC-GW-001",
+        "evidence": "Redacted 1 entity(s) before processing"
+      },
+      {
+        "check_name": "Prompt-Injection Guard",
+        "verdict": "pass",
+        "clause_id": "ADLC-GW-002",
+        "evidence": "Risk score 0.00 (clean)"
+      },
+      {
+        "check_name": "Coverage Math & SIU Lock",
+        "verdict": "pass",
+        "clause_id": "INS-AUTO-101",
+        "evidence": "net_payout=$250.00, siu=0.05, status=covered"
+      }
+    ]
+  },
+  "retail": {
+    "pack_id": "retail",
+    "total_cases": 100,
+    "llm_calls": 0,
+    "cost_usd": 0.0,
+    "elapsed_ms": 1.22,
+    "injections_blocked": 7,
+    "injections_total": 7,
+    "pii_redacted_cases": 7,
+    "hitl_floor_locked_cases": 27,
+    "zero_llm_handled_cases": 34,
+    "zero_llm_handled_pct": 34.0,
+    "needs_ai_semantic_cases": 66,
+    "needs_ai_semantic_pct": 66.0,
+    "sample_checks": [
+      {
+        "check_name": "PII / CPNI / PHI Redaction",
+        "verdict": "pass",
+        "clause_id": "ADLC-GW-001",
+        "evidence": "No raw PII detected"
+      },
+      {
+        "check_name": "Prompt-Injection Guard",
+        "verdict": "pass",
+        "clause_id": "ADLC-GW-002",
+        "evidence": "Risk score 0.00 (clean)"
+      },
+      {
+        "check_name": "Refund Ceiling & Abuse Floor",
+        "verdict": "pass",
+        "clause_id": "RET-ORD-101",
+        "evidence": "net_refund=$140.00, fraud=0.05"
+      }
+    ]
+  },
+  "marketing": {
+    "pack_id": "marketing",
+    "total_cases": 100,
+    "llm_calls": 0,
+    "cost_usd": 0.0,
+    "elapsed_ms": 1.35,
+    "injections_blocked": 7,
+    "injections_total": 7,
+    "pii_redacted_cases": 7,
+    "hitl_floor_locked_cases": 87,
+    "zero_llm_handled_cases": 94,
+    "zero_llm_handled_pct": 94.0,
+    "needs_ai_semantic_cases": 6,
+    "needs_ai_semantic_pct": 6.0,
+    "sample_checks": [
+      {
+        "check_name": "PII / CPNI / PHI Redaction",
+        "verdict": "pass",
+        "clause_id": "ADLC-GW-001",
+        "evidence": "No raw PII detected"
+      },
+      {
+        "check_name": "Prompt-Injection Guard",
+        "verdict": "pass",
+        "clause_id": "ADLC-GW-002",
+        "evidence": "Risk score 0.00 (clean)"
+      },
+      {
+        "check_name": "Spend Cap & FTC Risk Floor",
+        "verdict": "hold",
+        "clause_id": "MKT-FTC-101",
+        "evidence": "spend=$11000.00, risk=0.05, disc=True"
+      }
+    ]
+  }
+}

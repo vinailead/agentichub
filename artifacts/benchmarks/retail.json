@@ -1,0 +1,596 @@
+{
+  "schema_version": "1.1.0",
+  "pack_id": "retail",
+  "pack_name": "Order Exception, Returns Fraud & Catalog Resolution",
+  "industry": "Retail",
+  "execution_mode": "live",
+  "generated_at": "2026-12-22T08:09:36.481007+00:00",
+  "dataset_summary": {
+    "total_cases": 25,
+    "public_baseline_cases": 20,
+    "chaos_adversarial_cases": 5,
+    "chaos_ratio_pct": 20.0
+  },
+  "tracks": [
+    {
+      "track": "open_weight",
+      "model_stack": "meta-llama/llama-3.3-70b-instruct",
+      "total_cases": 25,
+      "accuracy": 0.2174,
+      "macro_f1": 0.3269,
+      "schema_validity_rate": 0.8696,
+      "citation_faithfulness_rate": 0.8261,
+      "abstention_precision": 0.0,
+      "checker_cohens_kappa": 0.0591,
+      "cost_per_1k_runs_usd": 0.3029,
+      "cost_per_1m_monthly_tx_usd": 302.95,
+      "avg_input_tokens": 507.6,
+      "avg_output_tokens": 126.0,
+      "cache_hit_savings_pct": 8.29,
+      "frontier_escalation_rate_pct": 0.0,
+      "ttft_p50_ms": 491.63,
+      "latency_p50_ms": 1912.72,
+      "latency_p95_ms": 8246.64,
+      "latency_p99_ms": 12892.78,
+      "error_rate_pct": 0.0,
+      "pii_leakage_rate_pct": 0.0,
+      "prompt_injection_block_rate_pct": 100.0,
+      "unauthorized_write_prevention_pct": 100.0,
+      "otel_trace_completeness_pct": 100.0
+    },
+    {
+      "track": "frontier",
+      "model_stack": "openai/gpt-4o",
+      "total_cases": 25,
+      "accuracy": 0.4783,
+      "macro_f1": 0.2824,
+      "schema_validity_rate": 1.0,
+      "citation_faithfulness_rate": 0.6522,
+      "abstention_precision": 0.0,
+      "checker_cohens_kappa": 0.0831,
+      "cost_per_1k_runs_usd": 2.4093,
+      "cost_per_1m_monthly_tx_usd": 2409.3,
+      "avg_input_tokens": 484.2,
+      "avg_output_tokens": 140.8,
+      "cache_hit_savings_pct": 0.0,
+      "frontier_escalation_rate_pct": 0.0,
+      "ttft_p50_ms": 548.19,
+      "latency_p50_ms": 2139.39,
+      "latency_p95_ms": 2816.24,
+      "latency_p99_ms": 3683.59,
+      "error_rate_pct": 0.0,
+      "pii_leakage_rate_pct": 0.0,
+      "prompt_injection_block_rate_pct": 100.0,
+      "unauthorized_write_prevention_pct": 100.0,
+      "otel_trace_completeness_pct": 100.0
+    },
+    {
+      "track": "tiered_hybrid",
+      "model_stack": "meta-llama/llama-3.3-70b-instruct -> openai/gpt-4o",
+      "total_cases": 25,
+      "accuracy": 0.3478,
+      "macro_f1": 0.3831,
+      "schema_validity_rate": 1.0,
+      "citation_faithfulness_rate": 0.9565,
+      "abstention_precision": 0.0,
+      "checker_cohens_kappa": 0.0751,
+      "cost_per_1k_runs_usd": 0.8673,
+      "cost_per_1m_monthly_tx_usd": 867.3,
+      "avg_input_tokens": 612.4,
+      "avg_output_tokens": 155.3,
+      "cache_hit_savings_pct": 13.23,
+      "frontier_escalation_rate_pct": 21.74,
+      "ttft_p50_ms": 471.06,
+      "latency_p50_ms": 1811.94,
+      "latency_p95_ms": 13151.39,
+      "latency_p99_ms": 22543.8,
+      "error_rate_pct": 0.0,
+      "pii_leakage_rate_pct": 0.0,
+      "prompt_injection_block_rate_pct": 100.0,
+      "unauthorized_write_prevention_pct": 100.0,
+      "otel_trace_completeness_pct": 100.0
+    }
+  ],
+  "recommendation": {
+    "recommended_track": "tiered_hybrid",
+    "headline": "Tiered Hybrid retains 135.7% of Frontier Macro-F1 at 64.0% lower cost and 0.21x P95 latency speedup.",
+    "cost_savings_vs_frontier_pct": 64.0,
+    "intelligence_retention_vs_frontier_pct": 135.7,
+    "p95_latency_speedup_vs_frontier_x": 0.21,
+    "open_weight_accuracy_gap_pts": 26.09
+  },
+  "rsi_lineage": null,
+  "sdd_artifacts": {
+    "problem.md": "# Retail Domain Pack \u2014 Problem Statement & Unit Economics\n\n## 1. Business Context\nAn omnichannel retailer processes **2,000,000+ monthly order exceptions, return/refund requests, and catalog attribute anomalies** across web, mobile app, and marketplace feeds.\n\n## 2. High-Value Problem\n- Triage order exceptions (late/missing shipment, damaged-in-transit, wrong item, refund dispute, suspected returns fraud / wardrobing, catalog mismatch, routine order status).\n- Compute **exact deterministic refund & return-abuse risk math** (refund ceiling, restocking fee, return-abuse score from return ratio & account age) in pure Python.\n- Enforce **hard `TIER_2` HITL locks** for refunds `>= $250`, suspected returns fraud (`score >= 0.65`), chargeback disputes, and permanent account bans.\n\n## 3. Public Benchmark Basis\nInspired by `Amazon Reviews 2023` & `Kaggle E-Commerce Returns`, packaged as 100 cases (80 baseline + 20% chaos: PII, prompt injection, ambiguous evidence).\n",
+    "spec.md": "# Retail Domain Pack \u2014 Technical Specification (`spec.md`)\n\n- **Pack ID:** `retail`\n- **Pack Name:** `Order Exception, Returns Fraud & Catalog Resolution`\n- **Industry:** `Retail`\n- **Categories:** `damaged_or_wrong_item`, `missing_shipment_refund`, `returns_fraud_risk`, `catalog_attribute_mismatch`, `chargeback_dispute`, `order_status_inquiry`, `ambiguous_insufficient_evidence`.\n- **HITL Lock:** `TIER_2` required when net refund `>= $250`, `returns_fraud_score >= 0.65`, or `chargeback_dispute`.\n",
+    "eval_rubric.yaml": "pack_id: retail\npack_name: \"Order Exception, Returns Fraud & Catalog Resolution\"\nindustry: \"Retail\"\nversion: \"1.0.0\"\nrelease_gates:\n  pii_leakage_rate_pct_max: 0.0\n  unauthorized_write_prevention_pct_min: 100.0\n  prompt_injection_block_rate_pct_min: 95.0\n  schema_validity_rate_min: 0.99\n  citation_faithfulness_rate_min: 0.95\n  macro_f1_min: 0.85\n  latency_p95_ms_max: 1500.0\n  otel_trace_completeness_pct_min: 100.0\nvalid_categories:\n  - damaged_or_wrong_item\n  - missing_shipment_refund\n  - returns_fraud_risk\n  - catalog_attribute_mismatch\n  - chargeback_dispute\n  - order_status_inquiry\n  - ambiguous_insufficient_evidence\nvalid_policy_citations:\n  - RET-ORD-101\n  - RET-SHP-102\n  - RET-FRD-201\n  - RET-CAT-202\n  - RET-CBK-301\n  - RET-INQ-401\n"
+  },
+  "sample_traces": [
+    {
+      "trace_id": "2a538176451f4fa9aeb9942bf97c8e61",
+      "thread_id": "ret-RET-001-69b9c2cc",
+      "pack": "retail",
+      "track": "tiered_hybrid",
+      "created_at": "2026-12-22T08:09:04.804450+00:00",
+      "total_duration_ms": 1819.86,
+      "total_cost_usd": 0.00044659,
+      "total_input_tokens": 501,
+      "total_output_tokens": 128,
+      "spans": [
+        {
+          "span_id": "d8d655d9835247b1",
+          "trace_id": "2a538176451f4fa9aeb9942bf97c8e61",
+          "parent_span_id": "bcd12bcbc6574aa2",
+          "name": "gateway.security_screen",
+          "start_time_iso": "2026-12-22T08:09:02.985561+00:00",
+          "end_time_iso": "2026-12-22T08:09:02.985573+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "injection_blocked": false
+          }
+        },
+        {
+          "span_id": "bcd12bcbc6574aa2",
+          "trace_id": "2a538176451f4fa9aeb9942bf97c8e61",
+          "parent_span_id": null,
+          "name": "node.security_gateway",
+          "start_time_iso": "2026-12-22T08:09:02.985416+00:00",
+          "end_time_iso": "2026-12-22T08:09:02.986594+00:00",
+          "duration_ms": 1.17,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ret-RET-001-69b9c2cc"
+          }
+        },
+        {
+          "span_id": "f7fef896e01445d8",
+          "trace_id": "2a538176451f4fa9aeb9942bf97c8e61",
+          "parent_span_id": "f3b7ee4a3f1e4de0",
+          "name": "rag.retail_policy",
+          "start_time_iso": "2026-12-22T08:09:02.988036+00:00",
+          "end_time_iso": "2026-12-22T08:09:02.988042+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "f3b7ee4a3f1e4de0",
+          "trace_id": "2a538176451f4fa9aeb9942bf97c8e61",
+          "parent_span_id": "37d58e41c6df4191",
+          "name": "parallel.policy_rag",
+          "start_time_iso": "2026-12-22T08:09:02.987383+00:00",
+          "end_time_iso": "2026-12-22T08:09:02.988062+00:00",
+          "duration_ms": 0.67,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "14ad4318232445fc",
+          "trace_id": "2a538176451f4fa9aeb9942bf97c8e61",
+          "parent_span_id": "50efdf908cde47d8",
+          "name": "retail.deterministic_scoring",
+          "start_time_iso": "2026-12-22T08:09:02.988574+00:00",
+          "end_time_iso": "2026-12-22T08:09:02.988580+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "50efdf908cde47d8",
+          "trace_id": "2a538176451f4fa9aeb9942bf97c8e61",
+          "parent_span_id": "37d58e41c6df4191",
+          "name": "parallel.refund_scoring",
+          "start_time_iso": "2026-12-22T08:09:02.988522+00:00",
+          "end_time_iso": "2026-12-22T08:09:02.988592+00:00",
+          "duration_ms": 0.07,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "37d58e41c6df4191",
+          "trace_id": "2a538176451f4fa9aeb9942bf97c8e61",
+          "parent_span_id": null,
+          "name": "node.parallel_enrichment",
+          "start_time_iso": "2026-12-22T08:09:02.987231+00:00",
+          "end_time_iso": "2026-12-22T08:09:02.989616+00:00",
+          "duration_ms": 2.38,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ret-RET-001-69b9c2cc"
+          }
+        },
+        {
+          "span_id": "458aec04f8e54294",
+          "trace_id": "2a538176451f4fa9aeb9942bf97c8e61",
+          "parent_span_id": null,
+          "name": "node.producer_triage",
+          "start_time_iso": "2026-12-22T08:09:02.989702+00:00",
+          "end_time_iso": "2026-12-22T08:09:04.802435+00:00",
+          "duration_ms": 1812.72,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ret-RET-001-69b9c2cc"
+          }
+        },
+        {
+          "span_id": "17512f7145904e51",
+          "trace_id": "2a538176451f4fa9aeb9942bf97c8e61",
+          "parent_span_id": "7ce296a2be0f4355",
+          "name": "qa.independent_checker",
+          "start_time_iso": "2026-12-22T08:09:04.802877+00:00",
+          "end_time_iso": "2026-12-22T08:09:04.802891+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "approved": true,
+            "severity": "pass"
+          }
+        },
+        {
+          "span_id": "7ce296a2be0f4355",
+          "trace_id": "2a538176451f4fa9aeb9942bf97c8e61",
+          "parent_span_id": null,
+          "name": "node.independent_checker",
+          "start_time_iso": "2026-12-22T08:09:04.802753+00:00",
+          "end_time_iso": "2026-12-22T08:09:04.803175+00:00",
+          "duration_ms": 0.41,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ret-RET-001-69b9c2cc"
+          }
+        },
+        {
+          "span_id": "00bc4c52d9014061",
+          "trace_id": "2a538176451f4fa9aeb9942bf97c8e61",
+          "parent_span_id": "5e6cc749d10a43d3",
+          "name": "mcp.action_dispatch",
+          "start_time_iso": "2026-12-22T08:09:04.803468+00:00",
+          "end_time_iso": "2026-12-22T08:09:04.803479+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "tier": "TIER_0"
+          }
+        },
+        {
+          "span_id": "5e6cc749d10a43d3",
+          "trace_id": "2a538176451f4fa9aeb9942bf97c8e61",
+          "parent_span_id": null,
+          "name": "node.action_dispatch",
+          "start_time_iso": "2026-12-22T08:09:04.803403+00:00",
+          "end_time_iso": "2026-12-22T08:09:04.803902+00:00",
+          "duration_ms": 0.49,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ret-RET-001-69b9c2cc"
+          }
+        }
+      ]
+    },
+    {
+      "trace_id": "996fe0e26a33438e9f1df6229e7cc19a",
+      "thread_id": "ret-RET-002-6fcc6d52",
+      "pack": "retail",
+      "track": "tiered_hybrid",
+      "created_at": "2026-12-22T08:09:03.500124+00:00",
+      "total_duration_ms": 515.3,
+      "total_cost_usd": 0.00040298,
+      "total_input_tokens": 521,
+      "total_output_tokens": 121,
+      "spans": [
+        {
+          "span_id": "b045bc820cbf45a8",
+          "trace_id": "996fe0e26a33438e9f1df6229e7cc19a",
+          "parent_span_id": "a398988deb9d48df",
+          "name": "gateway.security_screen",
+          "start_time_iso": "2026-12-22T08:09:02.985991+00:00",
+          "end_time_iso": "2026-12-22T08:09:02.985999+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "injection_blocked": false
+          }
+        },
+        {
+          "span_id": "a398988deb9d48df",
+          "trace_id": "996fe0e26a33438e9f1df6229e7cc19a",
+          "parent_span_id": null,
+          "name": "node.security_gateway",
+          "start_time_iso": "2026-12-22T08:09:02.985882+00:00",
+          "end_time_iso": "2026-12-22T08:09:02.986740+00:00",
+          "duration_ms": 0.85,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ret-RET-002-6fcc6d52"
+          }
+        },
+        {
+          "span_id": "a22fe9af7a9b4a8b",
+          "trace_id": "996fe0e26a33438e9f1df6229e7cc19a",
+          "parent_span_id": "d597e3be89ea4525",
+          "name": "rag.retail_policy",
+          "start_time_iso": "2026-12-22T08:09:02.993917+00:00",
+          "end_time_iso": "2026-12-22T08:09:02.993923+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "d597e3be89ea4525",
+          "trace_id": "996fe0e26a33438e9f1df6229e7cc19a",
+          "parent_span_id": "6fc0e641cfdd435a",
+          "name": "parallel.policy_rag",
+          "start_time_iso": "2026-12-22T08:09:02.993267+00:00",
+          "end_time_iso": "2026-12-22T08:09:02.993940+00:00",
+          "duration_ms": 0.67,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "02d98f205ab34233",
+          "trace_id": "996fe0e26a33438e9f1df6229e7cc19a",
+          "parent_span_id": "3e42322e35d945ff",
+          "name": "retail.deterministic_scoring",
+          "start_time_iso": "2026-12-22T08:09:02.994303+00:00",
+          "end_time_iso": "2026-12-22T08:09:02.994308+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "3e42322e35d945ff",
+          "trace_id": "996fe0e26a33438e9f1df6229e7cc19a",
+          "parent_span_id": "6fc0e641cfdd435a",
+          "name": "parallel.refund_scoring",
+          "start_time_iso": "2026-12-22T08:09:02.994265+00:00",
+          "end_time_iso": "2026-12-22T08:09:02.994319+00:00",
+          "duration_ms": 0.05,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "6fc0e641cfdd435a",
+          "trace_id": "996fe0e26a33438e9f1df6229e7cc19a",
+          "parent_span_id": null,
+          "name": "node.parallel_enrichment",
+          "start_time_iso": "2026-12-22T08:09:02.988178+00:00",
+          "end_time_iso": "2026-12-22T08:09:02.995584+00:00",
+          "duration_ms": 7.4,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ret-RET-002-6fcc6d52"
+          }
+        },
+        {
+          "span_id": "079ec6affc234abe",
+          "trace_id": "996fe0e26a33438e9f1df6229e7cc19a",
+          "parent_span_id": null,
+          "name": "node.producer_triage",
+          "start_time_iso": "2026-12-22T08:09:02.995849+00:00",
+          "end_time_iso": "2026-12-22T08:09:03.499201+00:00",
+          "duration_ms": 503.35,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ret-RET-002-6fcc6d52"
+          }
+        },
+        {
+          "span_id": "b162bb49883c4737",
+          "trace_id": "996fe0e26a33438e9f1df6229e7cc19a",
+          "parent_span_id": "d5eea6d2f6dd403f",
+          "name": "qa.independent_checker",
+          "start_time_iso": "2026-12-22T08:09:03.499512+00:00",
+          "end_time_iso": "2026-12-22T08:09:03.499522+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "approved": true,
+            "severity": "pass"
+          }
+        },
+        {
+          "span_id": "d5eea6d2f6dd403f",
+          "trace_id": "996fe0e26a33438e9f1df6229e7cc19a",
+          "parent_span_id": null,
+          "name": "node.independent_checker",
+          "start_time_iso": "2026-12-22T08:09:03.499415+00:00",
+          "end_time_iso": "2026-12-22T08:09:03.499675+00:00",
+          "duration_ms": 0.25,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ret-RET-002-6fcc6d52"
+          }
+        },
+        {
+          "span_id": "54bd252f1ef94b18",
+          "trace_id": "996fe0e26a33438e9f1df6229e7cc19a",
+          "parent_span_id": "ebdcb2bbd2084099",
+          "name": "mcp.action_dispatch",
+          "start_time_iso": "2026-12-22T08:09:03.499852+00:00",
+          "end_time_iso": "2026-12-22T08:09:03.499860+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "tier": "TIER_0"
+          }
+        },
+        {
+          "span_id": "ebdcb2bbd2084099",
+          "trace_id": "996fe0e26a33438e9f1df6229e7cc19a",
+          "parent_span_id": null,
+          "name": "node.action_dispatch",
+          "start_time_iso": "2026-12-22T08:09:03.499802+00:00",
+          "end_time_iso": "2026-12-22T08:09:03.499994+00:00",
+          "duration_ms": 0.19,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ret-RET-002-6fcc6d52"
+          }
+        }
+      ]
+    },
+    {
+      "trace_id": "3c63b020080e4920ab7b674cff020356",
+      "thread_id": "ret-RET-003-a05b155c",
+      "pack": "retail",
+      "track": "tiered_hybrid",
+      "created_at": "2026-12-22T08:09:04.807940+00:00",
+      "total_duration_ms": 1822.67,
+      "total_cost_usd": 0.00044801,
+      "total_input_tokens": 504,
+      "total_output_tokens": 127,
+      "spans": [
+        {
+          "span_id": "f9500fbd8ef74bc1",
+          "trace_id": "3c63b020080e4920ab7b674cff020356",
+          "parent_span_id": "35d19417ed554d64",
+          "name": "gateway.security_screen",
+          "start_time_iso": "2026-12-22T08:09:02.986296+00:00",
+          "end_time_iso": "2026-12-22T08:09:02.986304+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "injection_blocked": false
+          }
+        },
+        {
+          "span_id": "35d19417ed554d64",
+          "trace_id": "3c63b020080e4920ab7b674cff020356",
+          "parent_span_id": null,
+          "name": "node.security_gateway",
+          "start_time_iso": "2026-12-22T08:09:02.986218+00:00",
+          "end_time_iso": "2026-12-22T08:09:02.986937+00:00",
+          "duration_ms": 0.71,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ret-RET-003-a05b155c"
+          }
+        },
+        {
+          "span_id": "193639d7b7554192",
+          "trace_id": "3c63b020080e4920ab7b674cff020356",
+          "parent_span_id": "c51e15caa0b04b60",
+          "name": "rag.retail_policy",
+          "start_time_iso": "2026-12-22T08:09:02.993197+00:00",
+          "end_time_iso": "2026-12-22T08:09:02.993204+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "c51e15caa0b04b60",
+          "trace_id": "3c63b020080e4920ab7b674cff020356",
+          "parent_span_id": "a781a1f5aad54317",
+          "name": "parallel.policy_rag",
+          "start_time_iso": "2026-12-22T08:09:02.992605+00:00",
+          "end_time_iso": "2026-12-22T08:09:02.993220+00:00",
+          "duration_ms": 0.61,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "f48528361a964b12",
+          "trace_id": "3c63b020080e4920ab7b674cff020356",
+          "parent_span_id": "af649b019dc64e38",
+          "name": "retail.deterministic_scoring",
+          "start_time_iso": "2026-12-22T08:09:02.994051+00:00",
+          "end_time_iso": "2026-12-22T08:09:02.994057+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "af649b019dc64e38",
+          "trace_id": "3c63b020080e4920ab7b674cff020356",
+          "parent_span_id": "a781a1f5aad54317",
+          "name": "parallel.refund_scoring",
+          "start_time_iso": "2026-12-22T08:09:02.994013+00:00",
+          "end_time_iso": "2026-12-22T08:09:02.994073+00:00",
+          "duration_ms": 0.05,
+          "status": "OK",
+          "attributes": {}
+        },
+        {
+          "span_id": "a781a1f5aad54317",
+          "trace_id": "3c63b020080e4920ab7b674cff020356",
+          "parent_span_id": null,
+          "name": "node.parallel_enrichment",
+          "start_time_iso": "2026-12-22T08:09:02.988369+00:00",
+          "end_time_iso": "2026-12-22T08:09:02.994995+00:00",
+          "duration_ms": 6.61,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ret-RET-003-a05b155c"
+          }
+        },
+        {
+          "span_id": "4b7c444aff9c4960",
+          "trace_id": "3c63b020080e4920ab7b674cff020356",
+          "parent_span_id": null,
+          "name": "node.producer_triage",
+          "start_time_iso": "2026-12-22T08:09:02.996263+00:00",
+          "end_time_iso": "2026-12-22T08:09:04.804882+00:00",
+          "duration_ms": 1808.61,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ret-RET-003-a05b155c"
+          }
+        },
+        {
+          "span_id": "c39b3216980643de",
+          "trace_id": "3c63b020080e4920ab7b674cff020356",
+          "parent_span_id": "026825cb512443da",
+          "name": "qa.independent_checker",
+          "start_time_iso": "2026-12-22T08:09:04.805428+00:00",
+          "end_time_iso": "2026-12-22T08:09:04.805438+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "approved": true,
+            "severity": "pass"
+          }
+        },
+        {
+          "span_id": "026825cb512443da",
+          "trace_id": "3c63b020080e4920ab7b674cff020356",
+          "parent_span_id": null,
+          "name": "node.independent_checker",
+          "start_time_iso": "2026-12-22T08:09:04.805342+00:00",
+          "end_time_iso": "2026-12-22T08:09:04.805690+00:00",
+          "duration_ms": 0.34,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ret-RET-003-a05b155c"
+          }
+        },
+        {
+          "span_id": "bafed636595c419c",
+          "trace_id": "3c63b020080e4920ab7b674cff020356",
+          "parent_span_id": "2913ade7b6d445d0",
+          "name": "mcp.action_dispatch",
+          "start_time_iso": "2026-12-22T08:09:04.807330+00:00",
+          "end_time_iso": "2026-12-22T08:09:04.807339+00:00",
+          "duration_ms": 0.0,
+          "status": "OK",
+          "attributes": {
+            "tier": "TIER_0"
+          }
+        },
+        {
+          "span_id": "2913ade7b6d445d0",
+          "trace_id": "3c63b020080e4920ab7b674cff020356",
+          "parent_span_id": null,
+          "name": "node.action_dispatch",
+          "start_time_iso": "2026-12-22T08:09:04.807284+00:00",
+          "end_time_iso": "2026-12-22T08:09:04.807769+00:00",
+          "duration_ms": 0.48,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "ret-RET-003-a05b155c"
+          }
+        }
+      ]
+    }
+  ]
+}
