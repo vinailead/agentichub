@@ -2,7 +2,24 @@
 
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
-import { EvidencePledgeStamp } from "@/components/EvidencePledge";
+
+const PROOF_SNAPSHOT = [
+  {
+    label: "Banking Reg-E (25 live cases)",
+    metric: "100% F1",
+    detail: "$1.67 / 1k runs vs. $4.43 Frontier (−62.3%)",
+  },
+  {
+    label: "Insurance Claims (25 live cases)",
+    metric: "95.7% Acc",
+    detail: "$1.17 / 1k runs vs. $5.02 Frontier (−76.8%)",
+  },
+  {
+    label: "Security Invariants (all 5 packs)",
+    metric: "0% PII Leak",
+    detail: "100% prompt-injection block rate across live runs",
+  },
+] as const;
 
 export function Hero() {
   return (
@@ -10,106 +27,85 @@ export function Hero() {
       id="hero"
       className="relative overflow-hidden border-b border-border/70 px-4 pt-28 pb-16 sm:px-6 md:pt-36 md:pb-20"
     >
-      <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
-        {/* Left editorial column — direct buyer-first voice */}
+      <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        {/* Left column — direct, single-voice FDE positioning */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col justify-center gap-6 lg:col-span-7"
+          className="flex flex-col gap-5 lg:col-span-7"
         >
-          <div className="flex flex-wrap items-center gap-3">
-            <EvidencePledgeStamp />
-            <span className="font-sans text-xs text-muted-foreground tabular-nums">
-              Chennai, India · Global Remote
-            </span>
-          </div>
+          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-sans text-xs font-medium text-foreground">
+            <span aria-hidden className="h-2 w-2 rounded-full bg-primary" />
+            Vinoth Nataraj · Forward-Deployed AI Engineer
+          </p>
 
-          <h1 className="text-balance font-display text-4xl leading-[1.06] font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem]">
-            Reliable AI for{" "}
-            <span className="text-primary">real business work.</span>
+          <h1 className="text-balance font-display text-4xl leading-[1.06] font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem]">
+            I take AI workflows from{" "}
+            <span className="text-primary">scoping to audited production.</span>
           </h1>
 
           <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Assess what to automate, test it safely on real data, and put it
-            into production with human oversight.
+            Governed agent systems with deterministic guardrails, live
+            benchmarks, and human-in-the-loop approvals — not prompt demos.
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-3 pt-2">
             <Button asChild size="lg">
-              <a href="#framework">Start Workflow Assessment →</a>
+              <a href="#benchmarks">See Live Benchmarks →</a>
             </Button>
             <Button asChild variant="outline" size="lg">
-              <a href="#benchmarks">Explore Live Benchmarks</a>
+              <a
+                href="https://github.com/vinailead/agentichub"
+                target="_blank"
+                rel="noreferrer"
+              >
+                View AgenticHub on GitHub
+              </a>
             </Button>
           </div>
         </motion.div>
 
-        {/* Right column — Two Concrete Engagement Tracks */}
+        {/* Right column — Verified Live Proof Snapshot */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 lg:col-span-5 lg:p-7"
+          className="rounded-2xl border border-border bg-card p-6 lg:col-span-5 lg:p-7"
         >
-          <div>
-            <p className="font-sans text-[11px] font-semibold tracking-wider text-primary uppercase">
-              Two Ways We Work With Teams
-            </p>
-
-            <div className="mt-4 divide-y divide-border border-y border-border">
-              <div className="py-4">
-                <div className="flex items-center justify-between font-sans text-[11px] uppercase tabular-nums">
-                  <span className="font-semibold text-primary">
-                    01 · Assessment
-                  </span>
-                  <span className="text-muted-foreground">Before You Build</span>
-                </div>
-                <p className="mt-1.5 text-sm font-semibold text-foreground">
-                  AI Readiness &amp; Workflow Scoping
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  Decide whether to build, buy, or skip AI. Leave with a clear
-                  workflow plan, risk list, cost model, and starter eval set.
-                </p>
-                <a
-                  href="#framework"
-                  className="mt-2.5 inline-block text-xs font-medium text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
-                >
-                  Run Solution Selector →
-                </a>
-              </div>
-
-              <div className="py-4">
-                <div className="flex items-center justify-between font-sans text-[11px] uppercase tabular-nums">
-                  <span className="font-semibold text-primary">
-                    02 · Solutions
-                  </span>
-                  <span className="text-muted-foreground">
-                    Shadow to Production
-                  </span>
-                </div>
-                <p className="mt-1.5 text-sm font-semibold text-foreground">
-                  Applied AI Systems &amp; Governance
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  Connect AI safely to live company tools, verify accuracy in
-                  shadow mode, and ship with role-based access and human
-                  approvals.
-                </p>
-                <a
-                  href="#benchmarks"
-                  className="mt-2.5 inline-block text-xs font-medium text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
-                >
-                  Inspect 5 Live Vertical Packs ↓
-                </a>
-              </div>
-            </div>
+          <div className="flex items-center justify-between border-b border-border pb-3">
+            <span className="font-sans text-xs font-semibold tracking-wider text-primary uppercase">
+              Verified Proof · Live Runs
+            </span>
+            <span className="font-sans text-[11px] text-muted-foreground tabular-nums">
+              Tiered Hybrid vs. Frontier
+            </span>
           </div>
 
-          <p className="mt-5 font-sans text-[11px] text-muted-foreground tabular-nums">
-            Shadow-tested before launch · Human approval on writes ·
-            Vendor-independent
+          <div className="mt-4 divide-y divide-border">
+            {PROOF_SNAPSHOT.map((item) => (
+              <div key={item.label} className="py-3.5 first:pt-1 last:pb-1">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-xs font-medium text-muted-foreground">
+                    {item.label}
+                  </span>
+                  <span className="font-display text-lg font-semibold tracking-tight text-foreground tabular-nums">
+                    {item.metric}
+                  </span>
+                </div>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-4 border-t border-border pt-3 text-[11px] text-muted-foreground">
+            Un-edited metrics committed in{" "}
+            <code className="rounded bg-muted px-1 py-0.5 font-mono text-[10px] text-foreground">
+              artifacts/benchmarks/
+            </code>{" "}
+            · Honest baselines included for Retail &amp; Marketing.
           </p>
         </motion.div>
       </div>
