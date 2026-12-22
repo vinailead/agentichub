@@ -3,14 +3,14 @@ export function EvidencePledgeStamp() {
     <a
       href="#evidence-pledge"
       aria-label="Read the No-Hype Evidence-Only AI Pledge and Enterprise Standards"
-      className="group inline-flex items-stretch border border-[#0C0C0C] bg-[#FFFFFF] text-left transition-colors hover:border-[#8A05FF]"
+      className="group inline-flex items-stretch border border-foreground/80 bg-card text-left transition-colors hover:border-primary"
     >
-      <span className="flex items-center bg-[#0C0C0C] px-2.5 py-1.5 font-mono text-[10px] font-semibold tracking-wider text-white uppercase transition-colors group-hover:bg-[#8A05FF]">
+      <span className="flex items-center bg-foreground px-2.5 py-1.5 font-sans text-[10px] font-semibold tracking-wider text-background uppercase transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
         Verified Standard
       </span>
-      <span className="flex items-center gap-2 px-3 py-1.5 font-mono text-[11px] font-medium text-[#0C0C0C]">
+      <span className="flex items-center gap-2 px-3 py-1.5 font-sans text-[11px] font-medium text-foreground">
         <span>NO-HYPE · EVIDENCE-ONLY PLEDGE</span>
-        <span className="text-[#8A05FF]" aria-hidden="true">
+        <span className="text-primary" aria-hidden="true">
           ↓
         </span>
       </span>
@@ -133,8 +133,8 @@ export function EvidencePledgeSection() {
           <div className="flex items-center gap-4">
             <span>Vinoth Nataraj · Enterprise AI Solutions Architecture</span>
             <a
-              href="/assessment"
-              className="bg-[#0C0C0C] px-3 py-1.5 font-mono text-[11px] font-medium text-white transition-colors hover:bg-[#8A05FF]"
+              href="#framework"
+              className="bg-foreground px-3 py-1.5 font-sans text-[11px] font-medium text-background transition-colors hover:bg-primary hover:text-primary-foreground"
             >
               Start Assessment →
             </a>

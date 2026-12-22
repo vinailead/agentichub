@@ -13,6 +13,40 @@ A **public, glass-box Forward-Deployed Engineering (FDE) platform** combining:
 
 ---
 
+## Architectural Disclaimer: Why Multiple Orchestration Patterns Exist Here
+
+**One orchestrator does not fit every enterprise workload.** In client engagements, picking the execution stack is an architectural trade-off driven by durability requirements, SLA horizon, latency budget, determinism vs. cyclic reasoning, team maturity, and infrastructure cost.
+
+All core **enterprise agent harness primitives** live once inside [`src/adlc_core/`](src/adlc_core/) behind pluggable contracts (`WorkflowRuntime`, `CheckpointStore`, `MemoryStore`, `MCPToolRegistry`):
+- **Security & Ingress Gateway:** PII redaction, Unicode-hardened prompt-injection screening, NHI RBAC
+- **Context & Knowledge Layer:** Hybrid BM25 + dense RRF RAG, RBAC filtering, deterministic business rules before any LLM call
+- **Tool Calls & MCP Boundary:** Risk-tiered `TIER_0_READ` / `TIER_1_DRAFT` / `TIER_2_WRITE_HITL` hard locks
+- **State & Memory Management:** Per-thread checkpoints separated from domain-isolated episodic memory
+- **Durable Execution & HITL:** Pause/resume, cooperative stop/cancel, failed-node resume, idempotent ledgers
+- **Verification & Observability:** 2-layer Producer/Checker, Track 0 baselines, OTel/OTLP spans, live tokenomics, governed RSI
+
+The orchestrator is simply the **pluggable execution engine** driving that harness:
+
+- **`StateGraphHarness` (`local` adapter)** is used for the 5 regulated vertical packs in this reference platform because those workflows demand **strict stage ordering, deterministic statutory math, low ops overhead, and zero framework churn**.
+- **`LangGraph`** is used in [`src/agents/spec_discovery.py`](src/agents/spec_discovery.py) (`/discovery`) where **cyclic Q&A, `interrupt()` / `Command(resume=...)` ergonomics, and interactive intake** fit best (currently using `MemorySaver` for lightweight local intake; swap to Postgres-backed checkpointing in production).
+- **`DBOS` / `Temporal` / other stacks** plug in via `WorkflowRuntime` (`ADLC_RUNTIME` in [`src/adlc_core/harness/runtime.py`](src/adlc_core/harness/runtime.py)) whenever client SLAs, crash recovery, or multi-team scale justify them.
+
+### Extending AgenticHub to Future Use Cases (Client Decision Matrix)
+
+As new vertical use cases are added to `packs/` or `src/agents/`, choose the orchestration stack per archetype while **reusing the same `adlc_core` harness**:
+
+| Use Case Archetype | Recommended Orchestrator / Runtime | Key Harness Emphasis | Why This Fit Wins |
+| :--- | :--- | :--- | :--- |
+| **Linear, regulated triage** *(Banking, Telecom QA, Insurance, Retail, Marketing — live)* | **`StateGraphHarness`** (`local` adapter) | Track 0 rules, PII/injection gateway, 2-layer Checker, `TIER_2` HITL, hash-chained audit | Guaranteed stage order, zero wasted ReAct tokens, `$0` extra infra |
+| **Interactive / cyclic intake & scoping** *(`/discovery` — live)* | **LangGraph** (`interrupt()` / `Command(resume=...)`) | Structured schema output, BYOK model router, eval-set export | Native branching Q&A and pause/resume ergonomics |
+| **Multi-agent orchestration** *(future: planner / researcher / critic / executor teams)* | **LangGraph** or **Supervisor/Worker Graph** on `WorkflowRuntime` | Per-agent RBAC/MCP scopes, step & token budgets, independent Checker gate | Cyclic delegation and handoffs without unbounded loops or runaway cost |
+| **RAG & context-layer workflows** *(future: policy engines, enterprise knowledge)* | **Lightweight Python / `StateGraphHarness`** + pluggable vector/hybrid index | Hybrid BM25 + dense RRF, freshness metadata, RBAC pre-filtering, abstention gates | Low latency; retrieval quality and zero-leak access control matter more than graph complexity |
+| **Voice & real-time streaming agents** *(future: live contact center, field ops)* | **Streaming event loop** (WebRTC/LiveKit/Pipecat) + async sidecar to `adlc_core` | Sub-500 ms TTFT budget, fast small/open-weight routing, async post-call QA & audit | Never block live audio on heavy graph checkpoints; run durable writes asynchronously |
+| **Single-team durable production** *(crash recovery, queues, multi-hour timers)* | **DBOS** (`dbos` adapter via `WorkflowRuntime`) | Postgres-backed idempotent replay + `DatabaseCheckpointStore` | Reuses existing PostgreSQL 16 (`$0` extra cluster) |
+| **Multi-team / multi-week SLA workflows** *(cross-org approvals, polyglot workers)* | **Temporal** (`temporal` adapter via `WorkflowRuntime`) | Event-sourced deterministic replay, workflow versioning, dead-letter alerts | Mature distributed durability when workload scale justifies cluster ops |
+
+---
+
 ## 60-Second Reviewer / Hiring Manager Tour
 
 - **Architecture & Decisions:** [`docs/architecture.md`](docs/architecture.md) · [`docs/adr/README.md`](docs/adr/README.md) (ADR-001 through ADR-010)

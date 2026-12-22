@@ -95,6 +95,9 @@ Concise engineering ADRs documenting each major architectural choice, the strong
 - **Why Chosen:** LangGraph excels at cyclic conversational agent graphs and token streaming, but checkpoint-per-node is not full event-sourced durability (no native multi-day SLA timers or workflow-code versioning across deploys). Mandating Temporal for single-person/low-volume workflows adds cluster ops and determinism boilerplate without proportional value ("building a bus for one passenger"). The `WorkflowRuntime` port fails loudly with `NotImplementedError` if an unimplemented optional tier is requested (never silently downgrading durability).
 - **Trade-off:** Domain Pack steps must remain stateless, JSON-serializable, and idempotent so they remain portable across adapters.
 
+> **Disclaimer on Multi-Stack Coexistence (`StateGraphHarness` + `LangGraph` + `DBOS`/`Temporal`):**
+> `agentichub` intentionally does **not** mandate a single orchestrator across every workload. `StateGraphHarness` drives the 5 regulated vertical packs for guaranteed stage ordering, deterministic statutory math, and minimal ops overhead, while `src/agents/spec_discovery.py` uses **LangGraph** (`interrupt()` / `Command(resume=...)`) where interactive multi-turn clarification fits better. Future expansion archetypes (multi-agent orchestration, context-layer/RAG pipelines, real-time voice agents, long-SLA workflows) select their runtime **per use case** while sharing the same `adlc_core` harness primitives (gateway, MCP risk tiers, state/memory isolation, HITL, evals, and OTel observability). See the **Client Decision Matrix** in [`README.md`](../../README.md#extending-agentichub-to-future-use-cases-client-decision-matrix).
+
 
 ---
 

@@ -735,7 +735,7 @@ export function ArchitectureBlueprintGallery() {
             </ul>
             <div className="mt-5 border-t border-[#E3E3E3] pt-4">
               <Link
-                href={`/studio/${current.liveSlug}`}
+                href="#benchmarks"
                 className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#0C0C0C] transition-colors hover:text-[#8A05FF]"
               >
                 <span>See it in practice: {current.liveLabel}</span>
@@ -753,7 +753,7 @@ export function ArchitectureBlueprintGallery() {
           Test whether your use case needs an AI agent or standard software.
         </p>
         <Link
-          href="/assessment"
+          href="#framework"
           className="font-mono text-xs font-semibold text-[#581CCB] transition-colors hover:text-[#8A05FF]"
         >
           Run Step 01 Assessment →

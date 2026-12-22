@@ -12,6 +12,8 @@ import { IndustryStandardsSection } from "@/components/sections/IndustryStandard
 import { BenchmarkShowcaseSection } from "@/components/sections/BenchmarkShowcaseSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
+import { ArchitectureBlueprintGallery } from "@/components/ArchitectureDiagrams";
+import { EvidencePledgeSection } from "@/components/EvidencePledge";
 
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
 
@@ -27,9 +29,13 @@ export default function Home() {
         <ConsultingPracticeSection />
         <SolutionSelectorSection />
         <IndustryStandardsSection />
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+          <ArchitectureBlueprintGallery />
+        </div>
         <BenchmarkShowcaseSection />
         <ProjectsSection />
         <ExperienceSection />
+        <EvidencePledgeSection />
       </main>
       <footer id="contact" className="relative z-10 overflow-hidden border-t border-border/70">
         <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
