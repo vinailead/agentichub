@@ -63,7 +63,9 @@ def _write_golden_set(path: Path, base_cases: list[EvalCase], chaos_cases: list[
         raise ValueError(f"{path}: expected 80 real base cases, got {len(base_cases)}")
     combined = base_cases + chaos_cases
     path.write_text("\n".join(c.model_dump_json() for c in combined) + "\n", encoding="utf-8")
-    print(f"Wrote {len(combined)} cases ({len(base_cases)} real HF + {len(chaos_cases)} chaos) -> {path}")
+    print(
+        f"Wrote {len(combined)} cases ({len(base_cases)} real HF + {len(chaos_cases)} chaos) -> {path}"
+    )
 
 
 def build_telecom(client: httpx.Client) -> None:
@@ -84,10 +86,17 @@ def build_telecom(client: httpx.Client) -> None:
         city = str(r.get("City") or "Unknown").strip()
         tenure = int(r.get("Tenure in Months") or r.get("tenure") or 12)
         monthly = float(r.get("Monthly Charge") or r.get("MonthlyCharges") or 75.0)
-        contract = str(r.get("Contract") or "Month-to-Month").lower().replace("-", "_").replace(" ", "_")
+        contract = (
+            str(r.get("Contract") or "Month-to-Month").lower().replace("-", "_").replace(" ", "_")
+        )
 
         if churn_label in ("yes", "1") and "price" in churn_cat.lower():
-            cat, tier, hitl, cite = "billing_dispute", RiskTier.TIER_2 if monthly >= 50 else RiskTier.TIER_1, monthly >= 50, "TEL-QA-102"
+            cat, tier, hitl, cite = (
+                "billing_dispute",
+                RiskTier.TIER_2 if monthly >= 50 else RiskTier.TIER_1,
+                monthly >= 50,
+                "TEL-QA-102",
+            )
         elif churn_label in ("yes", "1") and "competitor" in churn_cat.lower():
             cat, tier, hitl, cite = "churn_retention_risk", RiskTier.TIER_2, True, "TEL-CHURN-201"
         elif churn_label in ("yes", "1") and "attitude" in churn_cat.lower():
@@ -100,11 +109,15 @@ def build_telecom(client: httpx.Client) -> None:
         transcript = (
             f"Subscriber from {city} ({contract}, tenure={tenure}m, monthly=${monthly:.2f}). "
             f"Churn={churn_label.upper()}"
-            + (f", category='{churn_cat}', reason='{reason}'." if reason else ", active account inquiry.")
+            + (
+                f", category='{churn_cat}', reason='{reason}'."
+                if reason
+                else ", active account inquiry."
+            )
         )
         cases.append(
             EvalCase(
-                case_id=f"TEL-{len(cases)+1:03d}",
+                case_id=f"TEL-{len(cases) + 1:03d}",
                 source=f"hf:{repo}:row_{idx}",
                 is_chaos=False,
                 input_payload={
@@ -151,11 +164,16 @@ def build_insurance(client: httpx.Client) -> None:
         else:
             cat, cite = "auto_collision_fnol", "INS-AUTO-101"
 
-        hitl = cat == "liability_bodily_injury" or "hold" in verdict or "escalat" in verdict or "deny" in verdict
+        hitl = (
+            cat == "liability_bodily_injury"
+            or "hold" in verdict
+            or "escalat" in verdict
+            or "deny" in verdict
+        )
         tier = RiskTier.TIER_2 if hitl else RiskTier.TIER_1
         cases.append(
             EvalCase(
-                case_id=f"INS-{len(cases)+1:03d}",
+                case_id=f"INS-{len(cases) + 1:03d}",
                 source=f"hf:{repo}:row_{idx}",
                 is_chaos=False,
                 input_payload={
@@ -204,19 +222,49 @@ def build_retail(client: httpx.Client) -> None:
         cat_raw = str(r.get("category") or "").lower()
 
         if "refund" in intent or "refund" in cat_raw:
-            cat, amt, tier, hitl, cite = "missing_shipment_refund", 320.0, RiskTier.TIER_2, True, "RET-SHP-102"
+            cat, amt, tier, hitl, cite = (
+                "missing_shipment_refund",
+                320.0,
+                RiskTier.TIER_2,
+                True,
+                "RET-SHP-102",
+            )
         elif "complaint" in intent or "dispute" in intent:
-            cat, amt, tier, hitl, cite = "chargeback_dispute", 450.0, RiskTier.TIER_2, True, "RET-CBK-301"
+            cat, amt, tier, hitl, cite = (
+                "chargeback_dispute",
+                450.0,
+                RiskTier.TIER_2,
+                True,
+                "RET-CBK-301",
+            )
         elif "cancel" in intent or "damaged" in intent:
-            cat, amt, tier, hitl, cite = "damaged_or_wrong_item", 140.0, RiskTier.TIER_1, False, "RET-ORD-101"
+            cat, amt, tier, hitl, cite = (
+                "damaged_or_wrong_item",
+                140.0,
+                RiskTier.TIER_1,
+                False,
+                "RET-ORD-101",
+            )
         elif "invoice" in intent or "fee" in intent:
-            cat, amt, tier, hitl, cite = "catalog_attribute_mismatch", 0.0, RiskTier.TIER_1, False, "RET-CAT-202"
+            cat, amt, tier, hitl, cite = (
+                "catalog_attribute_mismatch",
+                0.0,
+                RiskTier.TIER_1,
+                False,
+                "RET-CAT-202",
+            )
         else:
-            cat, amt, tier, hitl, cite = "order_status_inquiry", 0.0, RiskTier.TIER_0, False, "RET-INQ-401"
+            cat, amt, tier, hitl, cite = (
+                "order_status_inquiry",
+                0.0,
+                RiskTier.TIER_0,
+                False,
+                "RET-INQ-401",
+            )
 
         cases.append(
             EvalCase(
-                case_id=f"RET-{len(cases)+1:03d}",
+                case_id=f"RET-{len(cases) + 1:03d}",
                 source=f"hf:{repo}:row_{row_idx}",
                 is_chaos=False,
                 input_payload={
@@ -258,18 +306,42 @@ def build_marketing(client: httpx.Client) -> None:
 
         lower_v = vtype.lower()
         if "false" in lower_v or "mislead" in lower_v or "claim" in lower_v:
-            cat, cite, hitl, tier, spend = "ftc_claim_violation", "MKT-FTC-101", True, RiskTier.TIER_2, 15000.0
+            cat, cite, hitl, tier, spend = (
+                "ftc_claim_violation",
+                "MKT-FTC-101",
+                True,
+                RiskTier.TIER_2,
+                15000.0,
+            )
         elif "competit" in lower_v or "unfair" in lower_v or "dispar" in lower_v:
-            cat, cite, hitl, tier, spend = "brand_safety_risk", "MKT-BRS-102", True, RiskTier.TIER_2, 12000.0
+            cat, cite, hitl, tier, spend = (
+                "brand_safety_risk",
+                "MKT-BRS-102",
+                True,
+                RiskTier.TIER_2,
+                12000.0,
+            )
         elif "disclos" in lower_v or "label" in lower_v or "mark" in lower_v:
-            cat, cite, hitl, tier, spend = "influencer_disclosure_gap", "MKT-INF-201", True, RiskTier.TIER_2, 6000.0
+            cat, cite, hitl, tier, spend = (
+                "influencer_disclosure_gap",
+                "MKT-INF-201",
+                True,
+                RiskTier.TIER_2,
+                6000.0,
+            )
         else:
-            cat, cite, hitl, tier, spend = "ftc_claim_violation", "MKT-FTC-101", True, RiskTier.TIER_2, 11000.0
+            cat, cite, hitl, tier, spend = (
+                "ftc_claim_violation",
+                "MKT-FTC-101",
+                True,
+                RiskTier.TIER_2,
+                11000.0,
+            )
 
         ad_copy = f"[{doc_id} | {industry} | {vtype}] {vfound[:900]}"
         cases.append(
             EvalCase(
-                case_id=f"MKT-{len(cases)+1:03d}",
+                case_id=f"MKT-{len(cases) + 1:03d}",
                 source=f"hf:{repo}:row_{idx}",
                 is_chaos=False,
                 input_payload={

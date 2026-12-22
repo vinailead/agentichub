@@ -61,7 +61,7 @@ jobs:
           cache-dependency-path: apps/workbench/package-lock.json
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       - name: TypeScript check
         run: npm run typecheck
@@ -92,7 +92,7 @@ jobs:
           cache-dependency-path: apps/studio/package-lock.json
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       - name: ESLint
         run: npm run lint
