@@ -25,7 +25,9 @@ def test_openrouter_anthropic_sends_cache_control_and_reads_cached_tokens(
 ) -> None:
     captured: dict[str, Any] = {}
 
-    def fake_post(self: httpx.Client, url: str, headers: dict[str, str], json: dict[str, Any]) -> httpx.Response:
+    def fake_post(
+        self: httpx.Client, url: str, headers: dict[str, str], json: dict[str, Any]
+    ) -> httpx.Response:
         captured["json"] = json
         return _mock_response(
             {
@@ -71,7 +73,9 @@ def test_openrouter_anthropic_sends_cache_control_and_reads_cached_tokens(
 def test_prompt_caching_env_opt_out(monkeypatch: pytest.MonkeyPatch) -> None:
     captured: dict[str, Any] = {}
 
-    def fake_post(self: httpx.Client, url: str, headers: dict[str, str], json: dict[str, Any]) -> httpx.Response:
+    def fake_post(
+        self: httpx.Client, url: str, headers: dict[str, str], json: dict[str, Any]
+    ) -> httpx.Response:
         captured["json"] = json
         return _mock_response(
             {
@@ -101,7 +105,9 @@ def test_anthropic_provider_sends_cache_control_and_1h_beta_header(
 ) -> None:
     captured: dict[str, Any] = {}
 
-    def fake_post(self: httpx.Client, url: str, headers: dict[str, str], json: dict[str, Any]) -> httpx.Response:
+    def fake_post(
+        self: httpx.Client, url: str, headers: dict[str, str], json: dict[str, Any]
+    ) -> httpx.Response:
         captured["headers"] = headers
         captured["json"] = json
         return _mock_response(

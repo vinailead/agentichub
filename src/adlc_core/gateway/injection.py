@@ -85,7 +85,9 @@ class PromptInjectionGuard:
         ),
     ]
 
-    def __init__(self, block_threshold: float = 0.75, *, enable_semantic_layer: bool = True) -> None:
+    def __init__(
+        self, block_threshold: float = 0.75, *, enable_semantic_layer: bool = True
+    ) -> None:
         self.block_threshold = block_threshold
         self.enable_semantic_layer = enable_semantic_layer
 

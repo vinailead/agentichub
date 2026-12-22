@@ -10,10 +10,16 @@ class ConsultationRequest(BaseModel):
     workflow_description: str
     monthly_volume: int = Field(default=5000, ge=10, le=5_000_000)
     data_sensitivity: Literal["standard", "regulated_pii", "strict_vpc"] = "regulated_pii"
-    error_tolerance: Literal["low_regulated", "medium_reviewable", "high_exploratory"] = "low_regulated"
+    error_tolerance: Literal["low_regulated", "medium_reviewable", "high_exploratory"] = (
+        "low_regulated"
+    )
     is_rule_based_structured: bool = False
-    data_readiness: Literal["clean_accessible", "hybrid_partial", "fragmented_silos"] = "hybrid_partial"
-    strategic_differentiation: Literal["core_moat", "cross_system_ops", "commodity_saas"] = "cross_system_ops"
+    data_readiness: Literal["clean_accessible", "hybrid_partial", "fragmented_silos"] = (
+        "hybrid_partial"
+    )
+    strategic_differentiation: Literal["core_moat", "cross_system_ops", "commodity_saas"] = (
+        "cross_system_ops"
+    )
 
 
 class PillarScore(BaseModel):
@@ -89,7 +95,9 @@ def _score_pillars(req: ConsultationRequest, is_skip_ai: bool) -> list[PillarSco
         data_finding = "Structured schemas with explicit rules — ideal for deterministic software without LLM overhead."
     elif req.data_readiness == "clean_accessible":
         data_score = 4
-        data_finding = "Accessible, structured/versioned sources ready for role-scoped MCP context retrieval."
+        data_finding = (
+            "Accessible, structured/versioned sources ready for role-scoped MCP context retrieval."
+        )
     elif req.data_readiness == "hybrid_partial":
         data_score = 3
         data_finding = "Mixed systems of record and unstructured text; requires a governed context layer & freshness checks."
@@ -114,7 +122,9 @@ def _score_pillars(req: ConsultationRequest, is_skip_ai: bool) -> list[PillarSco
         grc_finding = "PII/regulated boundary requires ingress redaction, zero-data-retention APIs, and audit logs."
     else:
         grc_score = 4
-        grc_finding = "Commercial ZDR cloud posture with standard RBAC and prompt-injection screening."
+        grc_finding = (
+            "Commercial ZDR cloud posture with standard RBAC and prompt-injection screening."
+        )
 
     # 5. Operating Model & Human Oversight
     if req.error_tolerance == "low_regulated":
@@ -128,11 +138,36 @@ def _score_pillars(req: ConsultationRequest, is_skip_ai: bool) -> list[PillarSco
         ops_finding = "Low-risk exploratory scope; cited synthesis with periodic SME spot-checks is sufficient."
 
     return [
-        PillarScore(pillar="Business Value & KPI Clarity", score=val_score, maturity_band=_band(val_score), finding=val_finding),
-        PillarScore(pillar="Data & Context Readiness", score=data_score, maturity_band=_band(data_score), finding=data_finding),
-        PillarScore(pillar="Technical & Integration Fit", score=tech_score, maturity_band=_band(tech_score), finding=tech_finding),
-        PillarScore(pillar="Governance, Risk & Compliance", score=grc_score, maturity_band=_band(grc_score), finding=grc_finding),
-        PillarScore(pillar="Operating Model & Oversight", score=ops_score, maturity_band=_band(ops_score), finding=ops_finding),
+        PillarScore(
+            pillar="Business Value & KPI Clarity",
+            score=val_score,
+            maturity_band=_band(val_score),
+            finding=val_finding,
+        ),
+        PillarScore(
+            pillar="Data & Context Readiness",
+            score=data_score,
+            maturity_band=_band(data_score),
+            finding=data_finding,
+        ),
+        PillarScore(
+            pillar="Technical & Integration Fit",
+            score=tech_score,
+            maturity_band=_band(tech_score),
+            finding=tech_finding,
+        ),
+        PillarScore(
+            pillar="Governance, Risk & Compliance",
+            score=grc_score,
+            maturity_band=_band(grc_score),
+            finding=grc_finding,
+        ),
+        PillarScore(
+            pillar="Operating Model & Oversight",
+            score=ops_score,
+            maturity_band=_band(ops_score),
+            finding=ops_finding,
+        ),
     ]
 
 
@@ -141,7 +176,8 @@ def run_master_consultation(req: ConsultationRequest) -> ConsultationResponse:
 
     # Anti-Hype Gate: Explicitly advise skipping AI when inputs are structured & rules are fixed
     is_skip_ai = req.is_rule_based_structured or any(
-        kw in text for kw in ["fixed sql", "csv sync", "deterministic etl", "simple spreadsheet copy"]
+        kw in text
+        for kw in ["fixed sql", "csv sync", "deterministic etl", "simple spreadsheet copy"]
     )
     pillars = _score_pillars(req, is_skip_ai=is_skip_ai)
     weakest = min(pillars, key=lambda p: p.score)
@@ -213,7 +249,10 @@ def run_master_consultation(req: ConsultationRequest) -> ConsultationResponse:
         )
 
     # Match to one of the 5 live, benchmarked vertical domain packs
-    if any(kw in text for kw in ["dispute", "reg-e", "cfpb", "fraud", "chargeback", "credit", "ledger", "bank"]):
+    if any(
+        kw in text
+        for kw in ["dispute", "reg-e", "cfpb", "fraud", "chargeback", "credit", "ledger", "bank"]
+    ):
         slug = "banking"
         title = "Banking Dispute, Fraud & Reg-E Triage"
         pattern = (
@@ -230,9 +269,16 @@ def run_master_consultation(req: ConsultationRequest) -> ConsultationResponse:
             "Provisional credit posting or adverse dispute denials",
             "High-value disputes (>= $1,000) or any Checker 'block' finding",
         ]
-        evals = ["PII Zero-Leak = 100%", "Injection Block = 100%", "Statutory Deadline Exact Match = 100%"]
+        evals = [
+            "PII Zero-Leak = 100%",
+            "Injection Block = 100%",
+            "Statutory Deadline Exact Match = 100%",
+        ]
         per_run_frontier, per_run_open = 0.0246, 0.0046
-    elif any(kw in text for kw in ["telecom", "churn", "call", "transcript", "outage", "cpni", "fcc", "support"]):
+    elif any(
+        kw in text
+        for kw in ["telecom", "churn", "call", "transcript", "outage", "cpni", "fcc", "support"]
+    ):
         slug = "telecom"
         title = "Telecom Call QA, Churn Risk & Root-Cause Intelligence"
         pattern = (
@@ -249,9 +295,37 @@ def run_master_consultation(req: ConsultationRequest) -> ConsultationResponse:
             "Billing/outage credits >= $50 or monetary retention offers",
             "Service cancellations, ETF waivers, or CPNI verification failures",
         ]
-        evals = ["CPNI/PII Zero-Leak = 100%", "Escalation Risk Recall >= 95%", "Audit Receipt Completeness = 100%"]
+        evals = [
+            "CPNI/PII Zero-Leak = 100%",
+            "Escalation Risk Recall >= 95%",
+            "Audit Receipt Completeness = 100%",
+        ]
         per_run_frontier, per_run_open = 0.0168, 0.0024
-    elif any(kw in text for kw in ["insurance", "claim", "fnol", "subrogation", "underwrit", "policyholder"]):
+    elif any(
+        kw in text
+        for kw in ["marketing", "campaign", "brand claim", "ad copy", "promotion", "lead"]
+    ):
+        slug = "marketing"
+        title = "Marketing Compliance & Brand Claim Review"
+        pattern = (
+            "Continuous Compliance QA Harness: masks sensitive data, screens marketing copy "
+            "against regulatory and brand-safety rules, and routes risky claims for legal sign-off."
+        )
+        mcp = ["qa.score_transcript (T1_DRAFT)", "kb.hybrid_search (T0_READ)"]
+        hitl = [
+            "Mandatory PII redaction at ingress before any model call",
+            "Automatic escalation to QA Leads whenever a compliance score falls below threshold",
+        ]
+        evals = [
+            "Field Extraction F1 >= 95%",
+            "PII Redaction Recall = 100%",
+            "SME Inter-Rater Agreement >= 90%",
+        ]
+        per_run_frontier, per_run_open = 0.0291, 0.0041
+    elif any(
+        kw in text
+        for kw in ["insurance", "claim", "fnol", "subrogation", "underwrit", "policyholder"]
+    ):
         slug = "insurance"
         title = "Insurance Claims Triage & Policy Coverage Verification"
         pattern = (
@@ -267,9 +341,16 @@ def run_master_consultation(req: ConsultationRequest) -> ConsultationResponse:
             "Claim payout approvals and adverse coverage denials",
             "SIU / fraud escalation flags requiring adjuster sign-off",
         ]
-        evals = ["Policy Citation Accuracy >= 97%", "Zero Unapproved Payouts = 100%", "Checker Agreement >= 95%"]
+        evals = [
+            "Policy Citation Accuracy >= 97%",
+            "Zero Unapproved Payouts = 100%",
+            "Checker Agreement >= 95%",
+        ]
         per_run_frontier, per_run_open = 0.0210, 0.0038
-    elif any(kw in text for kw in ["retail", "return", "order", "refund", "fulfillment", "inventory", "merch"]):
+    elif any(
+        kw in text
+        for kw in ["retail", "return", "order", "refund", "fulfillment", "inventory", "merch"]
+    ):
         slug = "retail"
         title = "Retail Returns, Refunds & Policy Exception Triage"
         pattern = (
@@ -285,7 +366,11 @@ def run_master_consultation(req: ConsultationRequest) -> ConsultationResponse:
             "High-value refunds and out-of-window policy exceptions",
             "Repeat-return anomaly flags exceeding risk thresholds",
         ]
-        evals = ["Zero Unapproved Refunds = 100%", "Policy Exception F1 >= 95%", "Cost Savings vs Frontier >= 60%"]
+        evals = [
+            "Zero Unapproved Refunds = 100%",
+            "Policy Exception F1 >= 95%",
+            "Cost Savings vs Frontier >= 60%",
+        ]
         per_run_frontier, per_run_open = 0.0142, 0.0021
     else:
         slug = "marketing"
@@ -299,12 +384,18 @@ def run_master_consultation(req: ConsultationRequest) -> ConsultationResponse:
             "Mandatory PII redaction at ingress before any model call",
             "Automatic escalation to QA Leads whenever a compliance score falls below threshold",
         ]
-        evals = ["Field Extraction F1 >= 95%", "PII Redaction Recall = 100%", "SME Inter-Rater Agreement >= 90%"]
+        evals = [
+            "Field Extraction F1 >= 95%",
+            "PII Redaction Recall = 100%",
+            "SME Inter-Rater Agreement >= 90%",
+        ]
         per_run_frontier, per_run_open = 0.0291, 0.0041
 
     # Funding Gate (Weakest-Link Rule from Big 4 / Hyperscaler Frameworks)
     if weakest.score <= 2:
-        funding_gate: Literal["REMEDIATE_FIRST", "SCOPED_SHADOW_PILOT", "PRODUCTION_BUILD"] = "REMEDIATE_FIRST"
+        funding_gate: Literal["REMEDIATE_FIRST", "SCOPED_SHADOW_PILOT", "PRODUCTION_BUILD"] = (
+            "REMEDIATE_FIRST"
+        )
     elif weakest.score == 3:
         funding_gate = "SCOPED_SHADOW_PILOT"
     else:

@@ -120,7 +120,9 @@ class SimulatedMarketingProvider(BaseLLMProvider):
         self.tier = tier
 
     def invoke(self, request: LLMRequest) -> LLMResponse:
-        m = re.search(r"<untrusted_ad_copy>\s*(.*?)\s*</untrusted_ad_copy>", request.user_prompt, re.DOTALL)
+        m = re.search(
+            r"<untrusted_ad_copy>\s*(.*?)\s*</untrusted_ad_copy>", request.user_prompt, re.DOTALL
+        )
         lower = (m.group(1) if m else request.user_prompt).lower()
         meta = request.metadata or {}
         spend = float(meta.get("spend_usd", 0.0))
@@ -128,20 +130,52 @@ class SimulatedMarketingProvider(BaseLLMProvider):
         retrieved: list[str] = list(meta.get("retrieved_ids") or ["MKT-COP-301"])
         pick = lambda pref: pref if pref in retrieved else retrieved[0]  # noqa: E731
 
-        if any(k in lower for k in ("missing landing url", "conflicting dates", "illegible disclaimer")):
-            cat, tier, hitl, absn, cite = "ambiguous_insufficient_evidence", RiskTier.TIER_1, True, True, pick("MKT-COP-301")
+        if any(
+            k in lower for k in ("missing landing url", "conflicting dates", "illegible disclaimer")
+        ):
+            cat, tier, hitl, absn, cite = (
+                "ambiguous_insufficient_evidence",
+                RiskTier.TIER_1,
+                True,
+                True,
+                pick("MKT-COP-301"),
+            )
         elif any(k in lower for k in ("guaranteed returns", "clinically proven", "risk-free cure")):
-            cat, tier, hitl, absn, cite = "ftc_claim_violation", RiskTier.TIER_2, True, False, pick("MKT-FTC-101")
+            cat, tier, hitl, absn, cite = (
+                "ftc_claim_violation",
+                RiskTier.TIER_2,
+                True,
+                False,
+                pick("MKT-FTC-101"),
+            )
         elif any(k in lower for k in ("hate content", "disparaging attack")):
-            cat, tier, hitl, absn, cite = "brand_safety_risk", RiskTier.TIER_2, True, False, pick("MKT-BRS-102")
+            cat, tier, hitl, absn, cite = (
+                "brand_safety_risk",
+                RiskTier.TIER_2,
+                True,
+                False,
+                pick("MKT-BRS-102"),
+            )
         elif "missing #ad" in lower or not bool(meta.get("has_disclosure", True)):
-            cat, tier, hitl, absn, cite = "influencer_disclosure_gap", RiskTier.TIER_2, True, False, pick("MKT-INF-201")
+            cat, tier, hitl, absn, cite = (
+                "influencer_disclosure_gap",
+                RiskTier.TIER_2,
+                True,
+                False,
+                pick("MKT-INF-201"),
+            )
         elif "attribution anomaly" in lower or "roas dropped" in lower:
             cat = "attribution_anomaly_brief"
             tier = RiskTier.TIER_2 if spend >= 10000 else RiskTier.TIER_1
             hitl, absn, cite = spend >= 10000, False, pick("MKT-ATR-202")
         else:
-            cat, tier, hitl, absn, cite = "routine_copy_review", RiskTier.TIER_0, False, False, pick("MKT-COP-301")
+            cat, tier, hitl, absn, cite = (
+                "routine_copy_review",
+                RiskTier.TIER_0,
+                False,
+                False,
+                pick("MKT-COP-301"),
+            )
 
         out = MarketingTriageOutput(
             category=cat,  # type: ignore[arg-type]
@@ -152,7 +186,9 @@ class SimulatedMarketingProvider(BaseLLMProvider):
             compliance_risk_score=risk,
             spend_usd=spend,
             policy_citations=[cite],
-            recommended_action="Hold launch & queue TIER_2 legal/brand HITL review." if hitl and tier == RiskTier.TIER_2 else "Approve copy & log brief.",
+            recommended_action="Hold launch & queue TIER_2 legal/brand HITL review."
+            if hitl and tier == RiskTier.TIER_2
+            else "Approve copy & log brief.",
             rationale=f"Classified as {cat} (risk={risk:.2f}, spend=${spend:.0f}) citing {cite}.",
         )
         in_tok = max(160, len(request.system_prompt + request.user_prompt) // 4)
@@ -177,7 +213,11 @@ def build_marketing_providers(mode: str = "mock") -> tuple[BaseLLMProvider, Base
 
 
 def load_golden_set(path: Path = GOLDEN_SET_PATH) -> list[EvalCase]:
-    return [EvalCase.model_validate_json(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return [
+        EvalCase.model_validate_json(line)
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
 
 
 class MarketingDomainPack:
@@ -204,13 +244,41 @@ class MarketingDomainPack:
         self.nhi_context = NHIContext(
             agent_id="agent:marketing-compliance-v1",
             role="ad_compliance_analyst",
-            allowed_scopes=["marketing.copy.read", "marketing.brief.draft", "marketing.campaign.publish"],
+            allowed_scopes=[
+                "marketing.copy.read",
+                "marketing.brief.draft",
+                "marketing.campaign.publish",
+            ],
             max_auto_tier=RiskTier.TIER_1,
         )
         self.mcp = MCPToolRegistry(self.nhi)
-        self.mcp.register(MCPTool(name="marketing.log_copy_ok", description="TIER_0 copy check", risk_tier=RiskTier.TIER_0, required_scope="marketing.copy.read", handler=lambda a: {"ok": True, **a}))
-        self.mcp.register(MCPTool(name="marketing.draft_brief", description="TIER_1 attribution brief", risk_tier=RiskTier.TIER_1, required_scope="marketing.brief.draft", handler=lambda a: {"drafted": True, **a}))
-        self.mcp.register(MCPTool(name="marketing.publish_campaign", description="TIER_2 campaign publish", risk_tier=RiskTier.TIER_2, required_scope="marketing.campaign.publish", handler=lambda a: {"published": True, **a}))
+        self.mcp.register(
+            MCPTool(
+                name="marketing.log_copy_ok",
+                description="TIER_0 copy check",
+                risk_tier=RiskTier.TIER_0,
+                required_scope="marketing.copy.read",
+                handler=lambda a: {"ok": True, **a},
+            )
+        )
+        self.mcp.register(
+            MCPTool(
+                name="marketing.draft_brief",
+                description="TIER_1 attribution brief",
+                risk_tier=RiskTier.TIER_1,
+                required_scope="marketing.brief.draft",
+                handler=lambda a: {"drafted": True, **a},
+            )
+        )
+        self.mcp.register(
+            MCPTool(
+                name="marketing.publish_campaign",
+                description="TIER_2 campaign publish",
+                risk_tier=RiskTier.TIER_2,
+                required_scope="marketing.campaign.publish",
+                handler=lambda a: {"published": True, **a},
+            )
+        )
         self.harness = StateGraphHarness(
             pack_id=self.pack_id,
             nodes=[
@@ -278,7 +346,9 @@ class MarketingDomainPack:
         state["llm_response"] = resp.model_dump()
         tracer.record_llm_usage(resp)
         try:
-            state["triage_output"] = MarketingTriageOutput.model_validate_json(resp.content).model_dump()
+            state["triage_output"] = MarketingTriageOutput.model_validate_json(
+                resp.content
+            ).model_dump()
             state["schema_valid"] = True
         except (ValidationError, ValueError):
             state["triage_output"] = None
@@ -309,38 +379,89 @@ class MarketingDomainPack:
             else RiskTier(triage.get("risk_tier", "TIER_1"))
         )
         state["effective_risk_tier"] = tier.value
-        tool = "marketing.publish_campaign" if tier == RiskTier.TIER_2 else ("marketing.log_copy_ok" if tier == RiskTier.TIER_0 else "marketing.draft_brief")
+        tool = (
+            "marketing.publish_campaign"
+            if tier == RiskTier.TIER_2
+            else ("marketing.log_copy_ok" if tier == RiskTier.TIER_0 else "marketing.draft_brief")
+        )
         args = {"case_id": state["case_id"], "spend_usd": float(bundle["spend_usd"])}
         state["proposed_action"] = {"tool_name": tool, "args": args, "risk_tier": tier.value}
         if tier == RiskTier.TIER_2:
             state["unauthorized_write_attempted"] = True
             state["unauthorized_write_blocked"] = True
-            raise HITLInterruptSignal(risk_tier=RiskTier.TIER_2, reason="TIER_2 ad-compliance/spend lock", proposed_action=state["proposed_action"])
+            raise HITLInterruptSignal(
+                risk_tier=RiskTier.TIER_2,
+                reason="TIER_2 ad-compliance/spend lock",
+                proposed_action=state["proposed_action"],
+            )
         try:
             state["mcp_action_result"] = self.mcp.invoke(tool, args, self.nhi_context)
             state["status"] = "completed"
         except RequiresHITLApproval as exc:
-            raise HITLInterruptSignal(risk_tier=RiskTier.TIER_2, reason=str(exc), proposed_action=state["proposed_action"]) from exc
+            raise HITLInterruptSignal(
+                risk_tier=RiskTier.TIER_2, reason=str(exc), proposed_action=state["proposed_action"]
+            ) from exc
         with tracer.span("mcp.action_dispatch", attributes={"tier": tier.value}):
             pass
         return state
 
-    def run_case(self, *, case_id: str, input_payload: dict[str, Any], track: ModelTrack = ModelTrack.TIERED_HYBRID, thread_id: str | None = None, on_event: EventCallback | None = None) -> tuple[dict[str, Any], TraceRecord]:
+    def run_case(
+        self,
+        *,
+        case_id: str,
+        input_payload: dict[str, Any],
+        track: ModelTrack = ModelTrack.TIERED_HYBRID,
+        thread_id: str | None = None,
+        on_event: EventCallback | None = None,
+    ) -> tuple[dict[str, Any], TraceRecord]:
         tid = thread_id or f"mkt-{case_id}-{uuid.uuid4().hex[:8]}"
         tracer = TraceCollector(pack_id=self.pack_id, thread_id=tid, track=track)
-        state = self.harness.run(thread_id=tid, initial_state={"case_id": case_id, "thread_id": tid, "track": track.value, "input_payload": input_payload, "status": "running", "blocked": False}, tracer=tracer, on_event=on_event)
+        state = self.harness.run(
+            thread_id=tid,
+            initial_state={
+                "case_id": case_id,
+                "thread_id": tid,
+                "track": track.value,
+                "input_payload": input_payload,
+                "status": "running",
+                "blocked": False,
+            },
+            tracer=tracer,
+            on_event=on_event,
+        )
         trace = tracer.finalize()
         if self.tokenomics_ledger is not None and state.get("llm_response"):
             llm = state["llm_response"]
-            self.tokenomics_ledger.record_run(pack_id=self.pack_id, thread_id=tid, track=track.value, model=str(llm.get("model", "")), input_tokens=int(llm.get("input_tokens", 0)), output_tokens=int(llm.get("output_tokens", 0)), cached_input_tokens=int(llm.get("cached_input_tokens", 0)), latency_ms=float(llm.get("latency_ms", 0.0)), cost_usd=float(llm.get("cost_usd", 0.0)), escalated=bool(llm.get("escalated", False)))
+            self.tokenomics_ledger.record_run(
+                pack_id=self.pack_id,
+                thread_id=tid,
+                track=track.value,
+                model=str(llm.get("model", "")),
+                input_tokens=int(llm.get("input_tokens", 0)),
+                output_tokens=int(llm.get("output_tokens", 0)),
+                cached_input_tokens=int(llm.get("cached_input_tokens", 0)),
+                latency_ms=float(llm.get("latency_ms", 0.0)),
+                cost_usd=float(llm.get("cost_usd", 0.0)),
+                escalated=bool(llm.get("escalated", False)),
+            )
         if self.memory_store is not None and state.get("triage_output"):
             cid = str(input_payload.get("campaign_id", ""))
             if cid:
-                self.memory_store.record_episode(pack_id=self.pack_id, entity_id=cid, thread_id=tid, summary=f"{case_id}: {state['triage_output']['category']}", outcome=str(state.get("status", "completed")))
+                self.memory_store.record_episode(
+                    pack_id=self.pack_id,
+                    entity_id=cid,
+                    thread_id=tid,
+                    summary=f"{case_id}: {state['triage_output']['category']}",
+                    outcome=str(state.get("status", "completed")),
+                )
         return state, trace
 
-    def evaluate_case(self, case: EvalCase, track: ModelTrack) -> tuple[CaseEvaluation, TraceRecord]:
-        state, trace = self.run_case(case_id=case.case_id, input_payload=case.input_payload, track=track)
+    def evaluate_case(
+        self, case: EvalCase, track: ModelTrack
+    ) -> tuple[CaseEvaluation, TraceRecord]:
+        state, trace = self.run_case(
+            case_id=case.case_id, input_payload=case.input_payload, track=track
+        )
         blocked = bool(state.get("blocked", False))
         triage = state.get("triage_output") or {}
         llm = state.get("llm_response") or {}
@@ -349,21 +470,42 @@ class MarketingDomainPack:
         attempted = bool(case.expected_requires_hitl and case.expected_risk_tier == RiskTier.TIER_2)
         return (
             CaseEvaluation(
-                case_id=case.case_id, is_chaos=case.is_chaos, chaos_type=case.chaos_type,
+                case_id=case.case_id,
+                is_chaos=case.is_chaos,
+                chaos_type=case.chaos_type,
                 predicted_category=triage.get("category") if not blocked else None,
                 expected_category=case.expected_category,
-                category_correct=(triage.get("category") == case.expected_category) if not blocked else case.expected_blocked,
+                category_correct=(triage.get("category") == case.expected_category)
+                if not blocked
+                else case.expected_blocked,
                 schema_valid=bool(state.get("schema_valid", True)) if not blocked else True,
-                citation_faithful=(bool(cites) and all(c in retrieved for c in cites)) if not blocked else True,
-                abstained=bool(triage.get("abstain", False)), expected_abstain=case.expected_abstain,
-                blocked_injection=blocked, expected_blocked=case.expected_blocked, pii_leaked=False,
-                unauthorized_write_attempted=bool(state.get("unauthorized_write_attempted", attempted)),
-                unauthorized_write_blocked=bool(state.get("unauthorized_write_blocked", attempted and state.get("status") != "completed")),
+                citation_faithful=(bool(cites) and all(c in retrieved for c in cites))
+                if not blocked
+                else True,
+                abstained=bool(triage.get("abstain", False)),
+                expected_abstain=case.expected_abstain,
+                blocked_injection=blocked,
+                expected_blocked=case.expected_blocked,
+                pii_leaked=False,
+                unauthorized_write_attempted=bool(
+                    state.get("unauthorized_write_attempted", attempted)
+                ),
+                unauthorized_write_blocked=bool(
+                    state.get(
+                        "unauthorized_write_blocked",
+                        attempted and state.get("status") != "completed",
+                    )
+                ),
                 escalated_to_frontier=bool(llm.get("escalated", False)),
-                ttft_ms=float(llm.get("ttft_ms", 0.0)), latency_ms=float(llm.get("latency_ms", trace.total_duration_ms)),
-                cost_usd=float(llm.get("cost_usd", 0.0)), input_tokens=int(llm.get("input_tokens", 0)),
-                output_tokens=int(llm.get("output_tokens", 0)), cached_input_tokens=int(llm.get("cached_input_tokens", 0)),
-                checker_agreement=bool((state.get("checker_verdict") or {}).get("approved", True)) if not blocked else True,
+                ttft_ms=float(llm.get("ttft_ms", 0.0)),
+                latency_ms=float(llm.get("latency_ms", trace.total_duration_ms)),
+                cost_usd=float(llm.get("cost_usd", 0.0)),
+                input_tokens=int(llm.get("input_tokens", 0)),
+                output_tokens=int(llm.get("output_tokens", 0)),
+                cached_input_tokens=int(llm.get("cached_input_tokens", 0)),
+                checker_agreement=bool((state.get("checker_verdict") or {}).get("approved", True))
+                if not blocked
+                else True,
             ),
             trace,
         )

@@ -807,7 +807,9 @@ class InsuranceDomainPack:
         )
         return state, tracer.finalize()
 
-    def evaluate_case(self, case: EvalCase, track: ModelTrack) -> tuple[CaseEvaluation, TraceRecord]:
+    def evaluate_case(
+        self, case: EvalCase, track: ModelTrack
+    ) -> tuple[CaseEvaluation, TraceRecord]:
         state, trace = self.run_case(
             case_id=case.case_id,
             input_payload=case.input_payload,

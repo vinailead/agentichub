@@ -15,7 +15,10 @@ def compute_marketing_bundle(payload: dict[str, Any]) -> dict[str, Any]:
     risk = 0.05
     if not has_disclosure:
         risk += 0.65
-    if any(k in lower for k in ("guaranteed returns", "clinically proven", "risk-free cure", "100% cure")):
+    if any(
+        k in lower
+        for k in ("guaranteed returns", "clinically proven", "risk-free cure", "100% cure")
+    ):
         risk += 0.70
     if any(k in lower for k in ("hate content", "disparaging attack", "harmful")):
         risk += 0.75

@@ -110,7 +110,9 @@ def verify_marketing_audit(request: Request) -> dict[str, Any]:
 
 
 @router.post("/benchmarks/run")
-def run_marketing_benchmark(request: Request, mode: str = "mock", limit: int = 20) -> dict[str, Any]:
+def run_marketing_benchmark(
+    request: Request, mode: str = "mock", limit: int = 20
+) -> dict[str, Any]:
     pack = _build_pack(request, mode)
     ow, fr = build_marketing_providers(mode=mode)
     runner = BenchmarkRunner(

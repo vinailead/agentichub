@@ -91,9 +91,11 @@ def append_insurance_audit_log(
 
 
 def verify_insurance_audit_chain(session: Session) -> dict[str, Any]:
-    rows = session.execute(
-        select(InsuranceAuditLog).order_by(InsuranceAuditLog.id.asc())
-    ).scalars().all()
+    rows = (
+        session.execute(select(InsuranceAuditLog).order_by(InsuranceAuditLog.id.asc()))
+        .scalars()
+        .all()
+    )
     expected_prev = GENESIS_HASH
     for row in rows:
         if row.prev_hash != expected_prev:

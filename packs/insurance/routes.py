@@ -165,9 +165,11 @@ def _build_pack(request: Request, mode: str) -> InsuranceDomainPack:
 def list_policyholders(request: Request) -> dict[str, Any]:
     factory: sessionmaker[Session] = request.app.state.db_session_factory
     with factory() as session:
-        rows = session.execute(
-            select(InsurancePolicyholder).order_by(InsurancePolicyholder.id.asc())
-        ).scalars().all()
+        rows = (
+            session.execute(select(InsurancePolicyholder).order_by(InsurancePolicyholder.id.asc()))
+            .scalars()
+            .all()
+        )
         return {"policyholders": [_serialize_policyholder(r) for r in rows]}
 
 
@@ -175,9 +177,11 @@ def list_policyholders(request: Request) -> dict[str, Any]:
 def list_claims(request: Request) -> dict[str, Any]:
     factory: sessionmaker[Session] = request.app.state.db_session_factory
     with factory() as session:
-        rows = session.execute(
-            select(InsuranceClaim).order_by(desc(InsuranceClaim.updated_at))
-        ).scalars().all()
+        rows = (
+            session.execute(select(InsuranceClaim).order_by(desc(InsuranceClaim.updated_at)))
+            .scalars()
+            .all()
+        )
         return {"claims": [_serialize_claim(r) for r in rows]}
 
 
@@ -189,7 +193,9 @@ def create_claim(req: CreateClaimRequest, request: Request) -> dict[str, Any]:
     with factory() as session, session.begin():
         ph = session.get(InsurancePolicyholder, req.policyholder_id)
         if ph is None:
-            raise HTTPException(status_code=404, detail=f"Policyholder '{req.policyholder_id}' not found")
+            raise HTTPException(
+                status_code=404, detail=f"Policyholder '{req.policyholder_id}' not found"
+            )
         claim_id = f"clm-{uuid.uuid4().hex[:8]}"
         claim = InsuranceClaim(
             id=claim_id,
@@ -213,7 +219,10 @@ def create_claim(req: CreateClaimRequest, request: Request) -> dict[str, Any]:
             actor_id="fnol_intake",
             action="claim_created",
             risk_tier="TIER_0",
-            after={"claim_number": claim.claim_number, "pii_redacted_count": len(redacted.entities)},
+            after={
+                "claim_number": claim.claim_number,
+                "pii_redacted_count": len(redacted.entities),
+            },
         )
         session.refresh(claim)
         return {"claim": _serialize_claim(claim, include_details=True)}
@@ -355,9 +364,7 @@ async def run_claim_sse(claim_id: str, req: RunClaimRequest, request: Request) -
 
 
 @router.post("/claims/{claim_id}/hitl")
-def resolve_claim_hitl(
-    claim_id: str, req: HITLDecisionRequest, request: Request
-) -> dict[str, Any]:
+def resolve_claim_hitl(claim_id: str, req: HITLDecisionRequest, request: Request) -> dict[str, Any]:
     factory: sessionmaker[Session] = request.app.state.db_session_factory
     with factory() as session:
         claim = session.get(InsuranceClaim, claim_id)
@@ -420,12 +427,20 @@ def resolve_claim_hitl(
 def list_audit_logs(request: Request, limit: int = 100) -> dict[str, Any]:
     factory: sessionmaker[Session] = request.app.state.db_session_factory
     with factory() as session:
-        rows = session.execute(
-            select(InsuranceAuditLog).order_by(desc(InsuranceAuditLog.id)).limit(limit)
-        ).scalars().all()
-        payouts = session.execute(
-            select(InsurancePayout).order_by(desc(InsurancePayout.approved_at)).limit(50)
-        ).scalars().all()
+        rows = (
+            session.execute(
+                select(InsuranceAuditLog).order_by(desc(InsuranceAuditLog.id)).limit(limit)
+            )
+            .scalars()
+            .all()
+        )
+        payouts = (
+            session.execute(
+                select(InsurancePayout).order_by(desc(InsurancePayout.approved_at)).limit(50)
+            )
+            .scalars()
+            .all()
+        )
         return {
             "logs": [
                 {

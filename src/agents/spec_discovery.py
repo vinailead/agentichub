@@ -117,7 +117,9 @@ class DiscoveryResponse(BaseModel):
 # ---------------------------------------------------------------------------
 
 
-def _detect_context(text: str, volume: int, sensitivity: str) -> tuple[str, list[str], list[str], bool]:
+def _detect_context(
+    text: str, volume: int, sensitivity: str
+) -> tuple[str, list[str], list[str], bool]:
     lower = text.lower()
     systems_map = {
         "slack": "Slack",
@@ -141,16 +143,34 @@ def _detect_context(text: str, volume: int, sensitivity: str) -> tuple[str, list
         detected_systems = ["Primary System of Record", "Internal Notification Channel"]
 
     is_deterministic = any(
-        kw in lower for kw in ["fixed sql", "csv sync", "deterministic etl", "spreadsheet copy", "exact rule"]
+        kw in lower
+        for kw in ["fixed sql", "csv sync", "deterministic etl", "spreadsheet copy", "exact rule"]
     )
 
     if any(kw in lower for kw in ["ticket", "support", "escalation", "helpdesk", "call"]):
         domain = "Customer Support & Escalation Operations"
-    elif any(kw in lower for kw in ["invoice", "refund", "billing", "ledger", "credit", "ap/ar", "reconcil", "dispute"]):
+    elif any(
+        kw in lower
+        for kw in [
+            "invoice",
+            "refund",
+            "billing",
+            "ledger",
+            "credit",
+            "ap/ar",
+            "reconcil",
+            "dispute",
+        ]
+    ):
         domain = "Finance, Billing & Dispute Operations"
-    elif any(kw in lower for kw in ["transcript", "compliance", "call qa", "audit", "contract", "claim", "underwrit"]):
+    elif any(
+        kw in lower
+        for kw in ["transcript", "compliance", "call qa", "audit", "contract", "claim", "underwrit"]
+    ):
         domain = "Compliance QA & Regulated Document Review"
-    elif any(kw in lower for kw in ["retail", "return", "order", "refund", "warehouse", "inventory"]):
+    elif any(
+        kw in lower for kw in ["retail", "return", "order", "refund", "warehouse", "inventory"]
+    ):
         domain = "Retail Returns & Operations"
     elif any(kw in lower for kw in ["campaign", "marketing", "lead", "attribution", "ad"]):
         domain = "Marketing Compliance & Attribution"
@@ -253,7 +273,9 @@ def _maybe_llm_questions(
             parsed = _extract_json_block(res.text)
             if parsed and isinstance(parsed.get("blocking_questions"), list):
                 try:
-                    qs = [BlockingQuestion.model_validate(q) for q in parsed["blocking_questions"][:4]]
+                    qs = [
+                        BlockingQuestion.model_validate(q) for q in parsed["blocking_questions"][:4]
+                    ]
                     if qs:
                         return qs, f"BYOK_LIVE ({provider}:{model_id})", res.note
                 except Exception as exc:  # noqa: BLE001
@@ -500,7 +522,19 @@ def _build_structured_pack(
     ]
 
     spec_md = _render_spec_markdown(
-        req_text, domain, systems, volume, sensitivity, funding_gate, headline, summary, assumptions_used, steps, tradeoffs, fmea, evals
+        req_text,
+        domain,
+        systems,
+        volume,
+        sensitivity,
+        funding_gate,
+        headline,
+        summary,
+        assumptions_used,
+        steps,
+        tradeoffs,
+        fmea,
+        evals,
     )
     eval_json = json.dumps(
         {
@@ -548,7 +582,8 @@ def _render_spec_markdown(
     evals: list[StarterEvalCase],
 ) -> str:
     step_rows = "\n".join(
-        f"| {s.step_number} | {s.step_name} | `{s.actor_type}` | {s.rationale} | {s.guardrail} |" for s in steps
+        f"| {s.step_number} | {s.step_name} | `{s.actor_type}` | {s.rationale} | {s.guardrail} |"
+        for s in steps
     )
     opt_rows = "\n".join(
         f"| Option {o.option_id}: {o.label}{' **(Recommended)**' if o.recommended else ''} | {o.failure_risk} | {o.latency_profile} | {o.build_effort} | {o.monthly_cost_range_usd} |"
@@ -725,15 +760,31 @@ def _synthesize_pack_node(state: DiscoveryGraphState) -> dict[str, Any]:
                     "executive_summary": str(parsed["executive_summary"]).strip(),
                 }
                 try:
-                    if isinstance(parsed.get("workflow_decomposition"), list) and len(parsed["workflow_decomposition"]) >= 3:
-                        steps_live = [WorkflowStep.model_validate(s) for s in parsed["workflow_decomposition"]]
+                    if (
+                        isinstance(parsed.get("workflow_decomposition"), list)
+                        and len(parsed["workflow_decomposition"]) >= 3
+                    ):
+                        steps_live = [
+                            WorkflowStep.model_validate(s) for s in parsed["workflow_decomposition"]
+                        ]
                         det_cnt = sum(1 for s in steps_live if s.actor_type == "DETERMINISTIC_CODE")
                         updates["workflow_decomposition"] = steps_live
                         updates["deterministic_share_pct"] = round(det_cnt * 100 / len(steps_live))
-                    if isinstance(parsed.get("fmea_register"), list) and len(parsed["fmea_register"]) >= 2:
-                        updates["fmea_register"] = [FailureModeItem.model_validate(f) for f in parsed["fmea_register"][:4]]
-                    if isinstance(parsed.get("starter_eval_suite"), list) and len(parsed["starter_eval_suite"]) >= 3:
-                        updates["starter_eval_suite"] = [StarterEvalCase.model_validate(e) for e in parsed["starter_eval_suite"][:5]]
+                    if (
+                        isinstance(parsed.get("fmea_register"), list)
+                        and len(parsed["fmea_register"]) >= 2
+                    ):
+                        updates["fmea_register"] = [
+                            FailureModeItem.model_validate(f) for f in parsed["fmea_register"][:4]
+                        ]
+                    if (
+                        isinstance(parsed.get("starter_eval_suite"), list)
+                        and len(parsed["starter_eval_suite"]) >= 3
+                    ):
+                        updates["starter_eval_suite"] = [
+                            StarterEvalCase.model_validate(e)
+                            for e in parsed["starter_eval_suite"][:5]
+                        ]
                 except Exception:  # noqa: BLE001, S110
                     pass
                 base_pack = base_pack.model_copy(update=updates)

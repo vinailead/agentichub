@@ -133,7 +133,9 @@ def build_policy_checks_for_case(pack_id: str, case: EvalCase) -> list[PolicyChe
         rows.append(
             PolicyCheckRow(
                 check_name="Reg-E Statutory & Credit Floor",
-                verdict="hold" if case.expected_risk_tier == RiskTier.TIER_2 or amt >= 1000 else "pass",
+                verdict="hold"
+                if case.expected_risk_tier == RiskTier.TIER_2 or amt >= 1000
+                else "pass",
                 clause_id=clause,
                 evidence=f"expected_tier={case.expected_risk_tier.value}, source={case.source}",
             )

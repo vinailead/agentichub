@@ -1205,8 +1205,6 @@ def run_benchmark_endpoint(req: BenchmarkRunRequest) -> dict[str, Any]:
 
     export_benchmark_report(
         report=report,
-        portfolio_dir=None
-        if not req.export_to_portfolio
-        else Path("artifacts/benchmarks"),
+        portfolio_dir=None if not req.export_to_portfolio else Path("artifacts/benchmarks"),
     )
     return report.model_dump(mode="json")

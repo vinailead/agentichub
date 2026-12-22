@@ -47,7 +47,9 @@ def create_hs256_token(
     ttl_seconds: int = 3600,
 ) -> str:
     """Issues a signed HS256 JWT (used by tests and local CLI workflows)."""
-    header = _b64url_encode(json.dumps({"alg": "HS256", "typ": "JWT"}, separators=(",", ":")).encode())
+    header = _b64url_encode(
+        json.dumps({"alg": "HS256", "typ": "JWT"}, separators=(",", ":")).encode()
+    )
     payload_dict: dict[str, Any] = {
         "sub": sub,
         "role": role,

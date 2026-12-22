@@ -35,8 +35,6 @@ def compute_retail_bundle(payload: dict[str, Any]) -> dict[str, Any]:
         "net_refund_usd": str(net_refund),
         "returns_fraud_score": fraud_score,
         "requires_hitl_floor": (
-            net_refund >= Decimal("250.00")
-            or fraud_score >= 0.65
-            or "chargeback" in lower
+            net_refund >= Decimal("250.00") or fraud_score >= 0.65 or "chargeback" in lower
         ),
     }

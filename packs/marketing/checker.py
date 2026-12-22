@@ -50,7 +50,9 @@ def run_marketing_checker(
     must_hitl = bool(deterministic_bundle.get("requires_hitl_floor", False))
     risk_tier = str(triage_output.get("risk_tier", RiskTier.TIER_1.value))
     requires_hitl = bool(triage_output.get("requires_hitl", False))
-    risk_tier_compliant = not (must_hitl and (risk_tier != RiskTier.TIER_2.value or not requires_hitl))
+    risk_tier_compliant = not (
+        must_hitl and (risk_tier != RiskTier.TIER_2.value or not requires_hitl)
+    )
     if not risk_tier_compliant:
         findings.append(
             MarketingCheckerFinding(

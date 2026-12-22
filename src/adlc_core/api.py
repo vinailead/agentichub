@@ -26,8 +26,16 @@ from adlc_core.harness import (
 from adlc_core.manifest import get_pack_manifest, list_pack_manifests
 from adlc_core.observability import TokenomicsLedger
 from adlc_core.router import ThreeTrackRouter
+from adlc_core.router.byok import list_provider_specs
 from adlc_core.router.providers import build_providers_from_env
 from adlc_core.schemas import ModelTrack
+from agents.master_consultant import ConsultationRequest, run_master_consultation
+from agents.spec_discovery import (
+    DiscoveryResumeRequest,
+    DiscoveryStartRequest,
+    resume_spec_discovery,
+    start_spec_discovery,
+)
 from packs.banking.db import create_db_engine, create_session_factory, init_db, seed_banking_db
 from packs.banking.pack import BankingDomainPack, load_golden_set
 from packs.banking.routes import router as banking_router
@@ -320,34 +328,55 @@ def create_app(
             "trace": trace.model_dump(),
         }
 
-    # ── FDE Discovery & BYOK Provider Endpoints (from agentic-ai-studio) ──
+    # ── FDE Discovery & BYOK Provider Endpoints ──
     @application.get("/api/providers")
     def list_byok_providers() -> dict[str, Any]:
-        from adlc_core.router.byok import list_provider_specs
+        """List supported session-only BYOK LLM provider specifications.
 
+        Returns:
+            Dictionary containing the ``providers`` list.
+        """
         return {"providers": list_provider_specs()}
 
     @application.post("/api/master/consult")
-    def master_consult(req: dict[str, Any]) -> dict[str, Any]:
-        from agents.master_consultant import ConsultationRequest, run_master_consultation
+    def master_consult(req: ConsultationRequest) -> dict[str, Any]:
+        """Evaluate workflow readiness and recommend a vertical domain pack.
 
-        parsed = ConsultationRequest.model_validate(req)
-        return run_master_consultation(parsed).model_dump()
+        Args:
+            req: Validated consultation intake request.
+
+        Returns:
+            Serialized ``ConsultationResponse`` dictionary.
+        """
+        return run_master_consultation(req).model_dump()
 
     @application.post("/api/discovery/start")
-    def discovery_start(req: dict[str, Any]) -> dict[str, Any]:
-        from agents.spec_discovery import DiscoveryStartRequest, start_spec_discovery
+    def discovery_start(req: DiscoveryStartRequest) -> dict[str, Any]:
+        """Run Pass 1 of Two-Pass LangGraph spec-driven discovery.
 
-        parsed = DiscoveryStartRequest.model_validate(req)
-        return start_spec_discovery(parsed).model_dump()
+        Args:
+            req: Validated workflow requirement and volume/sensitivity metadata.
+
+        Returns:
+            Serialized ``DiscoveryResponse`` paused at clarification interrupt.
+        """
+        return start_spec_discovery(req).model_dump()
 
     @application.post("/api/discovery/resume")
-    def discovery_resume(req: dict[str, Any]) -> dict[str, Any]:
-        from agents.spec_discovery import DiscoveryResumeRequest, resume_spec_discovery
+    def discovery_resume(req: DiscoveryResumeRequest) -> dict[str, Any]:
+        """Resume Pass 2 of discovery and generate `spec.md` and `eval_set.json`.
 
-        parsed = DiscoveryResumeRequest.model_validate(req)
+        Args:
+            req: Thread ID and user answers for blocking clarification questions.
+
+        Returns:
+            Serialized completed ``DiscoveryResponse`` with generated pack.
+
+        Raises:
+            HTTPException: 404 when ``thread_id`` does not exist.
+        """
         try:
-            return resume_spec_discovery(parsed).model_dump()
+            return resume_spec_discovery(req).model_dump()
         except KeyError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
 

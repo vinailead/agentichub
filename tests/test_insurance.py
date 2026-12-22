@@ -16,7 +16,9 @@ from packs.insurance.scoring import (
 
 def _make_pack() -> InsuranceDomainPack:
     ow, fr = build_insurance_providers(mode="mock")
-    return InsuranceDomainPack(router=ThreeTrackRouter(open_weight_provider=ow, frontier_provider=fr))
+    return InsuranceDomainPack(
+        router=ThreeTrackRouter(open_weight_provider=ow, frontier_provider=fr)
+    )
 
 
 def test_coverage_math_exact_decimal_and_cap() -> None:

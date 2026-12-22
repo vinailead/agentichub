@@ -139,7 +139,4 @@ class HybridPolicyRetriever:
             )
             fused.append((rrf_score, idx))
         fused.sort(key=lambda item: (-item[0], self._chunks[item[1]]["section_id"]))
-        return [
-            {**self._chunks[idx], "score": round(score, 6)}
-            for score, idx in fused[:top_k]
-        ]
+        return [{**self._chunks[idx], "score": round(score, 6)} for score, idx in fused[:top_k]]

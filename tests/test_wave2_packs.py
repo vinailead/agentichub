@@ -51,7 +51,9 @@ def test_marketing_golden_set_and_benchmark() -> None:
     assert len(cases) == 100
     assert len([c for c in cases if c.is_chaos]) == 20
     ow, fr = build_marketing_providers("mock")
-    pack = MarketingDomainPack(router=ThreeTrackRouter(open_weight_provider=ow, frontier_provider=fr))
+    pack = MarketingDomainPack(
+        router=ThreeTrackRouter(open_weight_provider=ow, frontier_provider=fr)
+    )
     runner = BenchmarkRunner(
         pack_id=pack.pack_id,
         pack_name=pack.pack_name,

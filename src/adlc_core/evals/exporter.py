@@ -17,10 +17,20 @@ DEFAULT_PORTFOLIO_BENCHMARK_DIR = Path(
 
 def export_benchmark_report(
     report: BenchmarkReport,
-    local_output_dir: Path | str = Path("artifacts/benchmarks"),
+    local_output_dir: Path | str = Path("outputs/benchmarks"),
     portfolio_dir: Path | str | None = DEFAULT_PORTFOLIO_BENCHMARK_DIR,
 ) -> list[Path]:
-    """Validates and writes `<pack_id>.json` to local outputs and optionally vinoth-portfolio."""
+    """Validates and writes `<pack_id>.json` to transient local outputs and optionally `artifacts/benchmarks`.
+
+    Args:
+        report: Validated benchmark report payload to serialize.
+        local_output_dir: Transient (gitignored) output directory for test/local runs.
+        portfolio_dir: Published benchmark directory (`artifacts/benchmarks` by default),
+            or ``None`` to skip overwriting committed live benchmarks.
+
+    Returns:
+        List of written JSON file paths.
+    """
     validated = BenchmarkReport.model_validate(report.model_dump())
     serialized = validated.model_dump_json(indent=2) + "\n"
 
