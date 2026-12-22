@@ -1,13 +1,15 @@
 # AgenticHub — Enterprise Agent Development Lifecycle (ADLC) Platform
 
+**Live Public Studio:** [studio-two-kappa-61.vercel.app](https://studio-two-kappa-61.vercel.app) · **CI:** Green (`ruff`, `mypy`, `pytest` 80/80, `workbench` + `studio` builds)
+
 A **public, glass-box Forward-Deployed Engineering (FDE) platform** combining:
 
-1. **Two-Pass Spec-Driven Discovery** (`src/agents/spec_discovery.py`) — LangGraph `interrupt()` / `Command(resume=...)` intake that surfaces blocking operational unknowns before a single line of prompt code is written.
+1. **Two-Pass Spec-Driven Discovery** (`src/agents/spec_discovery.py` + **`/discovery`** in `apps/workbench`) — LangGraph `interrupt()` / `Command(resume=...)` intake that surfaces blocking operational unknowns before a single line of prompt code is written, outputting `spec.md` and `eval_set.json`.
 2. **Hardened ADLC Core Engine** (`src/adlc_core/`) — PII redaction, Unicode-hardened prompt-injection screening, NHI RBAC, hybrid BM25 + dense RRF RAG, Track 0 deterministic baselines, 3-track model routing (with session-only BYOK across 7+ providers), OTel-compatible tracing & OTLP/Jaeger export, and governed Recursive Self-Improvement (RSI).
 3. **5 Benchmarked Vertical Domain Packs** (`packs/`) — `banking`, `telecom`, `insurance`, `retail`, and `marketing`, each with Spec-Driven Development (SDD) artifacts, golden sets (including 20% adversarial chaos cases), and isolated compliance/audit logic.
 4. **Two Focused Frontends** (`apps/`):
-   - **`apps/studio`** (port `3000`) — Static SSG storefront & interactive blueprints reading directly from committed `artifacts/benchmarks/*.json` (no backend required to deploy).
-   - **`apps/workbench`** (port `3001`) — Live SSE/HITL Operations Console talking to the unified FastAPI Engine on port `8000`.
+   - **`apps/studio`** (port `3000`, live at [studio-two-kappa-61.vercel.app](https://studio-two-kappa-61.vercel.app)) — Static SSG storefront featuring the buyer-first hero (*"Reliable AI for real business work."*), *Two Ways We Work With Teams*, 6 interactive architecture blueprints, and the 4-pillar *Evidence-Only Pledge* (NIST AI RMF 1.0, ISO/IEC 42001, OWASP LLM & Agentic Top 10), reading directly from committed benchmark JSONs (zero backend required).
+   - **`apps/workbench`** (port `3001`) — Live SSE/HITL Operations Console (including **`/discovery`**, `/disputes`, `/telecom`, `/insurance`, `/packs/[packId]`, `/audit`, `/benchmarks`, `/architecture`) talking to the unified FastAPI Engine on port `8000`.
 
 > **Design Note:** Unused demo agents from earlier prototypes (`zendesk-ces`, `deep-research`, `ai-brain`, `ai-shadow`) were **intentionally removed** so every route, agent, and benchmark in this repo maps to a real, testable workflow.
 
@@ -49,10 +51,12 @@ As new vertical use cases are added to `packs/` or `src/agents/`, choose the orc
 
 ## 60-Second Reviewer / Hiring Manager Tour
 
+- **Live Studio Storefront:** [studio-two-kappa-61.vercel.app](https://studio-two-kappa-61.vercel.app) (Hero, *Two Ways We Work With Teams*, 6 Interactive Blueprints, *Evidence-Only Pledge*)
+- **Two-Pass Discovery UI & API:** [`apps/workbench/app/discovery/page.tsx`](apps/workbench/app/discovery/page.tsx) · [`src/agents/spec_discovery.py`](src/agents/spec_discovery.py) · [`tests/test_discovery_and_byok.py`](tests/test_discovery_and_byok.py)
 - **Architecture & Decisions:** [`docs/architecture.md`](docs/architecture.md) · [`docs/adr/README.md`](docs/adr/README.md) (ADR-001 through ADR-010)
 - **Live Benchmark Artifacts (Single Source of Truth):** [`artifacts/benchmarks/`](artifacts/benchmarks/) (`banking.json`, `telecom.json`, `insurance.json`, `retail.json`, `marketing.json`, `track0_baselines.json`)
 - **Security & Governance Spine:** [`src/adlc_core/gateway/`](src/adlc_core/gateway/) (PII, injection, auth, RBAC)
-- **Durable Workflow & HITL Runtime:** [`src/adlc_core/harness/`](src/adlc_core/harness/)
+- **Durable Workflow & HITL Runtime:** [`src/adlc_core/harness/`](src/adlc_core/harness/) (`local` + `dbos` + `temporal` port)
 - **Governed RSI Loop:** [`src/adlc_core/rsi/`](src/adlc_core/rsi/)
 
 ---
@@ -96,8 +100,8 @@ agentichub/
 ├── packs/                   # 5 vertical packs: banking, telecom, insurance, retail, marketing
 ├── artifacts/               # Single source of truth: benchmarks/, manifests/, rsi/
 ├── docs/                    # Architecture, ADR-001–010, Excalidraw diagrams
-├── tests/                   # Offline verification suite (zero live API spend)
-├── .github/workflows/ci.yml # Read-only least-privilege CI for backend + both frontends
+├── tests/                   # 80 offline pytest checks (zero live API spend)
+├── .github/workflows/ci.yml # Read-only least-privilege CI (backend + workbench + studio)
 ├── docker-compose.yml       # Postgres 16 + Engine API (:8000) + Workbench (:3001) + optional Jaeger
 └── Makefile
 ```

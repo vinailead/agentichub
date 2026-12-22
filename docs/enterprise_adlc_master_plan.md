@@ -1,7 +1,7 @@
 # Enterprise AI ADLC & Benchmark Showcase — Master Plan & Status
 
-> **Repository:** [github.com/vinailead/enterprise-adlc-lab](https://github.com/vinailead/enterprise-adlc-lab) (private)
-> **Source Plan:** Consolidated from the original Antigravity showcase plan (`enterprise_adlc_showcase_plan.md`) and updated to match the implemented codebase and ADR-001 through ADR-009.
+> **Repository:** [github.com/vinailead/agentichub](https://github.com/vinailead/agentichub) (public) · **Live Studio:** [studio-two-kappa-61.vercel.app](https://studio-two-kappa-61.vercel.app)
+> **Source Plan:** Consolidated into `agentichub` and updated to match the implemented codebase, ADR-001 through ADR-010, and the multi-stack client decision matrix in [`README.md`](../README.md).
 
 ---
 
@@ -42,12 +42,12 @@ flowchart TD
 
 | Topic | Original Plan Assumption | Updated Decision (Current Truth) | Reference |
 | :--- | :--- | :--- | :--- |
-| **Workflow Orchestrator** | LangGraph wrapper in `core/harness` | Pluggable `@runtime_checkable` **`WorkflowRuntime` port** (`ADLC_RUNTIME=local\|dbos\|temporal`). Default `local` is `StateGraphHarness` + SQLite checkpoint store. `dbos` (Postgres 16) and `temporal` adapters fail loudly with `NotImplementedError` until activated by use case. | [ADR-009](adr/README.md#adr-009-pluggable-workflowruntime-port-hexagonal-architecture-local--dbos--temporal) |
+| **Workflow Orchestrator** | LangGraph wrapper in `core/harness` | Pluggable `@runtime_checkable` **`WorkflowRuntime` port** (`ADLC_RUNTIME=local\|dbos\|temporal`). Default `local` is `StateGraphHarness` + SQLite checkpoint store; `dbos` wraps durable Postgres checkpoint replay; `temporal` fails loudly with `NotImplementedError` until activated by use case. **LangGraph** is intentionally used for cyclic `/discovery` intake (`src/agents/spec_discovery.py`). | [ADR-009](adr/README.md#adr-009-pluggable-workflowruntime-port-hexagonal-architecture-local--dbos--temporal) |
 | **Failover Recovery** | Not specified | `StateGraphHarness` persists `failed` checkpoints on unexpected exceptions; `POST /api/banking/disputes/{id}/resume` resumes directly at `failed_node` over SSE. | [ADR-003](adr/README.md) |
 | **Observability** | Generic OTel traces | In-memory OTel-compatible `TraceCollector` + opt-in fail-open **OTLP/HTTP JSON** export (`OTEL_EXPORTER_OTLP_ENDPOINT`) for Jaeger (`docker-compose --profile observability`). | `src/adlc_core/observability/tracer.py` |
 | **RSI Artifacts** | Planned | Implemented: `harvester`, `proposer` (default `0.78` threshold matching ADR-005), `gate`, `engine`, and `promoter.py` emitting standalone `outputs/rsi/<pack_id>/rsi_lineage.json` & `rsi_diff.json`. | [recursive_self_improvement.md](recursive_self_improvement.md) |
 | **Trace & Reasoning UI** | High-level replay | Implemented expandable span attributes in Audit Console (`/audit`) and expandable stage reasoning payloads in Case Workbench (`/disputes/<id>`), showing redacted/structured outputs only. | `web/components/` |
-| **CI Automation** | Not specified | `.github/workflows/ci.yml` runs full ADR-008 verification pyramid (`ruff`, `format`, `mypy`, `pytest` 35 tests, `typecheck`, `lint`, `vitest` 8 tests, `next build`). | `.github/workflows/ci.yml` |
+| **CI Automation** | Not specified | `.github/workflows/ci.yml` runs full ADR-008 verification pyramid (`ruff`, `format` 144 files, `mypy` 88 files, `pytest` **80 tests**, `apps/workbench` typecheck/lint/`vitest` 8 tests/build, and `apps/studio` lint/`vitest` 35 tests/build). | `.github/workflows/ci.yml` |
 
 ---
 
@@ -71,11 +71,10 @@ flowchart TD
 
 ---
 
-## 4. `vinoth-portfolio` Benchmark Export Status
+## 4. Single-Source-of-Truth Benchmark Status (`artifacts/benchmarks/`)
 
-- **Export wiring (Completed):** `src/adlc_core/evals/exporter.py`, `packs/banking/cli.py`, and `packs/banking/routes.py` validate and write `<pack_id>.json` to both `outputs/benchmarks/` and `/Users/vinoth/project/vinoth-portfolio/data/benchmarks/` (`PORTFOLIO_BENCHMARK_DIR` in `.env`).
-- **Banking benchmark artifacts:**
-  - `/Users/vinoth/project/vinoth-portfolio/data/benchmarks/banking.json`: **25-case live OpenRouter run** (`2026-12-19T09:14:54`, `meta-llama/llama-3.3-70b-instruct`).
-  - `outputs/benchmarks/banking.json`: 10-case `mock` baseline.
-  - **Deferred action (remind after every wave):** Run full **100-case live 3-way benchmark** (`uv run adlc-banking benchmark --mode live --export`) and refresh both `outputs/benchmarks/banking.json` and `vinoth-portfolio`.
-- **Phase 3 (Pending):** Export live reports for the remaining 4 packs and finalize the cross-industry explorer view on `vinoth-portfolio`.
+- **Export wiring (Completed):** `src/adlc_core/evals/exporter.py` writes transient test/local runs to gitignored `outputs/benchmarks/` (so tests never dirty committed numbers) and publishes explicitly exported reports to `artifacts/benchmarks/` (`PORTFOLIO_BENCHMARK_DIR`).
+- **Live benchmark artifacts (all 5 packs completed on `2026-12-22`, 25-case balanced subsets with `sdd_artifacts` preserved):**
+  - `artifacts/benchmarks/banking.json` · `telecom.json` · `insurance.json` · `retail.json` · `marketing.json` + `track0_baselines.json`.
+  - **Deferred action:** Optionally run full **100-case live 3-way benchmarks** when ready to invest API budget and iterate on Wave 2 (`retail`, `marketing`) F1 scores via the governed RSI loop.
+- **Public Studio Explorer (Completed):** Deployed statically at [studio-two-kappa-61.vercel.app](https://studio-two-kappa-61.vercel.app) from `apps/studio`.

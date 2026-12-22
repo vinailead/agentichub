@@ -73,9 +73,9 @@ We separated **how a step runs** from **what the step does** ([ADR-009](adr/READ
 
 ## 5. Be Honest About Benchmarks & Mock Numbers
 
-**What we noticed:** Local `outputs/benchmarks/banking.json` still holds a 10-case `mock` run whose Macro-F1 (`0.7091`) fails our own `0.85` gate. Meanwhile, `vinoth-portfolio/data/benchmarks/banking.json` already has a newer 25-case live OpenRouter run.
+**What we noticed:** Earlier mock runs in `outputs/benchmarks/banking.json` showed a `0.7091` Macro-F1 that failed our own `0.85` gate. In `agentichub`, all 5 packs now carry **25-case live OpenRouter reports** inside `artifacts/benchmarks/` (preserving full `sdd_artifacts`), including honest lower baselines on Wave 2 (`retail`, `marketing`) kept visible as RSI improvement targets.
 
-**The choice:** Don't massage thresholds to make mock numbers look green, and don't confuse mock runs with real proof. Keep the full 100-case live 3-way benchmark explicitly deferred—and track it as a standing reminder after every wave—until we're ready to spend the API budget and refresh both repos with real numbers.
+**The choice:** Keep transient test exports in gitignored `outputs/benchmarks/`, don't massage thresholds to make weak scores look green, and never confuse mock runs with live proof. Full 100-case live 3-way refreshes remain explicitly deferred until ready to spend the API budget.
 
 ---
 
