@@ -3,13 +3,13 @@ export function EvidencePledgeStamp() {
     <a
       href="#evidence-pledge"
       aria-label="Read the No-Hype Evidence-Only AI Pledge and Enterprise Standards"
-      className="group inline-flex items-stretch border border-foreground/80 bg-card text-left transition-colors hover:border-primary"
+      className="group inline-flex items-stretch overflow-hidden rounded-full border border-border bg-card text-left transition-colors hover:border-primary/60"
     >
-      <span className="flex items-center bg-foreground px-2.5 py-1.5 font-sans text-[10px] font-semibold tracking-wider text-background uppercase transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+      <span className="flex items-center bg-foreground px-3 py-1 font-sans text-[10px] font-semibold tracking-wider text-background uppercase transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
         Verified Standard
       </span>
-      <span className="flex items-center gap-2 px-3 py-1.5 font-sans text-[11px] font-medium text-foreground">
-        <span>NO-HYPE · EVIDENCE-ONLY PLEDGE</span>
+      <span className="flex items-center gap-2 px-3 py-1 font-sans text-[11px] font-medium text-foreground">
+        <span>No-Hype · Evidence-Only Pledge</span>
         <span className="text-primary" aria-hidden="true">
           ↓
         </span>
@@ -53,7 +53,7 @@ const NAMED_STANDARDS = [
   "NIST AI RMF 1.0",
   "ISO/IEC 42001",
   "OWASP LLM & Agentic Top 10",
-  "Enterprise Advisory & Engineering Thought Leadership",
+  "Enterprise Advisory & Engineering Standards",
 ] as const;
 
 export function EvidencePledgeSection() {
@@ -61,23 +61,22 @@ export function EvidencePledgeSection() {
     <section
       id="evidence-pledge"
       aria-labelledby="evidence-pledge-heading"
-      className="border-t border-[#E3E3E3] bg-[#F5F5F5]"
+      className="border-t border-border/70 bg-muted/40"
     >
-      <div className="mx-auto max-w-[1280px] px-6 py-14">
-        {/* Top Stamp + Pledge Statement */}
-        <div className="flex flex-col justify-between gap-6 border-b border-[#E3E3E3] pb-8 lg:flex-row lg:items-end">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <div className="flex flex-col justify-between gap-6 border-b border-border pb-8 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
-            <div className="mb-4 inline-flex items-center gap-2 border border-[#0C0C0C] bg-[#FFFFFF] px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#0C0C0C] uppercase">
-              <span className="inline-block h-2 w-2 bg-[#8A05FF]" aria-hidden="true" />
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-sans text-[11px] font-semibold tracking-wider text-foreground uppercase">
+              <span className="inline-block h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
               <span>No-Hype · Evidence-Only Pledge</span>
             </div>
             <h2
               id="evidence-pledge-heading"
-              className="text-2xl font-semibold tracking-tight text-[#0C0C0C] sm:text-3xl"
+              className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
             >
               Factual enterprise architecture—zero speculative AI bluff.
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#4D4D4D] sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
               This hub publishes only established, verifiable practices for AI assessment,
               implementation, governance, and security—grounded in recognized industry standards,
               enterprise advisory practices, and production engineering thought leadership. We never
@@ -86,59 +85,60 @@ export function EvidencePledgeSection() {
             </p>
           </div>
 
-          {/* Crisp Architectural Seal */}
-          <div className="shrink-0 border-2 border-[#0C0C0C] bg-[#FFFFFF] p-4 font-mono">
-            <div className="flex items-center justify-between gap-6 border-b border-[#E3E3E3] pb-2 text-[10px] font-semibold tracking-widest text-[#581CCB] uppercase">
+          <div className="shrink-0 rounded-2xl border border-border bg-card p-5 font-sans">
+            <div className="flex items-center justify-between gap-6 border-b border-border pb-2 text-[10px] font-semibold tracking-widest text-primary uppercase">
               <span>Editorial Seal</span>
               <span>Active</span>
             </div>
-            <p className="mt-2 text-xs font-bold tracking-tight text-[#0C0C0C] uppercase">
+            <p className="mt-2.5 text-sm font-semibold tracking-tight text-foreground">
               Evidence-Only AI Standard
             </p>
-            <p className="mt-1 text-[11px] text-[#6B6B6B]">
+            <p className="mt-1 text-xs text-muted-foreground">
               No Hype · No Unverified Claims · Production-Grounded
             </p>
           </div>
         </div>
 
-        {/* 4-Pillar Factual Commitment Grid */}
-        <div className="mt-8 grid grid-cols-1 divide-y divide-[#E3E3E3] border border-[#E3E3E3] bg-[#FFFFFF] md:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           {PLEDGE_PILLARS.map((pillar) => (
-            <div key={pillar.code} className="flex flex-col justify-between p-5">
+            <div
+              key={pillar.code}
+              className="flex flex-col justify-between rounded-2xl border border-border bg-card p-5"
+            >
               <div>
-                <div className="flex items-center justify-between font-mono text-[11px] uppercase">
-                  <span className="font-semibold text-[#8A05FF]">{pillar.code}</span>
-                  <span className="text-[#6B6B6B]">{pillar.domain}</span>
+                <div className="flex items-center justify-between font-sans text-[11px] uppercase tabular-nums">
+                  <span className="font-semibold text-primary">{pillar.code}</span>
+                  <span className="text-muted-foreground">{pillar.domain}</span>
                 </div>
-                <h3 className="mt-2.5 text-sm font-semibold text-[#0C0C0C]">{pillar.headline}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#4D4D4D]">{pillar.detail}</p>
+                <h3 className="mt-2.5 text-sm font-semibold text-foreground">
+                  {pillar.headline}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                  {pillar.detail}
+                </p>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Grounded Standards Bar + Direct Next Step */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#E3E3E3] pt-5 font-mono text-[11px] text-[#6B6B6B]">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 font-sans text-xs text-muted-foreground">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold text-[#0C0C0C] uppercase">Aligned With:</span>
+            <span className="font-semibold text-foreground">Aligned with:</span>
             {NAMED_STANDARDS.map((std) => (
               <span
                 key={std}
-                className="border border-[#E3E3E3] bg-[#FFFFFF] px-2 py-0.5 text-[#4D4D4D]"
+                className="rounded-full border border-border bg-card px-3 py-1 text-[11px] text-muted-foreground"
               >
                 {std}
               </span>
             ))}
           </div>
-          <div className="flex items-center gap-4">
-            <span>Vinoth Nataraj · Enterprise AI Solutions Architecture</span>
-            <a
-              href="#framework"
-              className="bg-foreground px-3 py-1.5 font-sans text-[11px] font-medium text-background transition-colors hover:bg-primary hover:text-primary-foreground"
-            >
-              Start Assessment →
-            </a>
-          </div>
+          <a
+            href="#framework"
+            className="inline-flex items-center rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            Start Assessment →
+          </a>
         </div>
       </div>
     </section>
