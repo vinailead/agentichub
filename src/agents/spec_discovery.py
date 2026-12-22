@@ -745,7 +745,7 @@ def _synthesize_pack_node(state: DiscoveryGraphState) -> dict[str, Any]:
     return {"pack": base_pack.model_dump(), "inference_mode": mode, "inference_note": note}
 
 
-def _build_discovery_graph():
+def _build_discovery_graph() -> Any:
     builder = StateGraph(DiscoveryGraphState)
     builder.add_node("interrogate", _interrogate_node)
     builder.add_node("clarify_interrupt", _clarification_interrupt_node)

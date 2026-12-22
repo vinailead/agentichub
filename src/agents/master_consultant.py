@@ -370,7 +370,9 @@ def run_master_consultation(req: ConsultationRequest) -> ConsultationResponse:
             exit_gate="GO/NO-GO scorecard signed off + runbooks handed over.",
         ),
     ]
-    verdict = "hybrid_hitl_fit" if req.error_tolerance == "low_regulated" else "strong_ai_fit"
+    verdict: Literal["hybrid_hitl_fit", "strong_ai_fit"] = (
+        "hybrid_hitl_fit" if req.error_tolerance == "low_regulated" else "strong_ai_fit"
+    )
     brief = _render_brief(
         req,
         verdict=f"Recommended: {title}",
