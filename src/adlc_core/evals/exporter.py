@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from adlc_core.schemas import BenchmarkReport
+from adlc_core.schemas import BenchmarkReport, ExecutionMode
 
 DEFAULT_PORTFOLIO_BENCHMARK_DIR = Path(
     os.getenv(
@@ -20,7 +20,7 @@ def export_benchmark_report(
     local_output_dir: Path | str = Path("outputs/benchmarks"),
     portfolio_dir: Path | str | None = DEFAULT_PORTFOLIO_BENCHMARK_DIR,
 ) -> list[Path]:
-    """Validates and writes `<pack_id>.json` to transient local outputs and optionally `artifacts/benchmarks`.
+    """Write a local report. Only live runs may update the secondary portfolio copy.
 
     Args:
         report: Validated benchmark report payload to serialize.
@@ -41,7 +41,7 @@ def export_benchmark_report(
     local_path.write_text(serialized, encoding="utf-8")
     written.append(local_path)
 
-    if portfolio_dir is not None:
+    if portfolio_dir is not None and validated.execution_mode == ExecutionMode.LIVE:
         target_dir = Path(portfolio_dir)
         target_dir.mkdir(parents=True, exist_ok=True)
         target_path = target_dir / f"{validated.pack_id}.json"

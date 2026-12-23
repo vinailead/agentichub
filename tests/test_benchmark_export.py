@@ -1,6 +1,7 @@
 """Full 3-way benchmark runner and portfolio JSON export verification."""
 
 import json
+from pathlib import Path
 
 from adlc_core.evals import BenchmarkRunner, export_benchmark_report
 from adlc_core.harness import SQLiteCheckpointStore
@@ -52,11 +53,26 @@ def test_three_way_benchmark_and_export(tmp_path) -> None:
 
     local_dir = tmp_path / "local"
     portfolio_dir = tmp_path / "portfolio"
+    portfolio_dir.mkdir()
+    published = portfolio_dir / "banking.json"
+    published.write_text("previous release", encoding="utf-8")
     written = export_benchmark_report(
         report, local_output_dir=local_dir, portfolio_dir=portfolio_dir
     )
-    assert len(written) == 2
+    assert written == [local_dir / "banking.json"]
+    assert published.read_text(encoding="utf-8") == "previous release"
 
-    reloaded = BenchmarkReport.model_validate(json.loads(written[1].read_text(encoding="utf-8")))
+    reloaded = BenchmarkReport.model_validate(json.loads(written[0].read_text(encoding="utf-8")))
     assert reloaded.pack_id == "banking"
     assert len(reloaded.tracks) == 3
+
+
+def test_live_snapshot_can_be_exported(tmp_path) -> None:
+    source = Path(__file__).resolve().parents[1] / "apps/studio/data/benchmarks/banking.json"
+    report = BenchmarkReport.model_validate_json(source.read_text(encoding="utf-8"))
+    assert report.execution_mode == ExecutionMode.LIVE
+    local = tmp_path / "local"
+    portfolio = tmp_path / "portfolio"
+    written = export_benchmark_report(report, local_output_dir=local, portfolio_dir=portfolio)
+    assert written == [local / "banking.json", portfolio / "banking.json"]
+    assert written[0].read_bytes() == written[1].read_bytes()

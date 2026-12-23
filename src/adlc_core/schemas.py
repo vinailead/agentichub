@@ -196,6 +196,7 @@ class TrackScorecard(BaseModel):
     track: ModelTrack
     model_stack: str
     total_cases: int
+    eligible_cases: int | None = None  # Absent on older snapshots
     # Intelligence & Quality
     accuracy: float
     macro_f1: float

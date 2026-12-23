@@ -12,10 +12,12 @@ import uvicorn
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session, sessionmaker
 
 from adlc_core.evals.deterministic_baseline import run_deterministic_baseline
+from adlc_core.evals.metrics import NoEligibleCases
 from adlc_core.gateway.auth import AuthenticatedActor, get_current_actor
 from adlc_core.harness import (
     CheckpointStore,
@@ -113,6 +115,11 @@ def create_app(
         version="0.3.0",
         lifespan=lifespan,
     )
+
+    @application.exception_handler(NoEligibleCases)
+    async def unavailable_scores(_request: Request, exc: NoEligibleCases) -> JSONResponse:
+        return JSONResponse(status_code=422, content={"detail": str(exc), "eligible_cases": 0})
+
     application.add_middleware(
         CORSMiddleware,
         allow_origins=_get_cors_origins(),

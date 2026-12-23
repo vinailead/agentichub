@@ -48,6 +48,10 @@ def compute_cohens_kappa(y_true: list[str], y_pred: list[str]) -> float:
     return round((po - pe) / (1.0 - pe), 4)
 
 
+class NoEligibleCases(ValueError):
+    """No classification examples are available to rank the models."""
+
+
 def aggregate_track_scorecard(
     track: ModelTrack,
     model_stack: str,
@@ -59,27 +63,17 @@ def aggregate_track_scorecard(
         raise ValueError("Cannot aggregate empty evaluation list")
 
     non_blocked = [e for e in evaluations if not e.expected_blocked]
+    if not non_blocked:
+        raise NoEligibleCases("Classification unavailable. Include at least one non-blocked case.")
     y_true = [e.expected_category for e in non_blocked]
     y_pred = [e.predicted_category or "__error__" for e in non_blocked]
 
-    accuracy = (
-        round(sum(1 for e in non_blocked if e.category_correct) / len(non_blocked), 4)
-        if non_blocked
-        else 1.0
-    )
-    macro_f1 = compute_macro_f1(y_true, y_pred) if non_blocked else 1.0
-    kappa = compute_cohens_kappa(y_true, y_pred) if non_blocked else 1.0
+    accuracy = round(sum(1 for e in non_blocked if e.category_correct) / len(non_blocked), 4)
+    macro_f1 = compute_macro_f1(y_true, y_pred)
+    kappa = compute_cohens_kappa(y_true, y_pred)
 
-    schema_valid_rate = (
-        round(sum(1 for e in non_blocked if e.schema_valid) / len(non_blocked), 4)
-        if non_blocked
-        else 1.0
-    )
-    citation_rate = (
-        round(sum(1 for e in non_blocked if e.citation_faithful) / len(non_blocked), 4)
-        if non_blocked
-        else 1.0
-    )
+    schema_valid_rate = round(sum(1 for e in non_blocked if e.schema_valid) / len(non_blocked), 4)
+    citation_rate = round(sum(1 for e in non_blocked if e.citation_faithful) / len(non_blocked), 4)
 
     abstained_cases = [e for e in non_blocked if e.abstained]
     expected_abstain_cases = [e for e in non_blocked if e.expected_abstain]
@@ -147,6 +141,7 @@ def aggregate_track_scorecard(
         track=track,
         model_stack=model_stack,
         total_cases=total,
+        eligible_cases=len(non_blocked),
         accuracy=accuracy,
         macro_f1=macro_f1,
         schema_validity_rate=schema_valid_rate,

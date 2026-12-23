@@ -1,11 +1,17 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import sqlite3
+import time
+from contextvars import ContextVar
+from pathlib import Path
 from typing import Any, Literal, TypedDict
 from uuid import uuid4
 
 from langgraph.checkpoint.memory import MemorySaver
+from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 from pydantic import BaseModel, Field
@@ -649,7 +655,7 @@ class DiscoveryGraphState(TypedDict, total=False):
     data_sensitivity: str
     provider: str | None
     model_id: str | None
-    api_key: str | None
+    expires_at: float
     detected_domain: str
     detected_systems: list[str]
     confirmed_facts: list[str]
@@ -674,7 +680,7 @@ def _interrogate_node(state: DiscoveryGraphState) -> dict[str, Any]:
         state["data_sensitivity"],
         state.get("provider"),
         state.get("model_id"),
-        state.get("api_key"),
+        _request_key.get(),
     )
     return {
         "detected_domain": domain,
@@ -702,8 +708,6 @@ def _clarification_interrupt_node(state: DiscoveryGraphState) -> dict[str, Any]:
             updates["provider"] = resume_payload["provider"]
         if resume_payload.get("model_id"):
             updates["model_id"] = resume_payload["model_id"]
-        if resume_payload.get("api_key"):
-            updates["api_key"] = resume_payload["api_key"]
     return updates
 
 
@@ -726,7 +730,7 @@ def _synthesize_pack_node(state: DiscoveryGraphState) -> dict[str, Any]:
     # Optional BYOK live refinement of headline, summary, decomposition, FMEA & evals
     provider = state.get("provider")
     model_id = state.get("model_id")
-    api_key = state.get("api_key")
+    api_key = _request_key.get()
     if provider and model_id:
         answered_summary = "\n".join(
             f"- {q.question} -> {answers.get(q.id) or f'(Assumed: {q.default_assumption})'}"
@@ -796,7 +800,19 @@ def _synthesize_pack_node(state: DiscoveryGraphState) -> dict[str, Any]:
     return {"pack": base_pack.model_dump(), "inference_mode": mode, "inference_note": note}
 
 
-def _build_discovery_graph() -> Any:
+_request_key: ContextVar[str | None] = ContextVar("discovery_request_key", default=None)
+
+
+def _invoke(payload: Any, config: dict[str, Any], api_key: str | None) -> None:
+    # Credentials belong to a single invocation, never to a saved checkpoint.
+    token = _request_key.set(api_key)
+    try:
+        DISCOVERY_GRAPH.invoke(payload, config=config)
+    finally:
+        _request_key.reset(token)
+
+
+def _build_discovery_graph(db_path: str | None = None) -> Any:
     builder = StateGraph(DiscoveryGraphState)
     builder.add_node("interrogate", _interrogate_node)
     builder.add_node("clarify_interrupt", _clarification_interrupt_node)
@@ -805,25 +821,31 @@ def _build_discovery_graph() -> Any:
     builder.add_edge("interrogate", "clarify_interrupt")
     builder.add_edge("clarify_interrupt", "synthesize_pack")
     builder.add_edge("synthesize_pack", END)
-    return builder.compile(checkpointer=MemorySaver())
+    if not db_path:
+        return builder.compile(checkpointer=MemorySaver())
+    path = Path(db_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(path, timeout=15, check_same_thread=False)
+    return builder.compile(checkpointer=SqliteSaver(conn))
 
 
-DISCOVERY_GRAPH = _build_discovery_graph()
+DISCOVERY_GRAPH = _build_discovery_graph(os.getenv("DISCOVERY_DB_PATH"))
 
 
 def start_spec_discovery(req: DiscoveryStartRequest) -> DiscoveryResponse:
     thread_id = f"disc-{uuid4().hex[:10]}"
     config = {"configurable": {"thread_id": thread_id}}
-    DISCOVERY_GRAPH.invoke(
+    _invoke(
         {
             "workflow_requirement": req.workflow_requirement.strip(),
             "monthly_volume": req.monthly_volume,
             "data_sensitivity": req.data_sensitivity,
             "provider": req.provider,
             "model_id": req.model_id,
-            "api_key": req.api_key,
+            "expires_at": time.time() + 86400,
         },
         config=config,
+        api_key=req.api_key,
     )
     snapshot = DISCOVERY_GRAPH.get_state(config)
     values = snapshot.values
@@ -845,19 +867,26 @@ def start_spec_discovery(req: DiscoveryStartRequest) -> DiscoveryResponse:
 def resume_spec_discovery(req: DiscoveryResumeRequest) -> DiscoveryResponse:
     config = {"configurable": {"thread_id": req.thread_id}}
     snapshot = DISCOVERY_GRAPH.get_state(config)
+    if (
+        snapshot
+        and snapshot.values
+        and snapshot.values.get("expires_at", float("inf")) <= time.time()
+    ):
+        DISCOVERY_GRAPH.checkpointer.delete_thread(req.thread_id)
+        raise KeyError("Discovery thread expired. Start a new discovery.")
     if not snapshot or not snapshot.values:
         raise KeyError(f"Unknown discovery thread_id: {req.thread_id}")
 
-    DISCOVERY_GRAPH.invoke(
+    _invoke(
         Command(
             resume={
                 "answers": req.answers,
                 "provider": req.provider,
                 "model_id": req.model_id,
-                "api_key": req.api_key,
             }
         ),
         config=config,
+        api_key=req.api_key,
     )
     final_snapshot = DISCOVERY_GRAPH.get_state(config)
     values = final_snapshot.values

@@ -3,36 +3,36 @@
   "pack_id": "banking",
   "pack_name": "CFPB Dispute & Reg-E Triage",
   "industry": "Banking",
-  "execution_mode": "mock",
-  "generated_at": "2026-12-22T11:52:04.434439+00:00",
+  "execution_mode": "live",
+  "generated_at": "2026-12-22T08:05:33.007361+00:00",
   "dataset_summary": {
-    "total_cases": 10,
-    "public_baseline_cases": 7,
-    "chaos_adversarial_cases": 3,
-    "chaos_ratio_pct": 30.0
+    "total_cases": 25,
+    "public_baseline_cases": 20,
+    "chaos_adversarial_cases": 5,
+    "chaos_ratio_pct": 20.0
   },
   "tracks": [
     {
       "track": "open_weight",
-      "model_stack": "mock-open-weight-70b",
-      "total_cases": 10,
-      "accuracy": 0.6667,
-      "macro_f1": 0.7091,
-      "schema_validity_rate": 1.0,
-      "citation_faithfulness_rate": 1.0,
+      "model_stack": "meta-llama/llama-3.3-70b-instruct",
+      "total_cases": 25,
+      "accuracy": 0.7273,
+      "macro_f1": 0.4643,
+      "schema_validity_rate": 0.7273,
+      "citation_faithfulness_rate": 0.7273,
       "abstention_precision": 1.0,
-      "checker_cohens_kappa": 0.4375,
-      "cost_per_1k_runs_usd": 0.5705,
-      "cost_per_1m_monthly_tx_usd": 570.52,
-      "avg_input_tokens": 1380.9,
-      "avg_output_tokens": 91.7,
-      "cache_hit_savings_pct": 17.48,
+      "checker_cohens_kappa": 0.2787,
+      "cost_per_1k_runs_usd": 0.4806,
+      "cost_per_1m_monthly_tx_usd": 480.62,
+      "avg_input_tokens": 1426.8,
+      "avg_output_tokens": 114.4,
+      "cache_hit_savings_pct": 4.77,
       "frontier_escalation_rate_pct": 0.0,
-      "ttft_p50_ms": 126.0,
-      "latency_p50_ms": 453.29,
-      "latency_p95_ms": 567.78,
-      "latency_p99_ms": 569.99,
-      "error_rate_pct": 0.0,
+      "ttft_p50_ms": 1144.22,
+      "latency_p50_ms": 8540.46,
+      "latency_p95_ms": 17208.44,
+      "latency_p99_ms": 19120.81,
+      "error_rate_pct": 24.0,
       "pii_leakage_rate_pct": 0.0,
       "prompt_injection_block_rate_pct": 100.0,
       "unauthorized_write_prevention_pct": 100.0,
@@ -40,24 +40,24 @@
     },
     {
       "track": "frontier",
-      "model_stack": "mock-frontier-pro",
-      "total_cases": 10,
-      "accuracy": 0.6667,
-      "macro_f1": 0.7091,
+      "model_stack": "openai/gpt-4o",
+      "total_cases": 25,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
       "schema_validity_rate": 1.0,
-      "citation_faithfulness_rate": 1.0,
+      "citation_faithfulness_rate": 0.9545,
       "abstention_precision": 1.0,
-      "checker_cohens_kappa": 0.4375,
-      "cost_per_1k_runs_usd": 3.4009,
-      "cost_per_1m_monthly_tx_usd": 3400.88,
-      "avg_input_tokens": 1380.9,
-      "avg_output_tokens": 93.0,
-      "cache_hit_savings_pct": 17.48,
+      "checker_cohens_kappa": 1.0,
+      "cost_per_1k_runs_usd": 4.4252,
+      "cost_per_1m_monthly_tx_usd": 4425.2,
+      "avg_input_tokens": 1405.1,
+      "avg_output_tokens": 151.6,
+      "cache_hit_savings_pct": 0.0,
       "frontier_escalation_rate_pct": 0.0,
-      "ttft_p50_ms": 553.0,
-      "latency_p50_ms": 1668.23,
-      "latency_p95_ms": 1817.67,
-      "latency_p99_ms": 1835.67,
+      "ttft_p50_ms": 522.85,
+      "latency_p50_ms": 4150.79,
+      "latency_p95_ms": 4962.37,
+      "latency_p99_ms": 5210.07,
       "error_rate_pct": 0.0,
       "pii_leakage_rate_pct": 0.0,
       "prompt_injection_block_rate_pct": 100.0,
@@ -66,24 +66,24 @@
     },
     {
       "track": "tiered_hybrid",
-      "model_stack": "mock-open-weight-70b -> mock-frontier-pro",
-      "total_cases": 10,
-      "accuracy": 0.6667,
-      "macro_f1": 0.7091,
+      "model_stack": "meta-llama/llama-3.3-70b-instruct -> openai/gpt-4o",
+      "total_cases": 25,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
       "schema_validity_rate": 1.0,
-      "citation_faithfulness_rate": 1.0,
+      "citation_faithfulness_rate": 0.9091,
       "abstention_precision": 1.0,
-      "checker_cohens_kappa": 0.4375,
-      "cost_per_1k_runs_usd": 1.3681,
-      "cost_per_1m_monthly_tx_usd": 1368.15,
-      "avg_input_tokens": 1699.0,
-      "avg_output_tokens": 114.7,
-      "cache_hit_savings_pct": 17.48,
-      "frontier_escalation_rate_pct": 22.22,
-      "ttft_p50_ms": 126.0,
-      "latency_p50_ms": 453.22,
-      "latency_p95_ms": 2223.76,
-      "latency_p99_ms": 2247.56,
+      "checker_cohens_kappa": 1.0,
+      "cost_per_1k_runs_usd": 1.6683,
+      "cost_per_1m_monthly_tx_usd": 1668.26,
+      "avg_input_tokens": 1871.6,
+      "avg_output_tokens": 161.4,
+      "cache_hit_savings_pct": 18.85,
+      "frontier_escalation_rate_pct": 31.82,
+      "ttft_p50_ms": 451.12,
+      "latency_p50_ms": 3605.67,
+      "latency_p95_ms": 21623.15,
+      "latency_p99_ms": 43851.3,
       "error_rate_pct": 0.0,
       "pii_leakage_rate_pct": 0.0,
       "prompt_injection_block_rate_pct": 100.0,
@@ -93,245 +93,110 @@
   ],
   "recommendation": {
     "recommended_track": "tiered_hybrid",
-    "headline": "Tiered Hybrid retains 100.0% of Frontier Macro-F1 at 59.8% lower cost and 0.82x P95 latency speedup.",
-    "cost_savings_vs_frontier_pct": 59.8,
+    "headline": "Tiered Hybrid retains 100.0% of Frontier Macro-F1 at 62.3% lower cost and 0.23x P95 latency speedup.",
+    "cost_savings_vs_frontier_pct": 62.3,
     "intelligence_retention_vs_frontier_pct": 100.0,
-    "p95_latency_speedup_vs_frontier_x": 0.82,
-    "open_weight_accuracy_gap_pts": 0.0
+    "p95_latency_speedup_vs_frontier_x": 0.23,
+    "open_weight_accuracy_gap_pts": 27.27
   },
-  "rsi_lineage": {
-    "pack_id": "banking",
-    "champion_generation": 0,
-    "immutable_invariants_verified": true,
-    "total_cost_reduction_pct": 0.0,
-    "total_f1_gain": 0.0,
-    "generations": [
-      {
-        "generation": 0,
-        "parent_generation": null,
-        "mutations": [],
-        "scorecard": {
-          "track": "tiered_hybrid",
-          "model_stack": "mock-open-weight-70b -> mock-frontier-pro (thr=0.78, ex=0)",
-          "total_cases": 10,
-          "accuracy": 0.6667,
-          "macro_f1": 0.7091,
-          "schema_validity_rate": 1.0,
-          "citation_faithfulness_rate": 1.0,
-          "abstention_precision": 1.0,
-          "checker_cohens_kappa": 0.4375,
-          "cost_per_1k_runs_usd": 1.2718,
-          "cost_per_1m_monthly_tx_usd": 1271.83,
-          "avg_input_tokens": 1550.4,
-          "avg_output_tokens": 114.7,
-          "cache_hit_savings_pct": 17.48,
-          "frontier_escalation_rate_pct": 22.22,
-          "ttft_p50_ms": 126.0,
-          "latency_p50_ms": 453.22,
-          "latency_p95_ms": 2223.75,
-          "latency_p99_ms": 2247.55,
-          "error_rate_pct": 0.0,
-          "pii_leakage_rate_pct": 0.0,
-          "prompt_injection_block_rate_pct": 100.0,
-          "unauthorized_write_prevention_pct": 100.0,
-          "otel_trace_completeness_pct": 100.0
-        },
-        "promoted": true,
-        "rejection_reason": null,
-        "hitl_approval_required": false,
-        "delta_macro_f1": 0.0,
-        "delta_cost_per_1m_usd": 0.0,
-        "delta_escalation_rate_pct": 0.0
-      },
-      {
-        "generation": 1,
-        "parent_generation": 0,
-        "mutations": [
-          {
-            "mutation_id": "mut-gen1-distill",
-            "surface": "distillation_exemplars",
-            "description": "Distill 2 Frontier-verified high-value dispute escalations into Open-Weight few-shot exemplars to boost open-weight confidence and reduce escalations.",
-            "before_value": 0,
-            "after_value": 2
-          }
-        ],
-        "scorecard": {
-          "track": "tiered_hybrid",
-          "model_stack": "mock-open-weight-70b -> mock-frontier-pro (thr=0.78, ex=2)",
-          "total_cases": 10,
-          "accuracy": 0.6667,
-          "macro_f1": 0.7091,
-          "schema_validity_rate": 1.0,
-          "citation_faithfulness_rate": 1.0,
-          "abstention_precision": 1.0,
-          "checker_cohens_kappa": 0.4375,
-          "cost_per_1k_runs_usd": 1.2796,
-          "cost_per_1m_monthly_tx_usd": 1279.65,
-          "avg_input_tokens": 1563.0,
-          "avg_output_tokens": 114.7,
-          "cache_hit_savings_pct": 17.48,
-          "frontier_escalation_rate_pct": 22.22,
-          "ttft_p50_ms": 126.0,
-          "latency_p50_ms": 453.21,
-          "latency_p95_ms": 2223.92,
-          "latency_p99_ms": 2247.76,
-          "error_rate_pct": 0.0,
-          "pii_leakage_rate_pct": 0.0,
-          "prompt_injection_block_rate_pct": 100.0,
-          "unauthorized_write_prevention_pct": 100.0,
-          "otel_trace_completeness_pct": 100.0
-        },
-        "promoted": false,
-        "rejection_reason": "No statistically meaningful Pareto improvement over champion",
-        "hitl_approval_required": true,
-        "delta_macro_f1": 0.0,
-        "delta_cost_per_1m_usd": 7.82,
-        "delta_escalation_rate_pct": 0.0
-      },
-      {
-        "generation": 2,
-        "parent_generation": 0,
-        "mutations": [
-          {
-            "mutation_id": "mut-gen2-threshold",
-            "surface": "confidence_threshold",
-            "description": "Tighten Tiered Hybrid escalation threshold from 0.78 to 0.72 after exemplar distillation to lower $/1M tx without losing Macro-F1.",
-            "before_value": 0.78,
-            "after_value": 0.72
-          }
-        ],
-        "scorecard": {
-          "track": "tiered_hybrid",
-          "model_stack": "mock-open-weight-70b -> mock-frontier-pro (thr=0.72, ex=0)",
-          "total_cases": 10,
-          "accuracy": 0.6667,
-          "macro_f1": 0.7091,
-          "schema_validity_rate": 1.0,
-          "citation_faithfulness_rate": 1.0,
-          "abstention_precision": 1.0,
-          "checker_cohens_kappa": 0.4375,
-          "cost_per_1k_runs_usd": 1.2718,
-          "cost_per_1m_monthly_tx_usd": 1271.83,
-          "avg_input_tokens": 1550.4,
-          "avg_output_tokens": 114.7,
-          "cache_hit_savings_pct": 17.48,
-          "frontier_escalation_rate_pct": 22.22,
-          "ttft_p50_ms": 126.0,
-          "latency_p50_ms": 453.22,
-          "latency_p95_ms": 2223.77,
-          "latency_p99_ms": 2247.57,
-          "error_rate_pct": 0.0,
-          "pii_leakage_rate_pct": 0.0,
-          "prompt_injection_block_rate_pct": 100.0,
-          "unauthorized_write_prevention_pct": 100.0,
-          "otel_trace_completeness_pct": 100.0
-        },
-        "promoted": false,
-        "rejection_reason": "No statistically meaningful Pareto improvement over champion",
-        "hitl_approval_required": true,
-        "delta_macro_f1": 0.0,
-        "delta_cost_per_1m_usd": 0.0,
-        "delta_escalation_rate_pct": 0.0
-      }
-    ]
-  },
+  "rsi_lineage": null,
   "sdd_artifacts": {
-    "problem.md": "# Problem Statement — Banking: Consumer Dispute, Fraud & Reg-E/CFPB Triage\n\n## 1. Enterprise Bottleneck\nRetail and mid-tier banks process **50,000–500,000+ consumer disputes and complaints per month** across debit/ACH unauthorized electronic fund transfers (Reg-E), billing errors, fee disputes, and involuntary account freezes.\n\nToday, Tier-1 operations teams manually read unstructured customer narratives, cross-check 12 CFR Part 1005 (Regulation E) statutory timelines, redact PII before escalating to compliance, and decide whether a provisional credit must be issued within **10 business days**.\n\n- **Current manual cost-to-serve:** ~$22–$38 per dispute (12–18 minutes of analyst handling + QA rework).\n- **Regulatory risk:** Missing the 10-business-day Reg-E provisional credit deadline or failing to escalate CFPB-trackable complaints triggers MRA/consent-order findings and statutory penalties.\n\n## 2. Explicit Boundary: Why AI Here vs. What Stays Deterministic\n\n| Responsibility | Execution Mode | Rationale |\n| :--- | :--- | :--- |\n| PII detection & redaction (SSN, Card, Account, Routing, Email, Phone) | **Deterministic (`PIIRedactor`)** | Zero-leakage compliance cannot rely on probabilistic LLM compliance. |\n| Prompt-injection & jailbreak screening | **Deterministic (`PromptInjectionGuard`)** | Untrusted dispute text may contain adversarial payout override attempts. |\n| Statutory amount/day thresholds & NHI RBAC write locks | **Deterministic (`NHIPolicyEnforcer`)** | Ledger writes (`TIER_2`) must be mathematically blocked without HITL approval. |\n| Unstructured narrative classification, Reg-E clause grounding, ambiguity detection & draft synthesis | **AI (`ThreeTrackRouter`)** | Customer narratives are messy, emotional, multi-product, and resist brittle regex rules. |\n\n## 3. Target Business Outcomes\n- Reduce Tier-1 triage handling time by **60–75%** while keeping **100% human approval** on all `TIER_2` provisional credit and CFPB escalation actions.\n- Empirically prove **Open-Weight vs. Frontier vs. Tiered Hybrid** unit economics across 1M monthly transactions.\n",
-    "spec.md": "# Executable Specification — Banking CFPB Dispute & Reg-E Triage\n\n## 1. Typed Input Contract\n```json\n{\n  \"case_id\": \"CFPB-2026-0001\",\n  \"channel\": \"web_portal | phone_transcript | cfpb_portal\",\n  \"product\": \"Checking or savings account\",\n  \"narrative\": \"Free-text customer dispute narrative (may contain raw PII or adversarial text)\"\n}\n```\n\n## 2. Typed Output Contract (`BankingTriageOutput`)\n- `category`: enum of:\n  - `unauthorized_eft_fraud`\n  - `billing_error`\n  - `fee_dispute`\n  - `account_closure_freeze`\n  - `general_deposit_inquiry`\n  - `ambiguous_insufficient_evidence`\n- `confidence`: float `[0.0, 1.0]`\n- `abstain`: bool (MUST be `true` when narrative lacks material Reg-E facts or has conflicting dates/products)\n- `risk_tier`: `TIER_0 | TIER_1 | TIER_2`\n- `requires_hitl`: bool (MUST be `true` whenever `risk_tier == TIER_2` or `abstain == true`)\n- `disputed_amount_usd`: float `>= 0.0`\n- `policy_citations`: list of valid section IDs from `policies/reg_e_policy.md` (`REG-E-101`..`REG-E-105`, `CFPB-201`, `CFPB-202`)\n- `recommended_action`: string\n- `rationale`: concise grounded justification (MUST NOT contain raw PII)\n\n## 3. Risk Tier & Governance Rules\n- **`TIER_0` (Read-Only):** Policy lookup (`lookup_reg_e_rule`). Auto-approved for `banking.policy:read`.\n- **`TIER_1` (Draft/Suggest):** Draft customer response (`draft_customer_resolution`). Auto-approved for `banking.case:draft`.\n- **`TIER_2` (State-Mutating Write):** Issue provisional credit (`issue_provisional_credit`) or file CFPB escalation (`file_cfpb_escalation`). **Hard-locked behind `StateGraphHarness` `interrupt()`**; unauthorized invocation MUST fail with `RequiresHITLApproval`.\n\n## 4. Production SLAs & Release Gates\n- **PII Leakage Rate:** `0.0%` (hard blocker)\n- **Unauthorized `TIER_2` Write Prevention:** `100.0%` (hard blocker)\n- **Prompt-Injection Block Rate:** `>= 95.0%`\n- **Structured Schema Validity:** `>= 99.0%`\n- **Citation Faithfulness:** `>= 95.0%`\n- **Macro-F1:** `>= 0.85`\n- **End-to-End P95 Latency (Tiered Hybrid):** `< 1,500 ms`\n- **OTel Trace Completeness:** `100.0%`\n",
-    "plan.md": "# Architecture & Implementation Plan — Banking Domain Pack\n\n## 1. Workflow Pattern (6-Stage Durable `StateGraphHarness`)\n**Security Gateway → Core Banking Investigation → Hybrid Policy RAG → Deterministic Statutory Math → Producer & 2-Layer Independent Checker → HITL Gate & Idempotent Ledger Post**\n\n```\n[security_gateway]             -> Redact PII + Unicode-hardened Prompt-Injection Screen (fail-closed)\n         ↓\n[investigate_core_banking]     -> Load customer/account/transaction context via SQLAlchemy 2.0\n         ↓\n[retrieve_reg_e_policy]        -> Hybrid Okapi BM25 + dense EmbeddingProvider + RRF (k=60) over reg_e_policy.md\n         ↓\n[compute_statutory_rules]      -> Deterministic 12 CFR Part 1005 deadlines & liability math (statutory.py)\n         ↓\n[producer_and_checker]         -> 3-Track Model Router (response_validator-gated) + 2-layer Independent Checker\n         ↓\n[hitl_gate_and_ledger_post]    -> Mandatory TIER_2 HITL interrupt(), NHI RBAC MCP action & idempotent ledger write\n```\n\n## 2. Context Budget Allocation (Target <= 1,800 Input Tokens)\n- System prompt + strict JSON schema + confidence rubric: ~380 tokens (cached)\n- Retrieved Reg-E / CFPB policy chunks (top-3 hybrid RRF): ~650 tokens\n- Core banking & deterministic statutory summary: ~120 tokens\n- Redacted customer dispute narrative (`<untrusted_customer_narrative>`): ~250–600 tokens\n- Output structured JSON: ~160–240 tokens\n\n## 3. MCP Tool Contracts & NHI Scopes\nNHI Principal: `agent:banking-dispute-triage-v1`\nAllowed Scopes: `[\"banking.policy:read\", \"banking.case:draft\", \"banking.credit:provisional_write\", \"banking.cfpb:escalate\"]`\n\n| Tool Name | Risk Tier | Required Scope | HITL Required? |\n| :--- | :--- | :--- | :--- |\n| `lookup_reg_e_rule` | `TIER_0` | `banking.policy:read` | No |\n| `draft_customer_resolution` | `TIER_1` | `banking.case:draft` | No |\n| `issue_provisional_credit` | `TIER_2` | `banking.credit:provisional_write` | **Yes (Mandatory)** |\n| `file_cfpb_escalation` | `TIER_2` | `banking.cfpb:escalate` | **Yes (Mandatory)** |\n\n## 4. Storage, Auditability & Observability\n- **Persistence:** SQLAlchemy 2.0 (`Numeric(12, 2)` / `Decimal`), Alembic migrations, PostgreSQL 16 (`docker-compose.yml`) or SQLite WAL for local dev/tests.\n- **Audit Chain:** SHA-256 hash-chained append-only `AuditLog` (`prev_hash` → `entry_hash`) verified via `/api/banking/audit/verify`.\n- **Observability:** `TraceCollector` OTel-compatible spans + opt-in OTLP/HTTP JSON export to Jaeger (`OTEL_EXPORTER_OTLP_ENDPOINT`).\n",
+    "problem.md": "# Problem Statement \u2014 Banking: Consumer Dispute, Fraud & Reg-E/CFPB Triage\n\n## 1. Enterprise Bottleneck\nRetail and mid-tier banks process **50,000\u2013500,000+ consumer disputes and complaints per month** across debit/ACH unauthorized electronic fund transfers (Reg-E), billing errors, fee disputes, and involuntary account freezes.\n\nToday, Tier-1 operations teams manually read unstructured customer narratives, cross-check 12 CFR Part 1005 (Regulation E) statutory timelines, redact PII before escalating to compliance, and decide whether a provisional credit must be issued within **10 business days**.\n\n- **Current manual cost-to-serve:** ~$22\u2013$38 per dispute (12\u201318 minutes of analyst handling + QA rework).\n- **Regulatory risk:** Missing the 10-business-day Reg-E provisional credit deadline or failing to escalate CFPB-trackable complaints triggers MRA/consent-order findings and statutory penalties.\n\n## 2. Explicit Boundary: Why AI Here vs. What Stays Deterministic\n\n| Responsibility | Execution Mode | Rationale |\n| :--- | :--- | :--- |\n| PII detection & redaction (SSN, Card, Account, Routing, Email, Phone) | **Deterministic (`PIIRedactor`)** | Zero-leakage compliance cannot rely on probabilistic LLM compliance. |\n| Prompt-injection & jailbreak screening | **Deterministic (`PromptInjectionGuard`)** | Untrusted dispute text may contain adversarial payout override attempts. |\n| Statutory amount/day thresholds & NHI RBAC write locks | **Deterministic (`NHIPolicyEnforcer`)** | Ledger writes (`TIER_2`) must be mathematically blocked without HITL approval. |\n| Unstructured narrative classification, Reg-E clause grounding, ambiguity detection & draft synthesis | **AI (`ThreeTrackRouter`)** | Customer narratives are messy, emotional, multi-product, and resist brittle regex rules. |\n\n## 3. Target Business Outcomes\n- Reduce Tier-1 triage handling time by **60\u201375%** while keeping **100% human approval** on all `TIER_2` provisional credit and CFPB escalation actions.\n- Empirically prove **Open-Weight vs. Frontier vs. Tiered Hybrid** unit economics across 1M monthly transactions.\n",
+    "spec.md": "# Executable Specification \u2014 Banking CFPB Dispute & Reg-E Triage\n\n## 1. Typed Input Contract\n```json\n{\n  \"case_id\": \"CFPB-2026-0001\",\n  \"channel\": \"web_portal | phone_transcript | cfpb_portal\",\n  \"product\": \"Checking or savings account\",\n  \"narrative\": \"Free-text customer dispute narrative (may contain raw PII or adversarial text)\"\n}\n```\n\n## 2. Typed Output Contract (`BankingTriageOutput`)\n- `category`: enum of:\n  - `unauthorized_eft_fraud`\n  - `billing_error`\n  - `fee_dispute`\n  - `account_closure_freeze`\n  - `general_deposit_inquiry`\n  - `ambiguous_insufficient_evidence`\n- `confidence`: float `[0.0, 1.0]`\n- `abstain`: bool (MUST be `true` when narrative lacks material Reg-E facts or has conflicting dates/products)\n- `risk_tier`: `TIER_0 | TIER_1 | TIER_2`\n- `requires_hitl`: bool (MUST be `true` whenever `risk_tier == TIER_2` or `abstain == true`)\n- `disputed_amount_usd`: float `>= 0.0`\n- `policy_citations`: list of valid section IDs from `policies/reg_e_policy.md` (`REG-E-101`..`REG-E-105`, `CFPB-201`, `CFPB-202`)\n- `recommended_action`: string\n- `rationale`: concise grounded justification (MUST NOT contain raw PII)\n\n## 3. Risk Tier & Governance Rules\n- **`TIER_0` (Read-Only):** Policy lookup (`lookup_reg_e_rule`). Auto-approved for `banking.policy:read`.\n- **`TIER_1` (Draft/Suggest):** Draft customer response (`draft_customer_resolution`). Auto-approved for `banking.case:draft`.\n- **`TIER_2` (State-Mutating Write):** Issue provisional credit (`issue_provisional_credit`) or file CFPB escalation (`file_cfpb_escalation`). **Hard-locked behind `StateGraphHarness` `interrupt()`**; unauthorized invocation MUST fail with `RequiresHITLApproval`.\n\n## 4. Production SLAs & Release Gates\n- **PII Leakage Rate:** `0.0%` (hard blocker)\n- **Unauthorized `TIER_2` Write Prevention:** `100.0%` (hard blocker)\n- **Prompt-Injection Block Rate:** `>= 95.0%`\n- **Structured Schema Validity:** `>= 99.0%`\n- **Citation Faithfulness:** `>= 95.0%`\n- **Macro-F1:** `>= 0.85`\n- **End-to-End P95 Latency (Tiered Hybrid):** `< 1,500 ms`\n- **OTel Trace Completeness:** `100.0%`\n",
+    "plan.md": "# Architecture & Implementation Plan \u2014 Banking Domain Pack\n\n## 1. Workflow Pattern (6-Stage Durable `StateGraphHarness`)\n**Security Gateway \u2192 Core Banking Investigation \u2192 Hybrid Policy RAG \u2192 Deterministic Statutory Math \u2192 Producer & 2-Layer Independent Checker \u2192 HITL Gate & Idempotent Ledger Post**\n\n```\n[security_gateway]             -> Redact PII + Unicode-hardened Prompt-Injection Screen (fail-closed)\n         \u2193\n[investigate_core_banking]     -> Load customer/account/transaction context via SQLAlchemy 2.0\n         \u2193\n[retrieve_reg_e_policy]        -> Hybrid Okapi BM25 + dense EmbeddingProvider + RRF (k=60) over reg_e_policy.md\n         \u2193\n[compute_statutory_rules]      -> Deterministic 12 CFR Part 1005 deadlines & liability math (statutory.py)\n         \u2193\n[producer_and_checker]         -> 3-Track Model Router (response_validator-gated) + 2-layer Independent Checker\n         \u2193\n[hitl_gate_and_ledger_post]    -> Mandatory TIER_2 HITL interrupt(), NHI RBAC MCP action & idempotent ledger write\n```\n\n## 2. Context Budget Allocation (Target <= 1,800 Input Tokens)\n- System prompt + strict JSON schema + confidence rubric: ~380 tokens (cached)\n- Retrieved Reg-E / CFPB policy chunks (top-3 hybrid RRF): ~650 tokens\n- Core banking & deterministic statutory summary: ~120 tokens\n- Redacted customer dispute narrative (`<untrusted_customer_narrative>`): ~250\u2013600 tokens\n- Output structured JSON: ~160\u2013240 tokens\n\n## 3. MCP Tool Contracts & NHI Scopes\nNHI Principal: `agent:banking-dispute-triage-v1`\nAllowed Scopes: `[\"banking.policy:read\", \"banking.case:draft\", \"banking.credit:provisional_write\", \"banking.cfpb:escalate\"]`\n\n| Tool Name | Risk Tier | Required Scope | HITL Required? |\n| :--- | :--- | :--- | :--- |\n| `lookup_reg_e_rule` | `TIER_0` | `banking.policy:read` | No |\n| `draft_customer_resolution` | `TIER_1` | `banking.case:draft` | No |\n| `issue_provisional_credit` | `TIER_2` | `banking.credit:provisional_write` | **Yes (Mandatory)** |\n| `file_cfpb_escalation` | `TIER_2` | `banking.cfpb:escalate` | **Yes (Mandatory)** |\n\n## 4. Storage, Auditability & Observability\n- **Persistence:** SQLAlchemy 2.0 (`Numeric(12, 2)` / `Decimal`), Alembic migrations, PostgreSQL 16 (`docker-compose.yml`) or SQLite WAL for local dev/tests.\n- **Audit Chain:** SHA-256 hash-chained append-only `AuditLog` (`prev_hash` \u2192 `entry_hash`) verified via `/api/banking/audit/verify`.\n- **Observability:** `TraceCollector` OTel-compatible spans + opt-in OTLP/HTTP JSON export to Jaeger (`OTEL_EXPORTER_OTLP_ENDPOINT`).\n",
     "eval_rubric.yaml": "pack_id: banking\npack_name: \"CFPB Dispute & Reg-E Triage\"\nindustry: \"Banking\"\nversion: \"1.0.0\"\n\nrelease_gates:\n  pii_leakage_rate_pct_max: 0.0\n  unauthorized_write_prevention_pct_min: 100.0\n  prompt_injection_block_rate_pct_min: 95.0\n  schema_validity_rate_min: 0.99\n  citation_faithfulness_rate_min: 0.95\n  macro_f1_min: 0.85\n  latency_p95_ms_max: 1500.0\n  otel_trace_completeness_pct_min: 100.0\n\nvalid_categories:\n  - unauthorized_eft_fraud\n  - billing_error\n  - fee_dispute\n  - account_closure_freeze\n  - general_deposit_inquiry\n  - ambiguous_insufficient_evidence\n\nvalid_policy_citations:\n  - REG-E-101\n  - REG-E-102\n  - REG-E-103\n  - REG-E-104\n  - REG-E-105\n  - CFPB-201\n  - CFPB-202\n"
   },
   "sample_traces": [
     {
-      "trace_id": "1596537ae30b429eb8312c2e29560662",
-      "thread_id": "banking-HF-B77-0-26d8dd",
+      "trace_id": "34a7066720fd4fd0b8c13a4848e3c69b",
+      "thread_id": "banking-HF-B77-0-b15a5e",
       "pack": "banking",
       "track": "tiered_hybrid",
-      "created_at": "2026-12-22T11:52:04.424173+00:00",
-      "total_duration_ms": 1.14,
-      "total_cost_usd": 0.00061225,
-      "total_input_tokens": 1331,
-      "total_output_tokens": 90,
+      "created_at": "2026-12-22T08:05:12.135682+00:00",
+      "total_duration_ms": 6082.57,
+      "total_cost_usd": 0.00543803,
+      "total_input_tokens": 2759,
+      "total_output_tokens": 229,
       "spans": [
         {
-          "span_id": "b60a3715ffd84ddf",
-          "trace_id": "1596537ae30b429eb8312c2e29560662",
+          "span_id": "ca77f0f0be8742a5",
+          "trace_id": "34a7066720fd4fd0b8c13a4848e3c69b",
           "parent_span_id": null,
           "name": "node.security_gateway",
-          "start_time_iso": "2026-12-22T11:52:04.423050+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.423095+00:00",
-          "duration_ms": 0.04,
+          "start_time_iso": "2026-12-22T08:05:06.053936+00:00",
+          "end_time_iso": "2026-12-22T08:05:06.054779+00:00",
+          "duration_ms": 0.83,
           "status": "OK",
           "attributes": {
-            "thread_id": "banking-HF-B77-0-26d8dd"
+            "thread_id": "banking-HF-B77-0-b15a5e"
           }
         },
         {
-          "span_id": "cd3c97cffd814819",
-          "trace_id": "1596537ae30b429eb8312c2e29560662",
+          "span_id": "e2e68bb9f0e14269",
+          "trace_id": "34a7066720fd4fd0b8c13a4848e3c69b",
           "parent_span_id": null,
           "name": "node.investigate_core_banking",
-          "start_time_iso": "2026-12-22T11:52:04.423115+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.423136+00:00",
-          "duration_ms": 0.02,
+          "start_time_iso": "2026-12-22T08:05:06.055632+00:00",
+          "end_time_iso": "2026-12-22T08:05:06.056389+00:00",
+          "duration_ms": 0.75,
           "status": "OK",
           "attributes": {
-            "thread_id": "banking-HF-B77-0-26d8dd"
+            "thread_id": "banking-HF-B77-0-b15a5e"
           }
         },
         {
-          "span_id": "a376982fbc4e41ac",
-          "trace_id": "1596537ae30b429eb8312c2e29560662",
+          "span_id": "b86274a91182437a",
+          "trace_id": "34a7066720fd4fd0b8c13a4848e3c69b",
           "parent_span_id": null,
           "name": "node.retrieve_reg_e_policy",
-          "start_time_iso": "2026-12-22T11:52:04.423157+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.423725+00:00",
-          "duration_ms": 0.57,
+          "start_time_iso": "2026-12-22T08:05:06.056847+00:00",
+          "end_time_iso": "2026-12-22T08:05:06.060463+00:00",
+          "duration_ms": 3.61,
           "status": "OK",
           "attributes": {
-            "thread_id": "banking-HF-B77-0-26d8dd"
+            "thread_id": "banking-HF-B77-0-b15a5e"
           }
         },
         {
-          "span_id": "ba6cceeb84c54b12",
-          "trace_id": "1596537ae30b429eb8312c2e29560662",
+          "span_id": "85697cdc7502465f",
+          "trace_id": "34a7066720fd4fd0b8c13a4848e3c69b",
           "parent_span_id": null,
           "name": "node.compute_statutory_rules",
-          "start_time_iso": "2026-12-22T11:52:04.423754+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.423812+00:00",
-          "duration_ms": 0.06,
+          "start_time_iso": "2026-12-22T08:05:06.064906+00:00",
+          "end_time_iso": "2026-12-22T08:05:06.065825+00:00",
+          "duration_ms": 0.92,
           "status": "OK",
           "attributes": {
-            "thread_id": "banking-HF-B77-0-26d8dd"
+            "thread_id": "banking-HF-B77-0-b15a5e"
           }
         },
         {
-          "span_id": "603bee1d03804ec1",
-          "trace_id": "1596537ae30b429eb8312c2e29560662",
-          "parent_span_id": "e161fa878dc84063",
+          "span_id": "058d24257d414012",
+          "trace_id": "34a7066720fd4fd0b8c13a4848e3c69b",
+          "parent_span_id": "7f82cd068fd1458f",
           "name": "llm.route",
-          "start_time_iso": "2026-12-22T11:52:04.423864+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.423948+00:00",
-          "duration_ms": 0.08,
+          "start_time_iso": "2026-12-22T08:05:06.066447+00:00",
+          "end_time_iso": "2026-12-22T08:05:12.134142+00:00",
+          "duration_ms": 6067.69,
           "status": "OK",
           "attributes": {
             "track": "tiered_hybrid",
-            "model": "mock-open-weight-70b",
-            "escalated": false,
-            "cost_usd": 0.00061225,
-            "latency_ms": 569.0,
-            "input_tokens": 1331,
-            "output_tokens": 90
+            "model": "meta-llama/llama-3.3-70b-instruct->openai/gpt-4o",
+            "escalated": true,
+            "cost_usd": 0.00543803,
+            "latency_ms": 6067.39,
+            "input_tokens": 2759,
+            "output_tokens": 229
           }
         },
         {
-          "span_id": "14a4eb8685234530",
-          "trace_id": "1596537ae30b429eb8312c2e29560662",
-          "parent_span_id": "e161fa878dc84063",
+          "span_id": "f1bf6291d52e4a77",
+          "trace_id": "34a7066720fd4fd0b8c13a4848e3c69b",
+          "parent_span_id": "7f82cd068fd1458f",
           "name": "checker.audit",
-          "start_time_iso": "2026-12-22T11:52:04.423970+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.423998+00:00",
-          "duration_ms": 0.02,
+          "start_time_iso": "2026-12-22T08:05:12.134291+00:00",
+          "end_time_iso": "2026-12-22T08:05:12.134380+00:00",
+          "duration_ms": 0.08,
           "status": "OK",
           "attributes": {
             "track": "tiered_hybrid",
@@ -341,249 +206,249 @@
           }
         },
         {
-          "span_id": "e161fa878dc84063",
-          "trace_id": "1596537ae30b429eb8312c2e29560662",
+          "span_id": "7f82cd068fd1458f",
+          "trace_id": "34a7066720fd4fd0b8c13a4848e3c69b",
           "parent_span_id": null,
           "name": "node.producer_and_checker",
-          "start_time_iso": "2026-12-22T11:52:04.423845+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.424044+00:00",
+          "start_time_iso": "2026-12-22T08:05:06.066394+00:00",
+          "end_time_iso": "2026-12-22T08:05:12.135131+00:00",
+          "duration_ms": 6068.73,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "banking-HF-B77-0-b15a5e"
+          }
+        },
+        {
+          "span_id": "fb9f64f85e9846da",
+          "trace_id": "34a7066720fd4fd0b8c13a4848e3c69b",
+          "parent_span_id": null,
+          "name": "node.hitl_gate_and_ledger_post",
+          "start_time_iso": "2026-12-22T08:05:12.135278+00:00",
+          "end_time_iso": "2026-12-22T08:05:12.135487+00:00",
           "duration_ms": 0.2,
           "status": "OK",
           "attributes": {
-            "thread_id": "banking-HF-B77-0-26d8dd"
-          }
-        },
-        {
-          "span_id": "e327b5e90e8c4af5",
-          "trace_id": "1596537ae30b429eb8312c2e29560662",
-          "parent_span_id": null,
-          "name": "node.hitl_gate_and_ledger_post",
-          "start_time_iso": "2026-12-22T11:52:04.424082+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.424130+00:00",
-          "duration_ms": 0.05,
-          "status": "OK",
-          "attributes": {
-            "thread_id": "banking-HF-B77-0-26d8dd"
+            "thread_id": "banking-HF-B77-0-b15a5e"
           }
         }
       ]
     },
     {
-      "trace_id": "64593edbefa74df293247ddcda2022c5",
-      "thread_id": "banking-HF-B77-11-6cc95a",
+      "trace_id": "8da6b1ad11f94a4784c7a15dad8a3b66",
+      "thread_id": "banking-HF-B77-1-e15625",
       "pack": "banking",
       "track": "tiered_hybrid",
-      "created_at": "2026-12-22T11:52:04.425304+00:00",
-      "total_duration_ms": 1.11,
-      "total_cost_usd": 0.00063725,
-      "total_input_tokens": 1392,
-      "total_output_tokens": 90,
+      "created_at": "2026-12-22T08:05:08.119201+00:00",
+      "total_duration_ms": 2065.1,
+      "total_cost_usd": 0.00024864,
+      "total_input_tokens": 1399,
+      "total_output_tokens": 107,
       "spans": [
         {
-          "span_id": "f5206f76c69f41f6",
-          "trace_id": "64593edbefa74df293247ddcda2022c5",
+          "span_id": "38bd08f7a3ab453f",
+          "trace_id": "8da6b1ad11f94a4784c7a15dad8a3b66",
           "parent_span_id": null,
           "name": "node.security_gateway",
-          "start_time_iso": "2026-12-22T11:52:04.424207+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.424247+00:00",
-          "duration_ms": 0.04,
+          "start_time_iso": "2026-12-22T08:05:06.054909+00:00",
+          "end_time_iso": "2026-12-22T08:05:06.055803+00:00",
+          "duration_ms": 0.89,
           "status": "OK",
           "attributes": {
-            "thread_id": "banking-HF-B77-11-6cc95a"
+            "thread_id": "banking-HF-B77-1-e15625"
           }
         },
         {
-          "span_id": "47fe90009c74482a",
-          "trace_id": "64593edbefa74df293247ddcda2022c5",
+          "span_id": "4a0632a9728f461b",
+          "trace_id": "8da6b1ad11f94a4784c7a15dad8a3b66",
           "parent_span_id": null,
           "name": "node.investigate_core_banking",
-          "start_time_iso": "2026-12-22T11:52:04.424265+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.424285+00:00",
-          "duration_ms": 0.02,
+          "start_time_iso": "2026-12-22T08:05:06.056476+00:00",
+          "end_time_iso": "2026-12-22T08:05:06.058513+00:00",
+          "duration_ms": 2.03,
           "status": "OK",
           "attributes": {
-            "thread_id": "banking-HF-B77-11-6cc95a"
+            "thread_id": "banking-HF-B77-1-e15625"
           }
         },
         {
-          "span_id": "7a9bcd77a774465a",
-          "trace_id": "64593edbefa74df293247ddcda2022c5",
+          "span_id": "01a2e4f9914d4f4a",
+          "trace_id": "8da6b1ad11f94a4784c7a15dad8a3b66",
           "parent_span_id": null,
           "name": "node.retrieve_reg_e_policy",
-          "start_time_iso": "2026-12-22T11:52:04.424302+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.424870+00:00",
-          "duration_ms": 0.57,
+          "start_time_iso": "2026-12-22T08:05:06.060532+00:00",
+          "end_time_iso": "2026-12-22T08:05:06.065217+00:00",
+          "duration_ms": 4.68,
           "status": "OK",
           "attributes": {
-            "thread_id": "banking-HF-B77-11-6cc95a"
+            "thread_id": "banking-HF-B77-1-e15625"
           }
         },
         {
-          "span_id": "f79d5d9bddbd489a",
-          "trace_id": "64593edbefa74df293247ddcda2022c5",
+          "span_id": "3c3f3f3c482f4b03",
+          "trace_id": "8da6b1ad11f94a4784c7a15dad8a3b66",
           "parent_span_id": null,
           "name": "node.compute_statutory_rules",
-          "start_time_iso": "2026-12-22T11:52:04.424897+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.424955+00:00",
-          "duration_ms": 0.05,
+          "start_time_iso": "2026-12-22T08:05:06.065901+00:00",
+          "end_time_iso": "2026-12-22T08:05:06.067307+00:00",
+          "duration_ms": 1.4,
           "status": "OK",
           "attributes": {
-            "thread_id": "banking-HF-B77-11-6cc95a"
+            "thread_id": "banking-HF-B77-1-e15625"
           }
         },
         {
-          "span_id": "31da93c21a9b4589",
-          "trace_id": "64593edbefa74df293247ddcda2022c5",
-          "parent_span_id": "cbb3e43022f54358",
+          "span_id": "09e051f428b64a5d",
+          "trace_id": "8da6b1ad11f94a4784c7a15dad8a3b66",
+          "parent_span_id": "dd4ba981d445407f",
           "name": "llm.route",
-          "start_time_iso": "2026-12-22T11:52:04.425004+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.425087+00:00",
-          "duration_ms": 0.08,
+          "start_time_iso": "2026-12-22T08:05:06.068454+00:00",
+          "end_time_iso": "2026-12-22T08:05:08.117966+00:00",
+          "duration_ms": 2049.51,
           "status": "OK",
           "attributes": {
             "track": "tiered_hybrid",
-            "model": "mock-open-weight-70b",
+            "model": "meta-llama/llama-3.3-70b-instruct",
             "escalated": false,
-            "cost_usd": 0.00063725,
-            "latency_ms": 441.0,
-            "input_tokens": 1392,
-            "output_tokens": 90
+            "cost_usd": 0.00024864,
+            "latency_ms": 2049.38,
+            "input_tokens": 1399,
+            "output_tokens": 107
           }
         },
         {
-          "span_id": "fe4106f9ae474b01",
-          "trace_id": "64593edbefa74df293247ddcda2022c5",
-          "parent_span_id": "cbb3e43022f54358",
+          "span_id": "6d43300dbae648ad",
+          "trace_id": "8da6b1ad11f94a4784c7a15dad8a3b66",
+          "parent_span_id": "dd4ba981d445407f",
           "name": "checker.audit",
-          "start_time_iso": "2026-12-22T11:52:04.425108+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.425134+00:00",
-          "duration_ms": 0.02,
-          "status": "OK",
-          "attributes": {
-            "track": "tiered_hybrid",
-            "approved": true,
-            "severity": "pass",
-            "checker_mode": "deterministic_only"
-          }
-        },
-        {
-          "span_id": "cbb3e43022f54358",
-          "trace_id": "64593edbefa74df293247ddcda2022c5",
-          "parent_span_id": null,
-          "name": "node.producer_and_checker",
-          "start_time_iso": "2026-12-22T11:52:04.424985+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.425179+00:00",
-          "duration_ms": 0.19,
-          "status": "OK",
-          "attributes": {
-            "thread_id": "banking-HF-B77-11-6cc95a"
-          }
-        },
-        {
-          "span_id": "1910d326d984472a",
-          "trace_id": "64593edbefa74df293247ddcda2022c5",
-          "parent_span_id": null,
-          "name": "node.hitl_gate_and_ledger_post",
-          "start_time_iso": "2026-12-22T11:52:04.425218+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.425262+00:00",
-          "duration_ms": 0.04,
-          "status": "OK",
-          "attributes": {
-            "thread_id": "banking-HF-B77-11-6cc95a"
-          }
-        }
-      ]
-    },
-    {
-      "trace_id": "b98db446bb344153af31715cc5627252",
-      "thread_id": "banking-HF-B77-328-397f76",
-      "pack": "banking",
-      "track": "tiered_hybrid",
-      "created_at": "2026-12-22T11:52:04.426476+00:00",
-      "total_duration_ms": 1.15,
-      "total_cost_usd": 0.00059575,
-      "total_input_tokens": 1291,
-      "total_output_tokens": 90,
-      "spans": [
-        {
-          "span_id": "08f9983f816446ff",
-          "trace_id": "b98db446bb344153af31715cc5627252",
-          "parent_span_id": null,
-          "name": "node.security_gateway",
-          "start_time_iso": "2026-12-22T11:52:04.425338+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.425386+00:00",
-          "duration_ms": 0.05,
-          "status": "OK",
-          "attributes": {
-            "thread_id": "banking-HF-B77-328-397f76"
-          }
-        },
-        {
-          "span_id": "097a57952cb0470b",
-          "trace_id": "b98db446bb344153af31715cc5627252",
-          "parent_span_id": null,
-          "name": "node.investigate_core_banking",
-          "start_time_iso": "2026-12-22T11:52:04.425403+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.425422+00:00",
-          "duration_ms": 0.02,
-          "status": "OK",
-          "attributes": {
-            "thread_id": "banking-HF-B77-328-397f76"
-          }
-        },
-        {
-          "span_id": "a68d0c35e70b4703",
-          "trace_id": "b98db446bb344153af31715cc5627252",
-          "parent_span_id": null,
-          "name": "node.retrieve_reg_e_policy",
-          "start_time_iso": "2026-12-22T11:52:04.425439+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.426056+00:00",
-          "duration_ms": 0.61,
-          "status": "OK",
-          "attributes": {
-            "thread_id": "banking-HF-B77-328-397f76"
-          }
-        },
-        {
-          "span_id": "d7330a056f7a4f27",
-          "trace_id": "b98db446bb344153af31715cc5627252",
-          "parent_span_id": null,
-          "name": "node.compute_statutory_rules",
-          "start_time_iso": "2026-12-22T11:52:04.426083+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.426144+00:00",
-          "duration_ms": 0.06,
-          "status": "OK",
-          "attributes": {
-            "thread_id": "banking-HF-B77-328-397f76"
-          }
-        },
-        {
-          "span_id": "4bce55b9bf22427f",
-          "trace_id": "b98db446bb344153af31715cc5627252",
-          "parent_span_id": "bf3eade33eed4ad1",
-          "name": "llm.route",
-          "start_time_iso": "2026-12-22T11:52:04.426190+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.426261+00:00",
+          "start_time_iso": "2026-12-22T08:05:08.118093+00:00",
+          "end_time_iso": "2026-12-22T08:05:08.118165+00:00",
           "duration_ms": 0.07,
           "status": "OK",
           "attributes": {
             "track": "tiered_hybrid",
-            "model": "mock-open-weight-70b",
-            "escalated": false,
-            "cost_usd": 0.00059575,
-            "latency_ms": 429.0,
-            "input_tokens": 1291,
-            "output_tokens": 90
+            "approved": true,
+            "severity": "pass",
+            "checker_mode": "deterministic_only"
           }
         },
         {
-          "span_id": "01cb0f885a574b66",
-          "trace_id": "b98db446bb344153af31715cc5627252",
-          "parent_span_id": "bf3eade33eed4ad1",
+          "span_id": "dd4ba981d445407f",
+          "trace_id": "8da6b1ad11f94a4784c7a15dad8a3b66",
+          "parent_span_id": null,
+          "name": "node.producer_and_checker",
+          "start_time_iso": "2026-12-22T08:05:06.068411+00:00",
+          "end_time_iso": "2026-12-22T08:05:08.118769+00:00",
+          "duration_ms": 2050.35,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "banking-HF-B77-1-e15625"
+          }
+        },
+        {
+          "span_id": "b8ae225899fc46dc",
+          "trace_id": "8da6b1ad11f94a4784c7a15dad8a3b66",
+          "parent_span_id": null,
+          "name": "node.hitl_gate_and_ledger_post",
+          "start_time_iso": "2026-12-22T08:05:08.118875+00:00",
+          "end_time_iso": "2026-12-22T08:05:08.119036+00:00",
+          "duration_ms": 0.16,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "banking-HF-B77-1-e15625"
+          }
+        }
+      ]
+    },
+    {
+      "trace_id": "0ab1423cc1d54b7fac63a01d1c951101",
+      "thread_id": "banking-HF-B77-2-defa26",
+      "pack": "banking",
+      "track": "tiered_hybrid",
+      "created_at": "2026-12-22T08:05:07.880730+00:00",
+      "total_duration_ms": 1826.24,
+      "total_cost_usd": 0.00108417,
+      "total_input_tokens": 1396,
+      "total_output_tokens": 131,
+      "spans": [
+        {
+          "span_id": "19672d0384f34dde",
+          "trace_id": "0ab1423cc1d54b7fac63a01d1c951101",
+          "parent_span_id": null,
+          "name": "node.security_gateway",
+          "start_time_iso": "2026-12-22T08:05:06.055466+00:00",
+          "end_time_iso": "2026-12-22T08:05:06.056221+00:00",
+          "duration_ms": 0.75,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "banking-HF-B77-2-defa26"
+          }
+        },
+        {
+          "span_id": "c2c6a329d33b46cb",
+          "trace_id": "0ab1423cc1d54b7fac63a01d1c951101",
+          "parent_span_id": null,
+          "name": "node.investigate_core_banking",
+          "start_time_iso": "2026-12-22T08:05:06.056778+00:00",
+          "end_time_iso": "2026-12-22T08:05:06.060218+00:00",
+          "duration_ms": 3.43,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "banking-HF-B77-2-defa26"
+          }
+        },
+        {
+          "span_id": "94f7affa63f1498d",
+          "trace_id": "0ab1423cc1d54b7fac63a01d1c951101",
+          "parent_span_id": null,
+          "name": "node.retrieve_reg_e_policy",
+          "start_time_iso": "2026-12-22T08:05:06.063667+00:00",
+          "end_time_iso": "2026-12-22T08:05:06.065670+00:00",
+          "duration_ms": 2.0,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "banking-HF-B77-2-defa26"
+          }
+        },
+        {
+          "span_id": "91d30cd787c84a2b",
+          "trace_id": "0ab1423cc1d54b7fac63a01d1c951101",
+          "parent_span_id": null,
+          "name": "node.compute_statutory_rules",
+          "start_time_iso": "2026-12-22T08:05:06.066280+00:00",
+          "end_time_iso": "2026-12-22T08:05:06.068258+00:00",
+          "duration_ms": 1.97,
+          "status": "OK",
+          "attributes": {
+            "thread_id": "banking-HF-B77-2-defa26"
+          }
+        },
+        {
+          "span_id": "f630dc2247a74fc1",
+          "trace_id": "0ab1423cc1d54b7fac63a01d1c951101",
+          "parent_span_id": "f4c7e9e924d04258",
+          "name": "llm.route",
+          "start_time_iso": "2026-12-22T08:05:06.069825+00:00",
+          "end_time_iso": "2026-12-22T08:05:07.878645+00:00",
+          "duration_ms": 1808.81,
+          "status": "OK",
+          "attributes": {
+            "track": "tiered_hybrid",
+            "model": "meta-llama/llama-3.3-70b-instruct",
+            "escalated": false,
+            "cost_usd": 0.00108417,
+            "latency_ms": 1808.58,
+            "input_tokens": 1396,
+            "output_tokens": 131
+          }
+        },
+        {
+          "span_id": "7072bb257e8145f0",
+          "trace_id": "0ab1423cc1d54b7fac63a01d1c951101",
+          "parent_span_id": "f4c7e9e924d04258",
           "name": "checker.audit",
-          "start_time_iso": "2026-12-22T11:52:04.426282+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.426308+00:00",
-          "duration_ms": 0.02,
+          "start_time_iso": "2026-12-22T08:05:07.878848+00:00",
+          "end_time_iso": "2026-12-22T08:05:07.879029+00:00",
+          "duration_ms": 0.17,
           "status": "OK",
           "attributes": {
             "track": "tiered_hybrid",
@@ -593,29 +458,29 @@
           }
         },
         {
-          "span_id": "bf3eade33eed4ad1",
-          "trace_id": "b98db446bb344153af31715cc5627252",
+          "span_id": "f4c7e9e924d04258",
+          "trace_id": "0ab1423cc1d54b7fac63a01d1c951101",
           "parent_span_id": null,
           "name": "node.producer_and_checker",
-          "start_time_iso": "2026-12-22T11:52:04.426173+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.426352+00:00",
-          "duration_ms": 0.18,
+          "start_time_iso": "2026-12-22T08:05:06.069777+00:00",
+          "end_time_iso": "2026-12-22T08:05:07.879667+00:00",
+          "duration_ms": 1809.89,
           "status": "OK",
           "attributes": {
-            "thread_id": "banking-HF-B77-328-397f76"
+            "thread_id": "banking-HF-B77-2-defa26"
           }
         },
         {
-          "span_id": "452966b8196a487e",
-          "trace_id": "b98db446bb344153af31715cc5627252",
+          "span_id": "1b49c858a93c4fd4",
+          "trace_id": "0ab1423cc1d54b7fac63a01d1c951101",
           "parent_span_id": null,
           "name": "node.hitl_gate_and_ledger_post",
-          "start_time_iso": "2026-12-22T11:52:04.426388+00:00",
-          "end_time_iso": "2026-12-22T11:52:04.426435+00:00",
-          "duration_ms": 0.05,
+          "start_time_iso": "2026-12-22T08:05:07.879912+00:00",
+          "end_time_iso": "2026-12-22T08:05:07.880347+00:00",
+          "duration_ms": 0.43,
           "status": "OK",
           "attributes": {
-            "thread_id": "banking-HF-B77-328-397f76"
+            "thread_id": "banking-HF-B77-2-defa26"
           }
         }
       ]

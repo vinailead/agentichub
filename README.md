@@ -124,3 +124,29 @@ cd apps/studio && npm install && npm run dev
 # 4. Run full offline verification (no paid API calls)
 make verify
 ```
+
+## Resuming discovery across workers
+
+By default the demo keeps checkpoints in memory. To resume after a restart, set
+`DISCOVERY_DB_PATH` to a persistent SQLite file available to every worker on
+the same host. Use a separate file per application. Discovery state includes
+workflow descriptions and user answers. Apply the deployment's data retention
+policy to the database and its backups. A thread expires after 24 hours and
+is removed on the next resume attempt. This is not a background purge.
+
+Send the provider key on each live request. Keys stay in request context and
+are excluded from saved graph state. The offline path needs no provider key.
+
+## Publishing benchmark evidence
+
+The checked-in Studio snapshots are the source of the restored banking and
+telecom reports. Their earlier mock counterparts are retained in
+`artifacts/benchmarks/mock/`. The five live-labelled results are historical
+snapshots, not fresh model calls. Keep exploratory output in `outputs/`.
+For a release, review the run provenance, then promote the same approved JSON
+to the artifact and Studio paths and update the results table together.
+CI checks all five file pairs and the published classification values.
+
+Maintain shared engine contracts and reference UI components in AgenticHub.
+Branding, navigation and project listings belong to each frontend. Compare
+shared files before backporting a change to an independently released site.
