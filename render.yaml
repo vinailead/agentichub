@@ -1,0 +1,31 @@
+# Render Blueprint — AgenticHub FastAPI ADLC Engine (Simulated-First + Optional BYOK)
+# Zero server-side LLM API keys are configured so public visitors incur $0 spend.
+# On startup, src/adlc_core/api.py auto-seeds Banking, Telecom, and Insurance demo data.
+#
+# After deploying:
+# 1. Replace ADLC_CORS_ORIGINS with your deployed Vercel Workbench URL (no wildcard "*").
+# 2. Set NEXT_PUBLIC_ADLC_API_URL in Vercel (apps/workbench) to this Render service URL.
+
+services:
+  - type: web
+    name: agentichub-adlc-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile.api
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ADLC_API_PORT
+        value: "8000"
+      - key: ADLC_RUNTIME
+        value: local
+      - key: ADLC_AUTH_MODE
+        value: dev
+      - key: ADLC_JWT_SECRET
+        generateValue: true
+      # Replace with your exact Vercel Workbench URL after deploying apps/workbench:
+      - key: ADLC_CORS_ORIGINS
+        value: https://your-agentichub-workbench.vercel.app
+      - key: OTEL_SERVICE_NAME
+        value: agentichub
+      # Leave all provider API keys unset for zero-spend public sandbox mode.
+      # Visitors can still supply their own session-only BYOK key in /discovery.
