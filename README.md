@@ -15,6 +15,14 @@ A **public, glass-box Forward-Deployed Engineering (FDE) platform** combining:
 
 ---
 
+## System Design
+
+![AgenticHub System Design](docs/diagrams/system-design.svg)
+
+**[Read full X vs. Y architecture trade-offs →](docs/diagrams/SYSTEM_DESIGN.md)** · [Editable Excalidraw source](docs/diagrams/system-design.excalidraw)
+
+---
+
 ## Architectural Disclaimer: Why Multiple Orchestration Patterns Exist Here
 
 **One orchestrator does not fit every enterprise workload.** In client engagements, picking the execution stack is an architectural trade-off driven by durability requirements, SLA horizon, latency budget, determinism vs. cyclic reasoning, team maturity, and infrastructure cost.
