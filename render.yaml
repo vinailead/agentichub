@@ -14,6 +14,8 @@ services:
     plan: free
     healthCheckPath: /health
     envVars:
+      - key: PORT
+        value: "8000"
       - key: ADLC_API_PORT
         value: "8000"
       - key: ADLC_RUNTIME
