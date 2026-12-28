@@ -28,7 +28,7 @@ services:
       FRONTIER_MODEL: ${FRONTIER_MODEL:-openai/gpt-4o}
       SENTINEL_EMBEDDER: ${SENTINEL_EMBEDDER:-}
       OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
-      OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-enterprise-adlc-lab}
+      OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-agentichub}
     depends_on:
       postgres:
         condition: service_healthy
@@ -37,7 +37,7 @@ services:
 
   web:
     build:
-      context: ./web
+      context: ./apps/workbench
       dockerfile: Dockerfile
       args:
         NEXT_PUBLIC_ADLC_API_URL: http://localhost:8000
