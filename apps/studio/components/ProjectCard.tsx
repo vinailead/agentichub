@@ -61,7 +61,7 @@ export function ProjectCard({ project }: { project: Project }) {
             <a
               href={project.url}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-sm font-medium text-foreground underline-offset-4 group-hover:underline"
             >
               View live

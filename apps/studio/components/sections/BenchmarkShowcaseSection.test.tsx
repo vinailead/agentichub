@@ -3,10 +3,10 @@ import { render, screen, fireEvent, within, waitFor } from "@testing-library/rea
 import { BenchmarkShowcaseSection } from "./BenchmarkShowcaseSection";
 
 describe("BenchmarkShowcaseSection", () => {
-  it("renders the Live ADLC Hub template gallery with cron and domain templates", () => {
+  it("renders the Proven AI Use Cases gallery with scheduled and domain workflows", () => {
     render(<BenchmarkShowcaseSection />);
 
-    expect(screen.getByRole("heading", { name: "Live ADLC Hub" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Proven AI Use Cases" })).toBeInTheDocument();
     expect(screen.getByText("Banking Dispute Handler")).toBeInTheDocument();
     expect(screen.getByText("Daily SignalHarvest Digest")).toBeInTheDocument();
     expect(screen.getByText("Nightly Eval & RSI Auditor")).toBeInTheDocument();
@@ -19,13 +19,13 @@ describe("BenchmarkShowcaseSection", () => {
     render(<BenchmarkShowcaseSection />);
 
     const triggerGroup = screen.getByRole("group", { name: /Filter by workflow trigger/i });
-    fireEvent.click(within(triggerGroup).getByRole("button", { name: "Cron" }));
+    fireEvent.click(within(triggerGroup).getByRole("button", { name: "Scheduled" }));
 
     expect(screen.getByText("Daily SignalHarvest Digest")).toBeInTheDocument();
     expect(screen.getByText("Nightly Eval & RSI Auditor")).toBeInTheDocument();
     expect(screen.queryByText("Banking Dispute Handler")).not.toBeInTheDocument();
 
-    fireEvent.click(within(triggerGroup).getByRole("button", { name: "All Triggers" }));
+    fireEvent.click(within(triggerGroup).getByRole("button", { name: "All Schedules" }));
     const domainGroup = screen.getByRole("group", { name: /Filter by domain/i });
     fireEvent.click(within(domainGroup).getByRole("button", { name: "Insurance" }));
 
@@ -46,7 +46,7 @@ describe("BenchmarkShowcaseSection", () => {
     expect(within(dialog).getByText(/Track C: Tiered Hybrid/i)).toBeInTheDocument();
     expect(
       within(dialog).getByRole("link", { name: /Open Dispute Workbench/i }),
-    ).toHaveAttribute("href", "http://localhost:3001/disputes");
+    ).toHaveAttribute("href", "http://localhost:3001/");
 
     fireEvent.click(within(dialog).getByRole("tab", { name: /SDD & ADLC Spec/i }));
     expect(within(dialog).getByRole("button", { name: "problem.md" })).toBeInTheDocument();
