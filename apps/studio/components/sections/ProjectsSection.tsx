@@ -25,10 +25,10 @@ export function ProjectsSection() {
             Built &amp; Shipped Systems
           </SectionHeading>
           <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">
-            I don&apos;t only write strategy decks. Since January 2026, I have
-            architected and built {PROJECTS.length} working AI systems across
-            multi-agent QA, enterprise RAG, lead intelligence, and real-time CX
-            copilots.
+            Strategy backed by working software. Since January 2026, I have
+            designed and shipped {PROJECTS.length} production-ready AI systems
+            spanning quality assurance, enterprise search, market intelligence,
+            and real-time customer support.
           </p>
         </div>
 

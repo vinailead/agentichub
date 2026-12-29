@@ -21,13 +21,13 @@ export default function Home() {
       <div aria-hidden="true" className="scroll-progress-bar" />
       <Nav activeId={activeId} />
       <main className="relative z-10">
-        {/* 1. Clear FDE Identity + Verified Proof Snapshot */}
+        {/* 1. Clear AI Consultant Identity + Measured Results */}
         <Hero />
 
         {/* 2. Proof First — 5 Live Benchmarked Vertical Packs */}
         <BenchmarkShowcaseSection />
 
-        {/* 3. How I Architect — Fit-for-Purpose Stack & Harness */}
+        {/* 3. How I Architect — Business-Readable Controls & Vendor Independence */}
         <section
           id="architecture"
           className="border-b border-border/70 py-16 md:py-20"
@@ -38,16 +38,14 @@ export default function Home() {
                 How I Architect
               </p>
               <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                Pick the right orchestrator. Keep the harness portable.
+                Fit the tool to the problem. Keep your controls portable.
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                I choose <strong className="font-medium text-foreground">StateGraphHarness</strong>,{" "}
-                <strong className="font-medium text-foreground">LangGraph</strong>,{" "}
-                <strong className="font-medium text-foreground">DBOS</strong>, or{" "}
-                <strong className="font-medium text-foreground">Temporal</strong> per use case —
-                never one hammer for every nail. Security, MCP risk tiers, memory, HITL, evals,
-                and tracing stay decoupled and aligned with{" "}
-                <span className="text-foreground">
+                Every workflow gets the lightest reliable setup — never one tool forced
+                onto every problem. Data privacy, access permissions, human sign-off,
+                quality testing, and audit logs stay independent of any single AI vendor
+                and aligned with{" "}
+                <span className="font-medium text-foreground">
                   NIST AI RMF 1.0 · ISO/IEC 42001 · OWASP Agentic Top 10
                 </span>
                 .
@@ -79,7 +77,7 @@ export default function Home() {
                 </span>
               </div>
               <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                Hiring a Forward-Deployed AI Engineer or scoping a regulated workflow?{" "}
+                Looking for an AI Consultant or scoping a regulated workflow?{" "}
                 <span className="text-primary">Let&apos;s talk.</span>
               </h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
@@ -88,7 +86,7 @@ export default function Home() {
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
-                  href="mailto:vinoth.n@outlook.com?subject=FDE%20Role%20or%20AI%20Workflow%20Inquiry"
+                  href="mailto:vinoth.n@outlook.com?subject=AI%20Consulting%20or%20Workflow%20Inquiry"
                   className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
                 >
                   <Icon name="mail" size={18} />
@@ -97,7 +95,7 @@ export default function Home() {
                 <a
                   href="https://www.linkedin.com/in/vinothnataraj"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-all hover:border-primary hover:bg-muted"
                 >
                   <BrandIcon name="linkedin" size={18} />
@@ -106,7 +104,7 @@ export default function Home() {
                 <a
                   href="https://github.com/vinailead/agentichub"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-all hover:border-primary hover:bg-muted"
                 >
                   <BrandIcon name="github" size={18} />
@@ -125,7 +123,7 @@ export default function Home() {
                   <a
                     href="https://github.com/vinailead/agentichub/tree/main/artifacts/benchmarks"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="hover:text-foreground"
                   >
                     Raw 25-case live benchmark JSONs
@@ -136,7 +134,7 @@ export default function Home() {
                   <a
                     href="https://github.com/vinailead/agentichub/blob/main/docs/adr/README.md"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="hover:text-foreground"
                   >
                     Architecture Decision Records (ADR-001 to ADR-010)
@@ -147,7 +145,7 @@ export default function Home() {
                   <a
                     href="https://github.com/vinailead/agentichub/blob/main/README.md#extending-agentichub-to-future-use-cases-client-decision-matrix"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="hover:text-foreground"
                   >
                     Multi-Stack Client Decision Matrix

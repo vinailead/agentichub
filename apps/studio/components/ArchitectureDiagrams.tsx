@@ -184,8 +184,8 @@ export function ConceptSvg({ id }: { id: ConceptDiagramId }) {
           <line x1="178" y1="140" x2="232" y2="140" stroke="var(--foreground)" strokeWidth="1.5" markerEnd="url(#arrow-dark)" />
 
           {/* Decision Diamond / Gate */}
-          <rect x="236" y="96" width="168" height="88" fill="var(--primary-container)" stroke="var(--primary)" strokeWidth="1.5" />
-          <text x="320" y="124" textAnchor="middle" fontSize="10" fontWeight="600" fill="var(--primary)" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <rect x="236" y="96" width="168" height="88" fill="var(--muted)" stroke="var(--primary)" strokeWidth="1.5" />
+          <text x="320" y="124" textAnchor="middle" fontSize="10" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             DETERMINISM GATE
           </text>
           <text x="320" y="144" textAnchor="middle" fontSize="11" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
@@ -216,18 +216,18 @@ export function ConceptSvg({ id }: { id: ConceptDiagramId }) {
           {/* Lower Path: NO -> Agentic Harness */}
           <path d="M 404 160 L 456 160 L 456 206 L 512 206" fill="none" stroke="var(--primary)" strokeWidth="1.75" markerEnd="url(#arrow-purple)" />
           <rect x="414" y="192" width="84" height="18" fill="var(--card)" />
-          <text x="456" y="204" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--primary)" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="456" y="204" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             NO / HYBRID
           </text>
 
-          <rect x="516" y="160" width="334" height="86" fill="var(--foreground)" stroke="var(--foreground)" strokeWidth="1.5" />
-          <text x="534" y="184" fontSize="10" fontWeight="600" fill="#CDCEFB" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <rect x="516" y="160" width="334" height="86" fill="var(--muted)" stroke="var(--primary)" strokeWidth="2" />
+          <text x="534" y="184" fontSize="10" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             AGENTIC HARNESS · GOVERNED AI
           </text>
-          <text x="534" y="205" fontSize="12" fontWeight="600" fill="var(--card)" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="534" y="205" fontSize="12" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             Scoped Workflow or Multi-Step Agent
           </text>
-          <text x="534" y="226" fontSize="9.5" fill="#D4D4D4" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="534" y="226" fontSize="9.5" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             Unstructured text · Multi-system reasoning · Human approval gates
           </text>
         </g>
@@ -238,7 +238,7 @@ export function ConceptSvg({ id }: { id: ConceptDiagramId }) {
           {/* Outer Harness Boundary */}
           <rect x="196" y="20" width="490" height="240" fill="var(--muted)" fillOpacity="0.85" stroke="var(--primary)" strokeWidth="1.5" strokeDasharray="5 4" />
           <rect x="210" y="10" width="210" height="20" fill="var(--primary)" />
-          <text x="315" y="24" textAnchor="middle" fontSize="10" fontWeight="600" fill="var(--card)" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="315" y="24" textAnchor="middle" fontSize="10" fontWeight="600" fill="var(--primary-foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             LONG-HORIZON AGENT HARNESS
           </text>
 
@@ -254,7 +254,7 @@ export function ConceptSvg({ id }: { id: ConceptDiagramId }) {
 
           {/* Planner */}
           <rect x="220" y="54" width="160" height="74" fill="var(--card)" stroke="var(--foreground)" strokeWidth="1.5" />
-          <text x="300" y="77" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--primary)" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="300" y="77" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             01 · PLANNING
           </text>
           <text x="300" y="96" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
@@ -265,8 +265,8 @@ export function ConceptSvg({ id }: { id: ConceptDiagramId }) {
           </text>
 
           {/* Context Manager */}
-          <rect x="220" y="160" width="160" height="74" fill="var(--primary-container)" stroke="var(--primary)" strokeWidth="1.5" />
-          <text x="300" y="183" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--primary)" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <rect x="220" y="160" width="160" height="74" fill="var(--muted)" stroke="var(--primary)" strokeWidth="1.5" />
+          <text x="300" y="183" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             02 · CONTEXT
           </text>
           <text x="300" y="202" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
@@ -307,20 +307,20 @@ export function ConceptSvg({ id }: { id: ConceptDiagramId }) {
           <text x="567" y="208" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             Independent Evaluator
           </text>
-          <text x="567" y="225" textAnchor="middle" fontSize="9.5" fill="var(--primary)" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="567" y="225" textAnchor="middle" fontSize="9.5" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             Citation &amp; Rubric Check
           </text>
 
           {/* Output */}
           <line x1="664" y1="140" x2="718" y2="140" stroke="var(--primary)" strokeWidth="1.75" markerEnd="url(#arrow-purple)" />
-          <rect x="722" y="96" width="134" height="88" fill="var(--foreground)" stroke="var(--foreground)" strokeWidth="1.5" />
-          <text x="789" y="128" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#CDCEFB" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <rect x="722" y="96" width="134" height="88" fill="var(--muted)" stroke="var(--primary)" strokeWidth="2" />
+          <text x="789" y="128" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             VERIFIED OUTPUT
           </text>
-          <text x="789" y="148" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="var(--card)" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="789" y="148" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             Executive Brief
           </text>
-          <text x="789" y="166" textAnchor="middle" fontSize="9.5" fill="#D4D4D4" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="789" y="166" textAnchor="middle" fontSize="9.5" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             or Audited Action
           </text>
         </g>
@@ -359,8 +359,8 @@ export function ConceptSvg({ id }: { id: ConceptDiagramId }) {
           <line x1="190" y1="220" x2="246" y2="162" stroke="var(--foreground)" strokeWidth="1.5" markerEnd="url(#arrow-dark)" />
 
           {/* Active Metadata & Lineage Layer */}
-          <rect x="250" y="52" width="176" height="176" fill="var(--primary-container)" stroke="var(--primary)" strokeWidth="1.5" />
-          <text x="338" y="80" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--primary)" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <rect x="250" y="52" width="176" height="176" fill="var(--muted)" stroke="var(--primary)" strokeWidth="1.5" />
+          <text x="338" y="80" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             CONTEXT LAYER
           </text>
           <text x="338" y="104" textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
@@ -370,13 +370,13 @@ export function ConceptSvg({ id }: { id: ConceptDiagramId }) {
             &amp; Data Lineage
           </text>
           <line x1="274" y1="140" x2="402" y2="140" stroke="var(--primary)" strokeWidth="1" strokeDasharray="3 3" />
-          <text x="338" y="162" textAnchor="middle" fontSize="9.5" fill="#332D5D" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="338" y="162" textAnchor="middle" fontSize="9.5" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             • Freshness checks
           </text>
-          <text x="338" y="180" textAnchor="middle" fontSize="9.5" fill="#332D5D" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="338" y="180" textAnchor="middle" fontSize="9.5" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             • Dynamic PII masking
           </text>
-          <text x="338" y="198" textAnchor="middle" fontSize="9.5" fill="#332D5D" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="338" y="198" textAnchor="middle" fontSize="9.5" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             • Schema-drift guard
           </text>
 
@@ -397,32 +397,32 @@ export function ConceptSvg({ id }: { id: ConceptDiagramId }) {
           </text>
 
           <rect x="498" y="128" width="162" height="44" fill="var(--card)" stroke="var(--primary)" strokeWidth="1.25" />
-          <text x="579" y="148" textAnchor="middle" fontSize="10" fontWeight="600" fill="var(--primary)" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="579" y="148" textAnchor="middle" fontSize="10" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             TIER_1 · DRAFT
           </text>
           <text x="579" y="163" textAnchor="middle" fontSize="9" fill="var(--muted-foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             Simulate diff &amp; buffer reply
           </text>
 
-          <rect x="498" y="184" width="162" height="44" fill="var(--foreground)" stroke="var(--foreground)" strokeWidth="1.25" />
-          <text x="579" y="204" textAnchor="middle" fontSize="10" fontWeight="600" fill="#CDCEFB" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <rect x="498" y="184" width="162" height="44" fill="var(--muted)" stroke="var(--primary)" strokeWidth="1.75" />
+          <text x="579" y="204" textAnchor="middle" fontSize="10" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             TIER_2 · WRITE LOCK
           </text>
-          <text x="579" y="219" textAnchor="middle" fontSize="9" fill="#D4D4D4" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="579" y="219" textAnchor="middle" fontSize="9" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             Blocked until human sign-off
           </text>
 
           <line x1="676" y1="140" x2="722" y2="140" stroke="var(--foreground)" strokeWidth="1.5" markerEnd="url(#arrow-dark)" />
 
           {/* Grounded Agent */}
-          <rect x="726" y="96" width="128" height="88" fill="var(--foreground)" stroke="var(--foreground)" strokeWidth="1.5" />
-          <text x="790" y="128" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#CDCEFB" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <rect x="726" y="96" width="128" height="88" fill="var(--muted)" stroke="var(--primary)" strokeWidth="2" />
+          <text x="790" y="128" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             RUNTIME
           </text>
-          <text x="790" y="148" textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--card)" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="790" y="148" textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             Grounded Agent
           </text>
-          <text x="790" y="166" textAnchor="middle" fontSize="9.5" fill="#D4D4D4" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="790" y="166" textAnchor="middle" fontSize="9.5" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             Zero-leak citations
           </text>
         </g>
@@ -445,17 +445,17 @@ export function ConceptSvg({ id }: { id: ConceptDiagramId }) {
           <line x1="174" y1="102" x2="226" y2="102" stroke="var(--foreground)" strokeWidth="1.5" markerEnd="url(#arrow-dark)" />
 
           {/* Step 2: Dynamic Interrupt */}
-          <rect x="230" y="54" width="184" height="96" fill="var(--primary-container)" stroke="var(--primary)" strokeWidth="1.75" />
-          <text x="322" y="78" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--primary)" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <rect x="230" y="54" width="184" height="96" fill="var(--muted)" stroke="var(--primary)" strokeWidth="1.75" />
+          <text x="322" y="78" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             DYNAMIC INTERRUPT()
           </text>
           <text x="322" y="100" textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             Execution Paused
           </text>
-          <text x="322" y="119" textAnchor="middle" fontSize="9.5" fill="#332D5D" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="322" y="119" textAnchor="middle" fontSize="9.5" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             State frozen to disk
           </text>
-          <text x="322" y="135" textAnchor="middle" fontSize="9.5" fill="var(--primary)" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="322" y="135" textAnchor="middle" fontSize="9.5" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             thread_id checkpointed
           </text>
 
@@ -482,21 +482,21 @@ export function ConceptSvg({ id }: { id: ConceptDiagramId }) {
           <text x="558" y="119" textAnchor="middle" fontSize="9.5" fill="var(--muted-foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             Role-verified decision
           </text>
-          <text x="558" y="135" textAnchor="middle" fontSize="9.5" fill="var(--primary)" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="558" y="135" textAnchor="middle" fontSize="9.5" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             Command(resume=...)
           </text>
 
           <line x1="646" y1="102" x2="698" y2="102" stroke="var(--foreground)" strokeWidth="1.5" markerEnd="url(#arrow-dark)" />
 
           {/* Step 4: Audited Write */}
-          <rect x="702" y="64" width="154" height="76" fill="var(--foreground)" stroke="var(--foreground)" strokeWidth="1.5" />
-          <text x="779" y="88" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#CDCEFB" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <rect x="702" y="64" width="154" height="76" fill="var(--muted)" stroke="var(--primary)" strokeWidth="2" />
+          <text x="779" y="88" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             AUDITED EXECUTION
           </text>
-          <text x="779" y="108" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="var(--card)" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="779" y="108" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             Commit + Receipt
           </text>
-          <text x="779" y="125" textAnchor="middle" fontSize="9.5" fill="#D4D4D4" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="779" y="125" textAnchor="middle" fontSize="9.5" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             Immutable audit log
           </text>
         </g>
@@ -520,7 +520,7 @@ export function ConceptSvg({ id }: { id: ConceptDiagramId }) {
 
           {/* Shadow Harness */}
           <rect x="224" y="60" width="176" height="84" fill="var(--muted)" stroke="var(--foreground)" strokeWidth="1.5" strokeDasharray="4 3" />
-          <text x="312" y="84" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--primary)" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="312" y="84" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             SHADOW MODE (READ-ONLY)
           </text>
           <text x="312" y="104" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
@@ -544,34 +544,34 @@ export function ConceptSvg({ id }: { id: ConceptDiagramId }) {
           <path d="M 400 202 L 456 158" fill="none" stroke="var(--primary)" strokeWidth="1.5" markerEnd="url(#arrow-purple)" />
 
           {/* Decoupled Evaluator */}
-          <rect x="460" y="76" width="192" height="124" fill="var(--primary-container)" stroke="var(--primary)" strokeWidth="1.5" />
-          <text x="556" y="100" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--primary)" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <rect x="460" y="76" width="192" height="124" fill="var(--muted)" stroke="var(--primary)" strokeWidth="1.5" />
+          <text x="556" y="100" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             INDEPENDENT EVALUATOR
           </text>
           <text x="556" y="121" textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             Calibration Scorecard
           </text>
-          <text x="556" y="145" textAnchor="middle" fontSize="9.5" fill="#332D5D" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="556" y="145" textAnchor="middle" fontSize="9.5" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             • Within ±1 Agreement
           </text>
-          <text x="556" y="163" textAnchor="middle" fontSize="9.5" fill="#332D5D" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="556" y="163" textAnchor="middle" fontSize="9.5" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             • High-Risk Recall ≥ 95%
           </text>
-          <text x="556" y="181" textAnchor="middle" fontSize="9.5" fill="#332D5D" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="556" y="181" textAnchor="middle" fontSize="9.5" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             • False Escalation ≤ 5%
           </text>
 
           <line x1="652" y1="138" x2="704" y2="138" stroke="var(--primary)" strokeWidth="1.75" markerEnd="url(#arrow-purple)" />
 
           {/* Go / No-Go Gate */}
-          <rect x="708" y="96" width="148" height="84" fill="var(--foreground)" stroke="var(--foreground)" strokeWidth="1.5" />
-          <text x="782" y="124" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#CDCEFB" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <rect x="708" y="96" width="148" height="84" fill="var(--muted)" stroke="var(--primary)" strokeWidth="2" />
+          <text x="782" y="124" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             RELEASE GATE
           </text>
-          <text x="782" y="144" textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--card)" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="782" y="144" textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             GO / NO-GO
           </text>
-          <text x="782" y="162" textAnchor="middle" fontSize="9.5" fill="#D4D4D4" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="782" y="162" textAnchor="middle" fontSize="9.5" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             Enable live rollout
           </text>
         </g>
@@ -612,18 +612,18 @@ export function ConceptSvg({ id }: { id: ConceptDiagramId }) {
           {/* Lower Route: 22% Frontier */}
           <path d="M 170 156 L 222 156 L 222 204 L 268 204" fill="none" stroke="var(--primary)" strokeWidth="1.75" markerEnd="url(#arrow-purple)" />
           <rect x="194" y="192" width="54" height="18" fill="var(--card)" />
-          <text x="221" y="204" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--primary)" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="221" y="204" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             ~22%
           </text>
 
-          <rect x="272" y="162" width="286" height="84" fill="var(--primary-container)" stroke="var(--primary)" strokeWidth="1.5" />
-          <text x="290" y="186" fontSize="9.5" fontWeight="600" fill="var(--primary)" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <rect x="272" y="162" width="286" height="84" fill="var(--muted)" stroke="var(--primary)" strokeWidth="1.5" />
+          <text x="290" y="186" fontSize="9.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             FRONTIER REASONING TIER
           </text>
           <text x="290" y="207" fontSize="12" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             Complex Planning &amp; Edge-Case Synthesis
           </text>
-          <text x="290" y="227" fontSize="9.5" fill="#332D5D" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="290" y="227" fontSize="9.5" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             Claude / GPT / Gemini · Escalated only when required
           </text>
 
@@ -631,20 +631,20 @@ export function ConceptSvg({ id }: { id: ConceptDiagramId }) {
           <path d="M 558 76 L 610 76 L 610 124 L 656 124" fill="none" stroke="var(--foreground)" strokeWidth="1.5" markerEnd="url(#arrow-dark)" />
           <path d="M 558 204 L 610 204 L 610 156 L 656 156" fill="none" stroke="var(--primary)" strokeWidth="1.5" markerEnd="url(#arrow-purple)" />
 
-          <rect x="660" y="78" width="196" height="124" fill="var(--foreground)" stroke="var(--foreground)" strokeWidth="1.5" />
-          <text x="758" y="104" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#CDCEFB" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <rect x="660" y="78" width="196" height="124" fill="var(--muted)" stroke="var(--primary)" strokeWidth="2" />
+          <text x="758" y="104" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             OTEL &amp; COST LEDGER
           </text>
-          <text x="758" y="126" textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--card)" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="758" y="126" textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             65–80% Lower Spend
           </text>
-          <text x="758" y="148" textAnchor="middle" fontSize="9.5" fill="#D4D4D4" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="758" y="148" textAnchor="middle" fontSize="9.5" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             • Cost per 1K runs
           </text>
-          <text x="758" y="166" textAnchor="middle" fontSize="9.5" fill="#D4D4D4" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="758" y="166" textAnchor="middle" fontSize="9.5" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             • p95 super-step latency
           </text>
-          <text x="758" y="184" textAnchor="middle" fontSize="9.5" fill="#D4D4D4" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="758" y="184" textAnchor="middle" fontSize="9.5" fill="var(--foreground)" fontFamily="var(--font-sans), system-ui, sans-serif">
             • Model-swap eval parity
           </text>
         </g>
@@ -685,13 +685,13 @@ export function ArchitectureBlueprintGallery() {
               onClick={() => setActiveId(bp.id)}
               className={`flex flex-col items-start px-4 py-3 text-left transition-colors ${
                 active
-                  ? "bg-foreground text-white"
+                  ? "bg-primary text-primary-foreground"
                   : "bg-card text-foreground hover:bg-muted"
               }`}
             >
               <span
                 className={`font-sans text-[10px] font-semibold ${
-                  active ? "text-[#CDCEFB]" : "text-primary"
+                  active ? "text-primary-foreground/85" : "text-primary"
                 }`}
               >
                 {bp.code}
@@ -753,10 +753,10 @@ export function ArchitectureBlueprintGallery() {
           Test whether your use case needs an AI agent or standard software.
         </p>
         <Link
-          href="#framework"
-          className="font-sans text-xs font-semibold text-primary transition-colors hover:text-primary"
+          href="#benchmarks"
+          className="font-sans text-xs font-semibold text-primary underline-offset-4 hover:underline"
         >
-          Run Step 01 Assessment →
+          Explore Tested Use Cases →
         </Link>
       </div>
     </section>

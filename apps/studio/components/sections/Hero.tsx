@@ -5,19 +5,19 @@ import { Button } from "@/components/ui/button";
 
 const PROOF_SNAPSHOT = [
   {
-    label: "Banking Reg-E (25 live cases)",
-    metric: "100% F1",
-    detail: "$1.67 / 1k runs vs. $4.43 Frontier (−62.3%)",
+    label: "Card & Banking Disputes",
+    metric: "62% lower cost",
+    detail: "100% decision accuracy across 25 test cases ($1.67 vs. $4.43 per 1k)",
   },
   {
-    label: "Insurance Claims (25 live cases)",
-    metric: "95.7% Acc",
-    detail: "$1.17 / 1k runs vs. $5.02 Frontier (−76.8%)",
+    label: "Insurance Claim Intake",
+    metric: "77% lower cost",
+    detail: "95.7% accuracy across 25 test cases ($1.17 vs. $5.02 per 1k)",
   },
   {
-    label: "Security Invariants (all 5 packs)",
-    metric: "0% PII Leak",
-    detail: "100% prompt-injection block rate across live runs",
+    label: "Data Privacy & Safety (all 5)",
+    metric: "0 data leaks",
+    detail: "100% of manipulation attempts blocked before reaching a model",
   },
 ] as const;
 
@@ -28,7 +28,7 @@ export function Hero() {
       className="relative overflow-hidden border-b border-border/70 px-4 pt-28 pb-16 sm:px-6 md:pt-36 md:pb-20"
     >
       <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-12">
-        {/* Left column — direct, single-voice FDE positioning */}
+        {/* Left column — direct, single-voice AI Consultant positioning */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -37,7 +37,7 @@ export function Hero() {
         >
           <p className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-sans text-xs font-medium text-foreground">
             <span aria-hidden className="h-2 w-2 rounded-full bg-primary" />
-            Vinoth Nataraj · Forward-Deployed AI Engineer
+            Open to AI Consultant roles - Independent/Full Time
           </p>
 
           <h1 className="text-balance font-display text-4xl leading-[1.06] font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem]">
@@ -46,19 +46,19 @@ export function Hero() {
           </h1>
 
           <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Governed agent systems with deterministic guardrails, live
-            benchmarks, and human-in-the-loop approvals — not prompt demos.
+            Production AI workflows with built-in policy checks, cost tracking,
+            and human sign-off — not fragile demos.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Button asChild size="lg">
-              <a href="#benchmarks">See Live Benchmarks →</a>
+              <a href="#benchmarks">Explore Tested Use Cases →</a>
             </Button>
             <Button asChild variant="outline" size="lg">
               <a
                 href="https://github.com/vinailead/agentichub"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 View AgenticHub on GitHub
               </a>
@@ -66,7 +66,7 @@ export function Hero() {
           </div>
         </motion.div>
 
-        {/* Right column — Verified Live Proof Snapshot */}
+        {/* Right column — Measured Business Results */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -75,10 +75,10 @@ export function Hero() {
         >
           <div className="flex items-center justify-between border-b border-border pb-3">
             <span className="font-sans text-xs font-semibold tracking-wider text-primary uppercase">
-              Verified Proof · Live Runs
+              Measured Results · Live Workflows
             </span>
             <span className="font-sans text-[11px] text-muted-foreground tabular-nums">
-              Tiered Hybrid vs. Frontier
+              vs. All-Frontier AI
             </span>
           </div>
 
@@ -101,11 +101,8 @@ export function Hero() {
           </div>
 
           <p className="mt-4 border-t border-border pt-3 text-[11px] text-muted-foreground">
-            Un-edited metrics committed in{" "}
-            <code className="rounded bg-muted px-1 py-0.5 font-mono text-[10px] text-foreground">
-              artifacts/benchmarks/
-            </code>{" "}
-            · Honest baselines included for Retail &amp; Marketing.
+            Every number links to unedited run logs — including Retail &amp;
+            Marketing where simpler rules beat AI.
           </p>
         </motion.div>
       </div>

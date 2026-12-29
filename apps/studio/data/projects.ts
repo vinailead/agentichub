@@ -24,7 +24,7 @@ export const PROJECTS: Project[] = [
     businessProblem:
       "Enterprises need proof that agentic AI can run with zero stray decisions, RBAC zero-leak, PII masking, and Frontier vs. Open-Weight cost control.",
     description:
-      "A unified, public Forward-Deployed Engineering platform combining Two-Pass LangGraph Spec Discovery, a hardened ADLC Core Engine, 5 benchmarked vertical packs (Banking, Telecom, Insurance, Retail, Marketing), a live SSE/HITL Ops Workbench, and OpenTelemetry traces.",
+      "A unified, public AI Consulting & Engineering platform combining Two-Pass LangGraph Spec Discovery, a hardened ADLC Core Engine, 5 benchmarked vertical packs (Banking, Telecom, Insurance, Retail, Marketing), a live SSE/HITL Ops Workbench, and OpenTelemetry traces.",
     status: "Live",
     startedAt: "2026-12-17",
     tech: ["Python", "FastAPI", "MCP v2", "Next.js", "Frontier + Open-Weight"],

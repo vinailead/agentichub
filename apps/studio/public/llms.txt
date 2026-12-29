@@ -1,0 +1,31 @@
+# Vinoth Nataraj — AI Consultant
+
+> AI Consultant taking enterprise workflows from scoping to audited production — with built-in policy checks, cost tracking, and human sign-off.
+
+## Overview
+- **Role:** AI Consultant, Architect & Builder
+- **Experience:** 13+ years leading enterprise analytics and AI programs
+- **Contact:** vinoth.n@outlook.com
+- **LinkedIn:** https://www.linkedin.com/in/vinothnataraj
+- **GitHub (AgenticHub):** https://github.com/vinailead/agentichub
+
+## Enterprise Track Record
+- **$54M** — Annual cost-to-serve savings delivered at Verizon
+- **2.7M** — Annual call deflections to live agents
+- **$400M** — Agentic AI transformation roadmap across 40 use cases
+- **$2.4B+** — Managed receivables portfolio risk & analytics
+- **13+** — Years leading enterprise analytics and AI
+
+## Proven AI Use Cases (AgenticHub)
+1. **Banking Dispute Handler** — Handles customer dispute triage while masking personal data, applying rules first, and requiring human sign-off before any refund. (62% lower cost vs. all-frontier AI; 100% decision accuracy across 25 live test cases; 0 data leaks.)
+2. **Insurance Claim Intake** — Reads incoming claims, checks policy coverage with cited clauses, and flags unusual or high-value claims for an adjuster. (77% lower cost vs. all-frontier AI; 95.7% accuracy across 25 live test cases; 0 data leaks.)
+3. **Telecom Churn & Bill Triage** — Resolves routine billing questions with fixed rules and routes at-risk customers to live agents with full context.
+4. **Retail Returns & Support Ops** — Checks standard return eligibility with plain software first, using AI only for damaged items and tricky exceptions.
+5. **Digital Marketing QA & Routing** — Reviews campaign content and audience feedback for brand-safety issues while keeping customer data private.
+6. **Daily SignalHarvest Digest** — Scans public complaint and market feeds every morning, ranks the highest-priority signals, and sends a ready-to-read briefing.
+7. **Nightly Eval & RSI Auditor** — Tests live workflows overnight for quality drops or cost spikes, and queues proposed fixes for human approval before anything changes.
+
+## Key Links
+- [Raw 25-case live benchmark JSONs](https://github.com/vinailead/agentichub/tree/main/artifacts/benchmarks)
+- [Architecture Decision Records (ADR-001 to ADR-010)](https://github.com/vinailead/agentichub/blob/main/docs/adr/README.md)
+- [Multi-Stack Client Decision Matrix](https://github.com/vinailead/agentichub/blob/main/README.md#extending-agentichub-to-future-use-cases-client-decision-matrix)

@@ -177,16 +177,16 @@ export function BenchmarkShowcaseSection() {
                 aria-hidden="true"
                 className="render-live-dot h-1.5 w-1.5 rounded-full bg-primary"
               />
-              Reusable Agent Workflow Templates
+              Tested Business Workflows
             </div>
             <SectionHeading icon="hub" className="mb-2">
-              Live ADLC Hub
+              Proven AI Use Cases
             </SectionHeading>
             <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">
-              Deployable blueprints for self-orchestrating agent workflows — cron
-              schedules, event queues, multi-agent pipelines, and zero-LLM gates.
-              Filter by trigger or domain, inspect live benchmark proof, or copy the
-              agent prompt directly.
+              Real business workflows tested end to end — showing where AI cuts
+              cost, where simple software is enough, and where humans keep final
+              sign-off. Click any card for the technical blueprint and live
+              numbers.
             </p>
           </div>
           <a
@@ -274,7 +274,6 @@ export function BenchmarkShowcaseSection() {
               const report = template.benchmarkPackId
                 ? REPORTS[template.benchmarkPackId]
                 : null;
-              const isCopied = copiedId === template.id;
 
               return (
                 <motion.article
@@ -332,20 +331,20 @@ export function BenchmarkShowcaseSection() {
                       {report ? (
                         <>
                           <span className="font-medium text-primary">
-                            Cost −{report.recommendation.cost_savings_vs_frontier_pct}%
+                            {report.recommendation.cost_savings_vs_frontier_pct}% lower cost
                           </span>
                           <span className="text-muted-foreground">
-                            F1 {report.recommendation.intelligence_retention_vs_frontier_pct}%
+                            {report.recommendation.intelligence_retention_vs_frontier_pct}% accuracy kept
                           </span>
-                          <span className="text-muted-foreground">0.0% PII leak</span>
+                          <span className="text-muted-foreground">0 data leaks</span>
                         </>
                       ) : (
                         <>
-                          <span className="font-medium text-primary">Self-orchestrating</span>
+                          <span className="font-medium text-primary">Automated end to end</span>
                           {template.schedule && (
-                            <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
-                              {template.schedule}
-                            </code>
+                            <span className="text-muted-foreground">
+                              {template.triggerLabel}
+                            </span>
                           )}
                         </>
                       )}
@@ -360,14 +359,6 @@ export function BenchmarkShowcaseSection() {
                       className="flex-1 rounded-lg bg-foreground px-3 py-2 text-xs font-medium text-background transition-opacity hover:opacity-90"
                     >
                       Inspect Blueprint
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleCopyPrompt(template)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
-                    >
-                      <Icon name={isCopied ? "check" : "content_copy"} size={14} />
-                      <span>{isCopied ? "Copied" : "Prompt"}</span>
                     </button>
                   </div>
                 </motion.article>
